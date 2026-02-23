@@ -19,8 +19,17 @@ public class CharacterLoader {
 
     public static int getCharacterSpeed(String Character) {
         switch(Character){
-            case "Duck", "Rice", "Zombie", "Guy":
-                xSpeed = 4;
+            case "Duck":
+                xSpeed = CharacterAttributes.duckSpeed;
+                break;
+            case"Rice":
+                xSpeed = CharacterAttributes.riceSpeed;
+                break;
+            case "Zombie":
+                xSpeed = CharacterAttributes.zombieSpeed;
+                break;
+            case "Guy":
+                xSpeed = CharacterAttributes.guySpeed;
                 break;
         }
         return xSpeed;
@@ -61,11 +70,17 @@ public class CharacterLoader {
 
     public static int getCharacterUltimateDelay(String Character) {
         switch(Character){
-            case "Duck", "Zombie", "Guy":
-                ultimateDELAY = 5;
+            case "Duck":
+                ultimateDELAY = CharacterAttributes.duckUltimateDelay;
                 break;
             case "Rice":
-                ultimateDELAY = 10;
+                ultimateDELAY = CharacterAttributes.riceUltimateDelay;
+                break;
+            case "Zombie":
+                ultimateDELAY = CharacterAttributes.zombieUltimateDelay;
+                break;
+            case "Guy":
+                ultimateDELAY = CharacterAttributes.guyUltimateDelay;
                 break;
         }
         return ultimateDELAY;
