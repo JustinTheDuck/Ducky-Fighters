@@ -87,6 +87,7 @@ public class Player extends Entity{
         }
 
         //Controls for player1
+        if(!keyH.leftPressed && !keyH.rightPressed) {xAcceleration = xAccelerationDecay;}
         if (keyH.upPressed || keyH.downPressed || keyH.leftPressed || keyH.rightPressed) {
             if (keyH.upPressed && jump <= 1 && ySpeed <= 0) {
                 ySpeed = 10;
@@ -94,11 +95,11 @@ public class Player extends Entity{
             }
             if (keyH.leftPressed) {
                 direction = "left";
-                if (!touchingX) {x -= xSpeed;}
+                if (!touchingX) {xAcceleration = xAccelerationIncrease;}
             }
             if (keyH.rightPressed) {
                 direction = "right";
-                if (!touchingX) {x += xSpeed;}
+                if (!touchingX) {xAcceleration = xAccelerationIncrease;}
             }
             //updates player image every 5 frames
             spriteCounter++;
@@ -109,6 +110,19 @@ public class Player extends Entity{
                 else if (spriteNum == 4) {spriteNum = 1;}
                 spriteCounter = 0;
             }
+        }
+
+        switch(direction) {
+            case "right":
+                if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.min(xSpeed + xAcceleration, maxSpeed);}
+                else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.max(xSpeed + xAcceleration, 0);}
+                x = (int) (x + xSpeed);
+                break;
+            case "left":
+                if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.max(xSpeed - xAcceleration, -maxSpeed);}
+                else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.min(xSpeed - xAcceleration, 0);}
+                x = (int) (x + xSpeed);
+                break;
         }
 
         basicCOUNTER++;
@@ -136,6 +150,11 @@ public class Player extends Entity{
             ySpeed = 0;
             gp.player.health = 0;
         }
+   }
+
+   //For some knockback lol
+   public void addXVelocity(double xVelocity) {
+        xSpeed += xVelocity;
    }
 
    //drawTitleScreen player

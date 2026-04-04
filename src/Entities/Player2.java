@@ -76,6 +76,8 @@ public class Player2 extends Entity {
             jump = 0;
             y = Math.round((float) y/gp.TileSize) * gp.TileSize;
         }
+
+        if(!keyH.leftPressed && !keyH.rightPressed) {xAcceleration = xAccelerationDecay;}
         if (keyH.upPressed2 || keyH.leftPressed2 || keyH.rightPressed2) {
             if (keyH.upPressed2 && jump <= 1 && ySpeed <= 0) {
                 jump++;
@@ -83,11 +85,11 @@ public class Player2 extends Entity {
             }
             if (keyH.leftPressed2) {
                 direction = "left";
-                if (!touchingX) {x -= xSpeed;}
+                if (!touchingX) {xAcceleration = xAccelerationIncrease;}
             }
             if (keyH.rightPressed2) {
                 direction = "right";
-                if (!touchingX) {x += xSpeed;}
+                if (!touchingX) {xAcceleration = xAccelerationIncrease;}
             }
             //updates player image every 5 frames
             spriteCounter++;
@@ -98,6 +100,19 @@ public class Player2 extends Entity {
                 else if (spriteNum == 4) {spriteNum = 1;}
                 spriteCounter = 0;
             }
+        }
+
+        switch(direction) {
+            case "right":
+                if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.min(xSpeed + xAcceleration, maxSpeed);}
+                else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.max(xSpeed + xAcceleration, 0);}
+                x = (int) (x + xSpeed);
+                break;
+            case "left":
+                if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.max(xSpeed - xAcceleration, -maxSpeed);}
+                else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.min(xSpeed - xAcceleration, 0);}
+                x = (int) (x + xSpeed);
+                break;
         }
 
         basicCOUNTER++;
@@ -119,6 +134,11 @@ public class Player2 extends Entity {
             gp.player2.health = 0;
         }
     }
+
+    public void addXVelocity(double xVelocity) {
+        xSpeed += xVelocity;
+    }
+
     public void draw(Graphics2D g2){
         BufferedImage image = null;
         switch (direction) {

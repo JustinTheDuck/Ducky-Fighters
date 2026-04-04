@@ -90,7 +90,7 @@ public class Projectiles extends Entity {
         this.hit = false;
         this.user = user;
         Rectangle newHitbox = getData(type);
-        addAttack(name, x, y, xSpeed, ySpeedo, direction, user, damage, life, hit, g, maxLife, newHitbox, hitOnce);
+        addAttack(name, x, y, (int) xSpeed, ySpeedo, direction, user, damage, life, hit, g, maxLife, newHitbox, hitOnce);
     }
 
     public void update() {

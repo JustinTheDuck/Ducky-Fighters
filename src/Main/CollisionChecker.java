@@ -20,10 +20,10 @@ public class CollisionChecker {
         int entityBottomRow = entityBottomY/gp.TileSize;
 
         int tileNum1, tileNum2;
-        if (entityLeftCol >= 0 && entityRightCol < gp.maxScreenCol && entityBottomRow < gp.maxScreenRow && entityTopRow > 0) {
+        if ((int) ((entityLeftX - entity.xSpeed) / gp.TileSize) >= 0 && (int) ((entityRightX + entity.xSpeed) / gp.TileSize) < gp.maxScreenCol && entityBottomRow < gp.maxScreenRow && entityTopRow > 0) {
             switch (entity.direction) {
                 case "left":
-                    entityLeftCol = (entityLeftX - entity.xSpeed) / gp.TileSize;
+                    entityLeftCol = (int) ((entityLeftX - entity.xSpeed) / gp.TileSize);
                     tileNum1 = gp.tileM.mapTileNum[entityLeftCol][entityTopRow];
                     tileNum2 = gp.tileM.mapTileNum[entityLeftCol][entityBottomRow];
                     if (gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
@@ -33,7 +33,7 @@ public class CollisionChecker {
                     }
                     break;
                 case "right":
-                    entityRightCol = (entityRightX + entity.xSpeed) / gp.TileSize;
+                    entityRightCol = (int) ((entityRightX + entity.xSpeed) / gp.TileSize);
                     tileNum1 = gp.tileM.mapTileNum[entityRightCol][entityTopRow];
                     tileNum2 = gp.tileM.mapTileNum[entityRightCol][entityBottomRow];
                     if (gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
