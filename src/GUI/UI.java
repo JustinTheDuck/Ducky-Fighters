@@ -28,7 +28,7 @@ public class UI {
 
     public int currentPauseState;
     public final int baseState = 1;
-    public final int controlState = 2;
+    //public final int controlState = 2;
     public final int settingsState = 3;
 
     public double heightFactor, widthFactor;
@@ -51,7 +51,7 @@ public class UI {
         width = gp.TileSize * 9;
         height = gp.TileSize * 11;
 
-        controls = new Controls(this.gp);
+        //controls = new Controls(this.gp);
         settings = new Settings(this.gp);
         hitboxes = new Hitboxes(this.gp);
     }
@@ -89,17 +89,17 @@ public class UI {
             } else {g2.setColor(Color.WHITE);}
             g2.drawString(text, x - textLength / 2, gp.ScreenHeight - textHeight - yOffset);
 
-            text = "Controls";
-            textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-            optionHitbox[0] = Math.toIntExact(Math.round((x - textLength / 2) * widthFactor));
-            optionHitbox[1] = Math.toIntExact(Math.round((x + textLength / 2) * widthFactor));
-            optionHitbox[2] = Math.toIntExact(Math.round((gp.ScreenHeight - 3 * textHeight - yOffset) * heightFactor));
-            optionHitbox[3] = Math.toIntExact(Math.round((gp.ScreenHeight - 2 * textHeight - yOffset) * heightFactor));
-            if(gp.mouseH.x > optionHitbox[0] && gp.mouseH.x < optionHitbox[1] && gp.mouseH.y > optionHitbox[2] && gp.mouseH.y < optionHitbox[3]) {
-                if(gp.mouseH.pressed) {currentPauseState = controlState;}
-                c = new Color(247, 215, 109); g2.setColor(c);
-            } else {g2.setColor(Color.WHITE);}
-            g2.drawString(text, x - textLength / 2, gp.ScreenHeight - 2 * textHeight - yOffset);
+//            text = "Controls";
+//            textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+//            optionHitbox[0] = Math.toIntExact(Math.round((x - textLength / 2) * widthFactor));
+//            optionHitbox[1] = Math.toIntExact(Math.round((x + textLength / 2) * widthFactor));
+//            optionHitbox[2] = Math.toIntExact(Math.round((gp.ScreenHeight - 3 * textHeight - yOffset) * heightFactor));
+//            optionHitbox[3] = Math.toIntExact(Math.round((gp.ScreenHeight - 2 * textHeight - yOffset) * heightFactor));
+//            if(gp.mouseH.x > optionHitbox[0] && gp.mouseH.x < optionHitbox[1] && gp.mouseH.y > optionHitbox[2] && gp.mouseH.y < optionHitbox[3]) {
+//                if(gp.mouseH.pressed) {currentPauseState = controlState;}
+//                c = new Color(247, 215, 109); g2.setColor(c);
+//            } else {g2.setColor(Color.WHITE);}
+//            g2.drawString(text, x - textLength / 2, gp.ScreenHeight - 2 * textHeight - yOffset);
 
             text = "Settings";
             textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
@@ -113,7 +113,7 @@ public class UI {
             } else {g2.setColor(Color.WHITE);}
             g2.drawString(text, x - textLength / 2, gp.ScreenHeight - 3 * textHeight - yOffset);
         }
-        if(gp.gameState == gp.pauseState && currentPauseState == controlState) {controls.draw(g2);}
+//        if(gp.gameState == gp.pauseState && currentPauseState == controlState) {controls.draw(g2);}
         if(gp.gameState == gp.pauseState && currentPauseState == settingsState) {settings.draw(g2);}
     }
 }

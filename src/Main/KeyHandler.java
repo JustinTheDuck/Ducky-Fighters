@@ -37,7 +37,7 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_ESCAPE) {
             if(gp.gameState == gp.playState) {gp.gameState = gp.pauseState; gp.ui.currentPauseState = gp.ui.baseState;}
             else if(gp.gameState == gp.pauseState && gp.ui.currentPauseState == gp.ui.baseState) {gp.gameState = gp.playState;}
-            else if(gp.gameState == gp.pauseState && gp.ui.currentPauseState == gp.ui.controlState) {gp.ui.currentPauseState = gp.ui.baseState;}
+//            else if(gp.gameState == gp.pauseState && gp.ui.currentPauseState == gp.ui.controlState) {gp.ui.currentPauseState = gp.ui.baseState;}
             else if(gp.gameState == gp.pauseState && gp.ui.currentPauseState == gp.ui.settingsState) {gp.ui.currentPauseState = gp.ui.baseState;}
             else if(gp.gameState == gp.lossState) {
                 gp.gameState = gp.titleState;

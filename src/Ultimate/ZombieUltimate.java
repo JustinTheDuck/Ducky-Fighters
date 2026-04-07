@@ -3,7 +3,7 @@ package Ultimate;
 import Constants.Damage;
 import Main.GamePanel;
 import Main.KeyHandler;
-import Objects.Projectiles;
+import Objects.ProjectileManager;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -68,21 +68,6 @@ public class ZombieUltimate {
         basicHitbox2[1] = gp.player2.x + BasicHitbox.x + BasicHitbox.width;
         basicHitbox2[2] = gp.player2.y + BasicHitbox.y;
         basicHitbox2[3] = gp.player2.y + BasicHitbox.y + BasicHitbox.height;
-        //Fart Hitbox (if player inside of it take damage)
-        for(int i = 0; i < Projectiles.attacks.size(); i++) {
-            if(Projectiles.attacks.get(i).equals("fart") && Projectiles.attacks.get(i + 6).equals("player")) {
-                fartHitbox[0] = (int) Projectiles.attacks.get(i + 1);
-                fartHitbox[1] = (int) Projectiles.attacks.get(i + 1) + FartHitbox.width;
-                fartHitbox[2] = (int) Projectiles.attacks.get(i + 2);
-                fartHitbox[3] = (int) Projectiles.attacks.get(i + 2) + FartHitbox.height;
-            }
-            if(Projectiles.attacks.get(i).equals("fart") && Projectiles.attacks.get(i + 6).equals("player2")) {
-                fartHitbox2[0] = (int) Projectiles.attacks.get(i + 1);
-                fartHitbox2[1] = (int) Projectiles.attacks.get(i + 1) + FartHitbox.width;
-                fartHitbox2[2] = (int) Projectiles.attacks.get(i + 2);
-                fartHitbox2[3] = (int) Projectiles.attacks.get(i + 2) + FartHitbox.height;
-            }
-        }
         //Tile locations of the apple for player 1
         leftColumn = ultX/gp.TileSize;
         rightColumn = (ultX + AppleHitbox.width)/gp.TileSize;

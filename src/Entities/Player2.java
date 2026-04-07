@@ -20,7 +20,6 @@ public class Player2 extends Entity {
     }
 
     public void setDefaultValues() {
-        Character = "Zombie";
         user = "player2";
         y = 100;
         x = gp.ScreenWidth - 150;

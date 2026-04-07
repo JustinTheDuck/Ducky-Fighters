@@ -28,7 +28,6 @@ public class Player extends Entity{
 
     public void setDefaultValues(){
         //Get default starting values for character
-        Character = "Rice";
         user = "player";
         x = 150;
         y = 100;

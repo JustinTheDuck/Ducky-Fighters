@@ -11,7 +11,7 @@ import java.util.Objects;
 import static GUI.GUIConstants.*;
 
 
-import static Objects.Projectiles.attacks;
+import static Objects.ProjectileManager.attacks;
 
 public class SpecialAttackBar {
     GamePanel gp;
@@ -52,19 +52,6 @@ public class SpecialAttackBar {
         for(int i = 0; i < attacks.size(); i++) {
             if(i % 14 == 0){
                 if(attacks.size() <= 10) {break;}
-                percent = 100 * (int) attacks.get(i+8)/ (int) attacks.get(i+11);
-                if(attacks.get(i + 6) == "player"){
-                    if(percent >= 75) {g2.drawImage(spclBarRight_0, xLocation, yLocal, xSize/2, ySize/2, null);}
-                    if(percent < 75 && percent >= 50) {g2.drawImage(spclBarRight_1, xLocation, yLocal, xSize/2, ySize/2, null);}
-                    if(percent < 50 && percent >= 25) {g2.drawImage(spclBarRight_2, xLocation, yLocal, xSize/2, ySize/2, null);}
-                    if(percent < 25) {g2.drawImage(spclBarRight_3, xLocation, yLocal, xSize/2, ySize/2, null);}
-                }
-                if(attacks.get(i + 6) == "player2"){
-                    if(percent >= 75) {g2.drawImage(spclBarLeft_0, gp.ScreenWidth - xLocation - xSize/2, yLocal, xSize/2, ySize/2, null);}
-                    if(percent < 75 && percent >= 50) {g2.drawImage(spclBarLeft_1, gp.ScreenWidth - xLocation - xSize/2, yLocal, xSize/2, ySize/2, null);}
-                    if(percent < 50 && percent >= 25) {g2.drawImage(spclBarLeft_2, gp.ScreenWidth - xLocation - xSize/2, yLocal, xSize/2, ySize/2, null);}
-                    if(percent < 25) {g2.drawImage(spclBarLeft_3, gp.ScreenWidth - xLocation - xSize/2, yLocal, xSize/2, ySize/2, null);}
-                }
             }
         }
         if(gp.player.Character.equals("Guy")) {

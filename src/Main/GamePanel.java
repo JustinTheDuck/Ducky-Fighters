@@ -3,7 +3,7 @@ package Main;
 import Entities.Player;
 import Entities.Player2;
 import GUI.*;
-import Objects.Projectiles;
+import Objects.ProjectileManager;
 
 import Ultimate.Ultimate;
 import Tile.TileManager;
@@ -47,7 +47,7 @@ public class GamePanel extends JPanel implements Runnable {
     public Player player = new Player(this, keyH);
     public Player2 player2 = new Player2(this, keyH);
     public Ultimate ultimate = new Ultimate(this, keyH);
-    public Projectiles projectiles = new Projectiles(this);
+    public ProjectileManager projectiles = new ProjectileManager(this);
 
     //For UI use
     public HealthBar healthBar = new HealthBar(this);
