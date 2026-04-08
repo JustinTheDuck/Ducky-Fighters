@@ -23,6 +23,7 @@ public class Entity {
     public Rectangle solidArea = new Rectangle(0, 0, 48, 48);
     public int health, maxHealth;
     public String Character;
+    public int inertia;
     String user;
     BufferedImage[] characterImages = new BufferedImage[12];
 
@@ -54,8 +55,8 @@ public class Entity {
     public double xSpeed;
     public double xAcceleration;
     public final double maxSpeed = 5.0;
-    public final double xAccelerationDecay = -0.25;
-    public final double xAccelerationIncrease = 0.25;
+    public double xAccelerationDecay = -0.25;
+    public double xAccelerationIncrease = 0.25;
 
     public Entity(GamePanel gp) {
         this.gp = gp;

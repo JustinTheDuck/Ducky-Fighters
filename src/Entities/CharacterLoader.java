@@ -13,6 +13,7 @@ public class CharacterLoader {
     static int maxHealth = 10000;
     static int ultimateDELAY = 50;
     static int basicCOOLDOWN = -1;
+    static int inertia = 1;
     static BufferedImage[] characterImages = new BufferedImage[12];
     static BufferedImage image;
 
@@ -85,6 +86,25 @@ public class CharacterLoader {
         }
         return ultimateDELAY;
     }
+
+    public static int getCharacterInertia(String Character) {
+        switch(Character){
+            case "Duck":
+                inertia = CharacterAttributes.duckInertia;
+                break;
+            case "Rice":
+                inertia = CharacterAttributes.riceInertia;
+                break;
+            case "Zombie":
+                inertia = CharacterAttributes.zombieInertia;
+                break;
+            case "Guy":
+                inertia = CharacterAttributes.guyInertia;
+                break;
+        }
+        return inertia;
+    }
+
 
     public static BufferedImage[] getPlayerImages(String character){
         characterImages[0] = getImage(character + "/character_images/" + character + "_RightWalk1");

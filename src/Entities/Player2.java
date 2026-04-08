@@ -42,6 +42,9 @@ public class Player2 extends Entity {
         maxHealth = CharacterLoader.getCharacterMaxHealth(Character);
         ultimateDELAY = CharacterLoader.getCharacterUltimateDelay(Character);
         basicCOOLDOWN = CharacterLoader.getBasicCOODOWN(Character);
+        inertia = CharacterLoader.getCharacterInertia(Character);
+        xAccelerationDecay = xAccelerationDecay / inertia;
+        xAccelerationIncrease = xAccelerationIncrease / inertia;
         health = maxHealth;
         getPlayerImages();
     }
