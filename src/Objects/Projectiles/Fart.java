@@ -1,4 +1,4 @@
-package Objects;
+package Objects.Projectiles;
 
 import Constants.Damage;
 import Main.GamePanel;
@@ -30,7 +30,7 @@ public class Fart extends Projectile{
         } else if (direction.equals("left")) {
             x -= xSpeed;
         }
-        if(collided(x, y, hitbox)) {
+        if(collided(x, y, hitbox, user)) {
             if(user.equals("player")) {gp.player2.health -= damage;}
             else if(user.equals("player2")) {gp.player.health -= damage;}
         }
@@ -39,5 +39,10 @@ public class Fart extends Projectile{
     @Override
     public void draw(Graphics2D g2) {
         g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
+    }
+
+    @Override
+    public int getPercent() {
+        return life * 100 / maxLife;
     }
 }

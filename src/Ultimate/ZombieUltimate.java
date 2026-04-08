@@ -3,7 +3,6 @@ package Ultimate;
 import Constants.Damage;
 import Main.GamePanel;
 import Main.KeyHandler;
-import Objects.ProjectileManager;
 
 import javax.imageio.ImageIO;
 import java.awt.*;

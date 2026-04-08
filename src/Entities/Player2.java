@@ -125,7 +125,7 @@ public class Player2 extends Entity {
         if (!keyH.downPressed && !keyH.upPressed) {upDown = "null";}
 
         if (keyH.spclPressed2 && !alive) {
-            gp.projectiles.getCharacter(Character, x, y, direction, "player2");
+            gp.projectiles.attack(Character, x, y, direction, "player2");
         }
         if(y >= 500) {
             y = 0;

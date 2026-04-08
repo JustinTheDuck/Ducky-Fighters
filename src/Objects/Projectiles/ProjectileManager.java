@@ -1,24 +1,15 @@
-package Objects;
+package Objects.Projectiles;
 
-import Constants.Damage;
 import Entities.Entity;
 import Main.GamePanel;
 
 import java.util.ArrayList;
 import java.awt.*;
-import java.awt.image.BufferedImage;
 
 import Ultimate.Ultimate;
 
 public class ProjectileManager extends Entity {
     public static ArrayList<Projectile> attacks = new ArrayList<>();
-
-    public Object[] fireball = new Object[8];
-    public Object[] sprites = new Object[8];
-    public Object[] rice_bag = new Object[8];
-    public Object[] slash = new Object[8];
-    public Object[] fart = new Object[8];
-    public Object[] meatball = new Object[8];
 
     public ProjectileManager(GamePanel gp) {
         super(gp);
@@ -29,7 +20,7 @@ public class ProjectileManager extends Entity {
         attacks.clear();
     }
 
-    public void getCharacter(String character, int x, int y, String direction, String user) {
+    public void attack(String character, int x, int y, String direction, String user) {
         switch(character){
             case"Duck":
                 attacks.add(new Fireball(x, y, direction, user, gp)); gp.sound.playSFX("fireball");
@@ -46,7 +37,10 @@ public class ProjectileManager extends Entity {
                 gp.sound.playSFX("fart");
                 break;
             case "Guy":
-                attacks.add(new Meatball(x, y, direction, user, gp));
+                if(user.equals("player") || user.equals("player2")) {attacks.add(new Spike(x, y, direction, user, gp)); gp.sound.playSFX("meth");}
+                if(user.equals("playerUlt")) {attacks.add(new Meatball(x, y, direction, user, gp));}
+                if(user.equals("player2Ult")) {attacks.add(new Meatball(x, y, direction, user, gp));}
+                break;
         }
         if(user.equals("player")) {gp.player.alive = true;}
         if(user.equals("player2")) {gp.player2.alive = true;}
@@ -56,13 +50,23 @@ public class ProjectileManager extends Entity {
         //Cycles through Array List to update
         for (int i = attacks.size() - 1; i >= 0; i--) {
             attacks.get(i).update();
-            if(attacks.get(i).life <= 0) {attacks.remove(i);}
+            if(attacks.get(i).life <= 0) {
+                switch(attacks.get(i).user) {
+                    case "player":
+                        gp.player.alive = false;
+                        break;
+                    case "player2":
+                        gp.player2.alive = false;
+                        break;
+                }
+                attacks.remove(i);
+            }
         }
     }
 
-public void draw(Graphics2D g2) {
-    for (int i = attacks.size() - 1; i >= 0; i--) {
-        attacks.get(i).draw(g2);
+    public void draw(Graphics2D g2) {
+        for (int i = attacks.size() - 1; i >= 0; i--) {
+            attacks.get(i).draw(g2);
+        }
     }
-}
 }

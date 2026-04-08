@@ -1,4 +1,4 @@
-package Objects;
+package Objects.Projectiles;
 
 import Constants.Damage;
 import Main.GamePanel;
@@ -56,7 +56,7 @@ public class RiceBag extends Projectile{
         }
 
         damage = (int) ySpeed * Damage.riceBagDamageMultiplier;
-        if(collided(x, y, hitbox)) {
+        if(collided(x, y, hitbox, user)) {
             if(user.equals("player")) {gp.player2.health -= damage;}
             else if(user.equals("player2")) {gp.player.health -= damage;}
             life = 0;
@@ -74,5 +74,10 @@ public class RiceBag extends Projectile{
         if(spriteNumber == 7) {image = bag_7;}
         if(spriteNumber == 8) {image = bag_8;}
         g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
+    }
+
+    @Override
+    public int getPercent() {
+        return life * 100 / maxLife;
     }
 }

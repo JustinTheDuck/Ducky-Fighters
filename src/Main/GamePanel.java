@@ -3,7 +3,7 @@ package Main;
 import Entities.Player;
 import Entities.Player2;
 import GUI.*;
-import Objects.ProjectileManager;
+import Objects.Projectiles.ProjectileManager;
 
 import Ultimate.Ultimate;
 import Tile.TileManager;

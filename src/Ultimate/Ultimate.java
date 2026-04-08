@@ -71,8 +71,7 @@ public class Ultimate {
                 zombieUltimate.updateP1();
                 break;
             case "Guy":
-                if (!guyUltimate.special && keyH.basicPressed && guyUltimate.currentTime >= guyUltimate.COOLDOWN) {guyUltimate.basicAttack("player");}
-                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.spclPressed) {guyUltimate.ultimateAttack("player");}
+                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.downPressed) {guyUltimate.ultimateAttack("player");}
                 guyUltimate.updateP1();
                 break;
         }
@@ -92,8 +91,7 @@ public class Ultimate {
                 zombieUltimate.updateP2();
                 break;
             case "Guy":
-                if (!guyUltimate.special2 && keyH.basicPressed2 && guyUltimate.currentTime2 >= guyUltimate.COOLDOWN) {guyUltimate.basicAttack("player2");}
-                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.spclPressed2) {guyUltimate.ultimateAttack("player2");}
+                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.downPressed2) {guyUltimate.ultimateAttack("player2");}
                 guyUltimate.updateP2();
                 break;
         }

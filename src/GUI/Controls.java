@@ -89,17 +89,6 @@ public class Controls {
         left = getImage("movement/ArrowLeft");
         right = getImage("movement/ArrowRight");
         down = getImage("movement/ArrowDown");
-        duckImages[0] = gp.ultimate.duckUltimate.basicRight;
-        duckImages[1] = (BufferedImage) gp.projectiles.fireball[0];
-        duckImages[2] = gp.ultimate.duckUltimate.ultimate_1;
-        riceImages[1] = (BufferedImage) gp.projectiles.rice_bag[0];
-        riceImages[2] = gp.ultimate.riceUltimate.ultimateRight;
-        riceImages[3] = (BufferedImage) gp.projectiles.slash[0];
-        zombieImages[0] = gp.ultimate.zombieUltimate.basicRight;
-        zombieImages[1] = (BufferedImage) gp.projectiles.fart[0];
-        zombieImages[2] = gp.ultimate.zombieUltimate.ultimate;
-        guyImages[1] = gp.ultimate.guyUltimate.meth;
-        guyImages[2] = (BufferedImage) gp.projectiles.meatball[0];
         leftArrow = getImage("character_arrows/next_left");
         rightArrow = getImage("character_arrows/next_right");
         leftArrowHover = getImage("character_arrows/next_leftHover");

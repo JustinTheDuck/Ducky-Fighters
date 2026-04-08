@@ -1,4 +1,4 @@
-package Objects;
+package Objects.Projectiles;
 
 import Constants.Damage;
 import Main.GamePanel;
@@ -19,6 +19,7 @@ public class Meatball extends Projectile {
         this.y = y;
         this.user = user;
         ySpeed = 5;
+        g = 0.5;
         maxLife = 80;
         life = maxLife;
         spriteNumber = 1;
@@ -32,7 +33,8 @@ public class Meatball extends Projectile {
     public void update() {
         life--;
 
-        y -= (int) ySpeed;
+        ySpeed += g;
+        y += (int) ySpeed;
 
         spriteCounter++;
         if(spriteCounter >= spriteFrequency) {
@@ -41,9 +43,9 @@ public class Meatball extends Projectile {
                 spriteNumber = 1;
             }
         }
-        if(collided(x, y, hitbox)) {
-            if(user.equals("player")) {gp.player2.health -= damage;}
-            else if(user.equals("player2")) {gp.player.health -= damage;}
+        if(collided(x, y, hitbox, user)) {
+            if(user.equals("playerUlt")) {gp.player2.health -= damage;}
+            else if(user.equals("player2Ult")) {gp.player.health -= damage;}
             life = 0;
         }
     }
@@ -55,5 +57,10 @@ public class Meatball extends Projectile {
         if(spriteNumber == 3) {image = ball_3;}
         if(spriteNumber == 4) {image = ball_4;}
         g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
+    }
+
+    @Override
+    public int getPercent() {
+        return life * 100 / maxLife;
     }
 }

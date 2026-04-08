@@ -1,9 +1,11 @@
 package Entities;
 
 import Main.GamePanel;
-import Objects.ProjectileManager;
+import Objects.Projectiles.ProjectileManager;
 
 import java.awt.*;
+
+import static Objects.Projectiles.ProjectileManager.attacks;
 
 public class Hitboxes {
     GamePanel gp;
@@ -15,7 +17,11 @@ public class Hitboxes {
 
     public void drawHitboxes(Graphics2D g2) {
         g2.setColor(Color.RED);
-        for(int i = 0; i < ProjectileManager.attacks.size(); i++) {
+        for (int i = attacks.size() - 1; i >= 0; i--) {
+            g2.fillRect(attacks.get(i).x + attacks.get(i).hitbox.x, attacks.get(i).y + attacks.get(i).hitbox.y, attacks.get(i).hitbox.width, borderSize);
+            g2.fillRect(attacks.get(i).x + attacks.get(i).hitbox.x,attacks.get(i).y + attacks.get(i).hitbox.y, borderSize, attacks.get(i).hitbox.height);
+            g2.fillRect(attacks.get(i).x + attacks.get(i).hitbox.x + attacks.get(i).hitbox.width - borderSize, attacks.get(i).y + attacks.get(i).hitbox.y, borderSize, attacks.get(i).hitbox.height);
+            g2.fillRect(attacks.get(i).x + attacks.get(i).hitbox.x, attacks.get(i).y + 2 * attacks.get(i).hitbox.y + attacks.get(i).hitbox.height - borderSize, attacks.get(i).hitbox.width, borderSize);
         }
         g2.fillRect(gp.player.x + gp.player.solidArea.x, gp.player.y + gp.player.solidArea.y, gp.player.solidArea.width, borderSize);
         g2.fillRect(gp.player.x + gp.player.solidArea.x,gp.player.y + gp.player.solidArea.y, borderSize, gp.player.solidArea.height);
@@ -25,11 +31,5 @@ public class Hitboxes {
         g2.fillRect(gp.player2.x + gp.player2.solidArea.x,gp.player2.y + gp.player2.solidArea.y, borderSize, gp.player2.solidArea.height);
         g2.fillRect(gp.player2.x + gp.player2.solidArea.x + gp.player2.solidArea.width - borderSize, gp.player2.y + gp.player2.solidArea.y, borderSize, gp.player2.solidArea.height);
         g2.fillRect(gp.player2.x + gp.player2.solidArea.x, gp.player2.y + 2 * gp.player2.solidArea.y + gp.player2.solidArea.height - borderSize,gp.player2.solidArea.width, borderSize);
-        if(gp.player.Character.equals("Guy")) {
-            g2.fillRect(gp.player.x + gp.player.solidArea.x, gp.player.y + gp.player.solidArea.y, gp.player.solidArea.width, borderSize);
-            g2.fillRect(gp.player.x + gp.player.solidArea.x,gp.player.y + gp.player.solidArea.y, borderSize, gp.player.solidArea.height);
-            g2.fillRect(gp.player.x + gp.player.solidArea.x + gp.player.solidArea.width - borderSize, gp.player.y + gp.player.solidArea.y, borderSize, gp.player.solidArea.height);
-            g2.fillRect(gp.player.x + gp.player.solidArea.x, gp.player.y + 2 * gp.player.solidArea.y + gp.player.solidArea.height - borderSize,gp.player.solidArea.width, borderSize);
-        }
     }
 }

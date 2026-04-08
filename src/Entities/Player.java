@@ -140,7 +140,7 @@ public class Player extends Entity{
 
         //When to fire projectile
         if (keyH.spclPressed && !alive) {
-            gp.projectiles.getCharacter(Character, x, y, direction, "player");
+            gp.projectiles.attack(Character, x, y, direction, "player");
         }
 
         //Kill Player after falling off ledge
