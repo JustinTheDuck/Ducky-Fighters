@@ -101,6 +101,9 @@ public class CharacterLoader {
             case "Guy":
                 inertia = CharacterAttributes.guyInertia;
                 break;
+            case "Jaydown":
+                inertia = 10;
+                break;
         }
         return inertia;
     }

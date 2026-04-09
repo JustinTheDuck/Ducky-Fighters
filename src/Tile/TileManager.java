@@ -38,26 +38,26 @@ public class TileManager {
             tile[1] = new Tile();
             tile[1].image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("tiles/GrassBlock.png")));
             tile[1].collision = true;
-            tile[0].slipperiness = 0;
-            tile[0].friction = 1.2;
+            tile[1].slipperiness = 0;
+            tile[1].friction = 1.2;
             //Render Dirt Tile
             tile[2] = new Tile();
             tile[2].image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("tiles/DirtBlock.png")));
             tile[2].collision = true;
-            tile[0].slipperiness = 0;
-            tile[0].friction = 1.2;
+            tile[2].slipperiness = 0;
+            tile[2].friction = 1.2;
             //Stone
             tile[3] = new Tile();
             tile[3].image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("tiles/StoneBlock.png")));
             tile[3].collision = true;
-            tile[0].slipperiness = 0;
-            tile[0].friction = 1.2;
+            tile[3].slipperiness = 0;
+            tile[3].friction = 1.2;
             //Ice
             tile[4] = new Tile();
             tile[4].image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("tiles/IceBlock.png")));
             tile[4].collision = true;
-            tile[0].slipperiness = 0.8;
-            tile[0].friction = 0.1;
+            tile[4].slipperiness = 0.8;
+            tile[4].friction = 0.1;
 
         } catch (IOException e) {
             e.printStackTrace();

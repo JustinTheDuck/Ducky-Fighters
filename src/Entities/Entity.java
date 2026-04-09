@@ -57,6 +57,7 @@ public class Entity {
     public final double maxSpeed = 5.0;
     public double xAccelerationDecay = -0.25;
     public double xAccelerationIncrease = 0.25;
+    public final double baseAcceleration = 0.25;
 
     public Entity(GamePanel gp) {
         this.gp = gp;

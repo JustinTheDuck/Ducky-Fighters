@@ -61,8 +61,22 @@ public class CollisionChecker {
                         if (gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
                             entity.touchingY = true;
                             entity.ySpeed = 0;
+                            double friction = 0;
+                            switch(entity.direction) {
+                                case "right":
+                                    friction = gp.tileM.tile[tileNum2].friction * (1 - gp.tileM.tile[tileNum2].slipperiness);
+                                    entity.xAccelerationIncrease = entity.baseAcceleration * (0.5 + 0.5 * gp.tileM.tile[tileNum2].slipperiness) / entity.inertia;
+                                    break;
+                                case "left":
+                                    friction = gp.tileM.tile[tileNum1].friction * (1 - gp.tileM.tile[tileNum1].slipperiness);
+                                    entity.xAccelerationIncrease = entity.baseAcceleration * (0.5 + 0.5 * gp.tileM.tile[tileNum1].slipperiness) / entity.inertia;
+                                    break;
+                            }
+                            entity.xAccelerationDecay = - friction / entity.inertia;
                         } else {
                             entity.touchingY = false;
+                            entity.xAccelerationDecay = -entity.baseAcceleration;
+                            entity.xAccelerationIncrease = entity.baseAcceleration;
                         }
                         break;
                     }
