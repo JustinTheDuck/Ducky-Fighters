@@ -18,4 +18,7 @@ public final class Damage {
     //Guy
     public final static int spikeDamage = 2;
     public final static int meatballDamage = 50;
+
+    //Math
+    public final static int beamDamage = 100;
 }
