@@ -103,29 +103,19 @@ public class Player extends Entity{
                 direction = "right";
                 if (!touchingX) {xAcceleration = xAccelerationIncrease;}
             }
-            //updates player image every 5 frames
-            spriteCounter++;
-            if (spriteCounter > 5) {
-                if (spriteNum == 1) {spriteNum = 2;}
-                else if (spriteNum == 2) {spriteNum = 3;}
-                else if (spriteNum == 3) {spriteNum = 4;}
-                else if (spriteNum == 4) {spriteNum = 1;}
-                spriteCounter = 0;
-            }
         }
 
         switch(direction) {
             case "right":
                 if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.min(xSpeed + xAcceleration, maxSpeed);}
                 else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.max(xSpeed + xAcceleration, 0);}
-                x = (int) (x + xSpeed);
                 break;
             case "left":
                 if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.max(xSpeed - xAcceleration, -maxSpeed);}
                 else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.min(xSpeed - xAcceleration, 0);}
-                x = (int) (x + xSpeed);
                 break;
         }
+        x = Math.toIntExact(Math.round(x + xSpeed));
 
         basicCOUNTER++;
 
@@ -161,8 +151,15 @@ public class Player extends Entity{
 
    //drawTitleScreen player
     public void draw(Graphics2D g2) {
-        BufferedImage image = null;
-        //Change picture based on direction
+        //updates player image every 5 frames
+        spriteCounter++;
+        if (spriteCounter > 5) {
+            if (spriteNum == 1) {spriteNum = 2;}
+            else if (spriteNum == 2) {spriteNum = 3;}
+            else if (spriteNum == 3) {spriteNum = 4;}
+            else if (spriteNum == 4) {spriteNum = 1;}
+            spriteCounter = 0;
+        }
         switch (direction) {
             case "right":
                 if (spriteNum == 1) {image = right1;}

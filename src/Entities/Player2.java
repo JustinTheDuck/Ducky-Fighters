@@ -93,29 +93,19 @@ public class Player2 extends Entity {
                 direction = "right";
                 if (!touchingX) {xAcceleration = xAccelerationIncrease;}
             }
-            //updates player image every 5 frames
-            spriteCounter++;
-            if (spriteCounter > 5) {
-                if (spriteNum == 1) {spriteNum = 2;}
-                else if (spriteNum == 2) {spriteNum = 3;}
-                else if (spriteNum == 3) {spriteNum = 4;}
-                else if (spriteNum == 4) {spriteNum = 1;}
-                spriteCounter = 0;
-            }
         }
 
         switch(direction) {
             case "right":
                 if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.min(xSpeed + xAcceleration, maxSpeed);}
                 else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.max(xSpeed + xAcceleration, 0);}
-                x = (int) (x + xSpeed);
                 break;
             case "left":
                 if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.max(xSpeed - xAcceleration, -maxSpeed);}
                 else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.min(xSpeed - xAcceleration, 0);}
-                x = (int) (x + xSpeed);
                 break;
         }
+        x = Math.toIntExact(Math.round(x + xSpeed));
 
         basicCOUNTER++;
 
@@ -142,7 +132,14 @@ public class Player2 extends Entity {
     }
 
     public void draw(Graphics2D g2){
-        BufferedImage image = null;
+        spriteCounter++;
+        if (spriteCounter > 5) {
+            if (spriteNum == 1) {spriteNum = 2;}
+            else if (spriteNum == 2) {spriteNum = 3;}
+            else if (spriteNum == 3) {spriteNum = 4;}
+            else if (spriteNum == 4) {spriteNum = 1;}
+            spriteCounter = 0;
+        }
         switch (direction) {
             case "right":
                 if (spriteNum == 1) {image = right1;}
@@ -174,5 +171,6 @@ public class Player2 extends Entity {
         } else {
             attacked++;
             if(attacked % 12 >= 6) {g2.drawImage(image, x, y, gp.TileSize, gp.TileSize, null);}
-        }    }
+        }
+    }
 }

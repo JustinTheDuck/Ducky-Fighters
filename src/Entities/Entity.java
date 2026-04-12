@@ -15,6 +15,7 @@ public class Entity {
     public double ySpeed;
     public BufferedImage right1, right2, right3, right4, left1, left2, left3, left4, upRight, upLeft, downRight, downLeft, image;
     public String direction;
+    public boolean rolling;
     public String upDown;
     public boolean touchingX;
     public boolean touchingY;
@@ -72,5 +73,3 @@ public class Entity {
         return image;
     }
 }
-
-
