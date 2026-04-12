@@ -10,6 +10,7 @@ import java.util.Objects;
 
 public class Entity {
     public GamePanel gp;
+    public EntityUtil entityUtil = new EntityUtil();
     //Entity Data
     public int x, y;
     public double ySpeed;
@@ -59,6 +60,8 @@ public class Entity {
     public double xAccelerationDecay = -0.25;
     public double xAccelerationIncrease = 0.25;
     public final double baseAcceleration = 0.25;
+
+    boolean leftPressed, rightPressed, upPressed, downPressed;
 
     public Entity(GamePanel gp) {
         this.gp = gp;

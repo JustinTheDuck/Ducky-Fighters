@@ -70,52 +70,11 @@ public class Player extends Entity{
     }
 
     public void update(){
+        upPressed = keyH.upPressed;
+        leftPressed = keyH.leftPressed;
+        rightPressed = keyH.rightPressed;
         gp.cChecker.checkTile(this);
-        //change y pos based on ySpeed
-        if (!touchingY && fall <= 9) {
-            ySpeed -= gravity;
-            y -= (int) Math.round(ySpeed);
-        }
-
-        //Delay between g effect
-        fall++;
-        if(fall <= 10) {fall = 0;}
-
-        //set all values speed + jump when touching ground
-        if (touchingY) {
-            ySpeed = 0;
-            jump = 0;
-            y = Math.round((float) y/gp.TileSize) * gp.TileSize;
-        }
-
-        //Controls for player1
-        if(!keyH.leftPressed && !keyH.rightPressed) {xAcceleration = xAccelerationDecay;}
-        if (keyH.upPressed || keyH.downPressed || keyH.leftPressed || keyH.rightPressed) {
-            if (keyH.upPressed && jump <= 1 && ySpeed <= 0) {
-                ySpeed = 10;
-                jump++;
-            }
-            if (keyH.leftPressed) {
-                direction = "left";
-                if (!touchingX) {xAcceleration = xAccelerationIncrease;}
-            }
-            if (keyH.rightPressed) {
-                direction = "right";
-                if (!touchingX) {xAcceleration = xAccelerationIncrease;}
-            }
-        }
-
-        switch(direction) {
-            case "right":
-                if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.min(xSpeed + xAcceleration, maxSpeed);}
-                else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.max(xSpeed + xAcceleration, 0);}
-                break;
-            case "left":
-                if(xAcceleration == xAccelerationIncrease) {xSpeed = Math.max(xSpeed - xAcceleration, -maxSpeed);}
-                else if(xAcceleration == xAccelerationDecay) {xSpeed = Math.min(xSpeed - xAcceleration, 0);}
-                break;
-        }
-        x = Math.toIntExact(Math.round(x + xSpeed));
+        entityUtil.updatePhysics(this);
 
         basicCOUNTER++;
 
@@ -128,19 +87,9 @@ public class Player extends Entity{
             }
         }
 
-        //Default up/down
-        if (!keyH.downPressed && !keyH.upPressed) {upDown = "null";}
-
         //When to fire projectile
         if (keyH.spclPressed && !alive) {
             gp.projectiles.attack(Character, x, y, direction, "player");
-        }
-
-        //Kill Player after falling off ledge
-        if(y >= 500) {
-            y = 0;
-            ySpeed = 0;
-            gp.player.health = 0;
         }
    }
 
@@ -151,41 +100,7 @@ public class Player extends Entity{
 
    //drawTitleScreen player
     public void draw(Graphics2D g2) {
-        //updates player image every 5 frames
-        spriteCounter++;
-        if (spriteCounter > 5) {
-            if (spriteNum == 1) {spriteNum = 2;}
-            else if (spriteNum == 2) {spriteNum = 3;}
-            else if (spriteNum == 3) {spriteNum = 4;}
-            else if (spriteNum == 4) {spriteNum = 1;}
-            spriteCounter = 0;
-        }
-        switch (direction) {
-            case "right":
-                if (spriteNum == 1) {image = right1;}
-                if (spriteNum == 2) {image = right2;}
-                if (spriteNum == 3) {image = right3;}
-                if (spriteNum == 4) {image = right4;}
-                break;
-            case "left":
-                if (spriteNum == 1) {image = left1;}
-                if (spriteNum == 2) {image = left2;}
-                if (spriteNum == 3) {image = left3;}
-                if (spriteNum == 4) {image = left4;}
-                break;
-        }
-        if (ySpeed > 0.5) {upDown = "up";}
-        else if(ySpeed < -0.5) {upDown = "down";}
-        else {upDown = "null";}
-
-        if (ySpeed > 2) {
-            if (direction.equals("right")) {image = upRight;}
-            if (direction.equals("left")) {image = upLeft;}
-        }
-        if (ySpeed < -2) {
-            if (direction.equals("right")) {image = downRight;}
-            if (direction.equals("left")) {image = downLeft;}
-        }
+        entityUtil.drawCharacter(this);
         if(!gp.healthBar.hit) {
             g2.drawImage(image, x, y, gp.TileSize, gp.TileSize, null);
         } else {
