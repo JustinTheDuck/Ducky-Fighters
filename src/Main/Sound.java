@@ -25,6 +25,8 @@ public class Sound {
         sfxURL[1] = getSound("sfx/bag_throw");
         sfxURL[2] = getSound("sfx/fart");
         sfxURL[3] = getSound("sfx/meth");
+        sfxURL[4] = getSound("sfx/gaster_blaster_sound_effect_1");
+
         for (URL url : musicURL) {if (url != null) {tracks++;}}
     }
 
@@ -61,6 +63,7 @@ public class Sound {
         if(reason.equals("rice_bag")) {i = 1;}
         if(reason.equals("fart")) {i = 2;}
         if(reason.equals("meth")) {i = 3;}
+        if(reason.equals("gasterBlaster")) {i = 4;}
         setFile(i, "sfx");
         sfx.start();
     }

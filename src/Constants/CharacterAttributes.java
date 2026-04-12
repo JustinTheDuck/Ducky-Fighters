@@ -25,4 +25,9 @@ public final class CharacterAttributes {
     public final static int guyUltimateDelay = 5;
     public final static int guyInertia = 1;
 
+    //Math
+    public final static int mathHealth = 1000;
+    public final static int mathSpeed = 5;
+    public final static int mathUltimateDelay = 5;
+    public final static int mathInertia = 1;
 }

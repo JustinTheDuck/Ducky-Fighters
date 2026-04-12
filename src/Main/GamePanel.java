@@ -86,7 +86,7 @@ public class GamePanel extends JPanel implements Runnable {
         ui.heightFactor = (double) ScreenHeight2 /ScreenHeight;
 
         //sound.playMusic();
-        setFullScreen();
+        //setFullScreen();
     }
 
     public void setFullScreen() {

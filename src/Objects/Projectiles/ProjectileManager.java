@@ -41,6 +41,11 @@ public class ProjectileManager extends Entity {
                 if(user.equals("playerUlt")) {attacks.add(new Meatball(x, y, direction, user, gp));}
                 if(user.equals("player2Ult")) {attacks.add(new Meatball(x, y, direction, user, gp));}
                 break;
+            case "Math":
+                if(direction.equals("right")) {attacks.add(new SeriesBlaster(x, y - 50, direction, user, gp));}
+                if(direction.equals("left")) {attacks.add(new SeriesBlaster(x - 60, y - 50, direction, user, gp));}
+                gp.sound.playSFX("gasterBlaster");
+                break;
         }
         if(user.equals("player")) {gp.player.alive = true;}
         if(user.equals("player2")) {gp.player2.alive = true;}

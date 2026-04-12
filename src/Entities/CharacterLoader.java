@@ -32,13 +32,16 @@ public class CharacterLoader {
             case "Guy":
                 xSpeed = CharacterAttributes.guySpeed;
                 break;
+            case "Math":
+                xSpeed = CharacterAttributes.mathSpeed;
+                break;
         }
         return xSpeed;
     }
 
     public static int getBasicCOODOWN(String Character) {
         switch(Character){
-            case"Duck", "Zombie":
+            case"Duck", "Zombie","Math":
                 basicCOOLDOWN = 60;
                 break;
             case"Rice":
@@ -65,6 +68,9 @@ public class CharacterLoader {
             case "Guy":
                 maxHealth = CharacterAttributes.guyHealth;
                 break;
+            case "Math":
+                maxHealth = CharacterAttributes.mathHealth;
+                break;
         }
         return maxHealth;
     }
@@ -82,6 +88,9 @@ public class CharacterLoader {
                 break;
             case "Guy":
                 ultimateDELAY = CharacterAttributes.guyUltimateDelay;
+                break;
+            case "Math":
+                ultimateDELAY = CharacterAttributes.mathUltimateDelay;
                 break;
         }
         return ultimateDELAY;
@@ -103,6 +112,9 @@ public class CharacterLoader {
                 break;
             case "Jaydown":
                 inertia = 10;
+                break;
+            case "Math":
+                inertia = CharacterAttributes.mathInertia;
                 break;
         }
         return inertia;
