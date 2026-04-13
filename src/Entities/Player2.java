@@ -13,9 +13,7 @@ public class Player2 extends Entity {
     public Player2(GamePanel gp, KeyHandler keyH) {
         super(gp);
         this.keyH = keyH;
-
         ultimateProgress = 0;
-
         setDefaultValues();
     }
 
@@ -65,11 +63,18 @@ public class Player2 extends Entity {
         downLeft = characterImages[11];
     }
     public void update() {
-        upPressed = keyH.upPressed2;
-        leftPressed = keyH.leftPressed2;
-        rightPressed = keyH.rightPressed2;
         gp.cChecker.checkTile(this);
         entityUtil.updatePhysics(this);
+        if(keyH.upPressed2 && ySpeed <= 0) {
+            entityUtil.jump(this);
+        }
+        if(keyH.leftPressed2) {
+            entityUtil.moveLeft(this);
+            spriteCounter++;
+        } else if(keyH.rightPressed2) {
+            entityUtil.moveRight(this);
+            spriteCounter++;
+        } else {entityUtil.noMove(this);}
         basicCOUNTER++;
 
         ultimateNum++;

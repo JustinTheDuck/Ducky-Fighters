@@ -3,6 +3,29 @@ package Entities;
 import Main.KeyHandler;
 
 public class EntityUtil {
+
+    public void jump(Entity entity) {
+        if (entity.jump <= 2) {
+            entity.jump++;
+            System.out.println("jumping");
+            entity.ySpeed = 10;
+        }
+    }
+
+    public void moveLeft(Entity entity) {
+        entity.direction = "left";
+        if (!entity.touchingX) {entity.xAcceleration = entity.xAccelerationIncrease;}
+    }
+
+    public void moveRight(Entity entity) {
+        entity.direction = "right";
+        if (!entity.touchingX) {entity.xAcceleration = entity.xAccelerationIncrease;}
+    }
+
+    public void noMove(Entity entity) {
+        entity.xAcceleration = entity.xAccelerationDecay;
+    }
+
     public void updatePhysics(Entity entity) {
         if (!entity.touchingY && entity.fall <= 9) {
             entity.ySpeed -= entity.gravity;
@@ -15,23 +38,6 @@ public class EntityUtil {
             entity.ySpeed = 0;
             entity.jump = 0;
             entity.y = Math.round((float) entity.y/entity.gp.TileSize) * entity.gp.TileSize;
-        }
-
-        if(!entity.leftPressed && !entity.rightPressed) {entity.xAcceleration = entity.xAccelerationDecay;}
-        if (entity.upPressed || entity.leftPressed || entity.rightPressed) {
-            if (entity.upPressed && entity.jump <= 1 && entity.ySpeed <= 0) {
-                entity.jump++;
-                entity.ySpeed = 10;
-            }
-            if (entity.leftPressed) {
-                entity.direction = "left";
-                if (!entity.touchingX) {entity.xAcceleration = entity.xAccelerationIncrease;}
-            }
-            if (entity.rightPressed) {
-                entity.direction = "right";
-                if (!entity.touchingX) {entity.xAcceleration = entity.xAccelerationIncrease;}
-            }
-            entity.spriteCounter++;
         }
 
         switch(entity.direction) {
@@ -57,10 +63,7 @@ public class EntityUtil {
     }
 
     public void drawCharacter(Entity entity) {
-        if(entity.rolling) {
-            
-        } else {
-            if (entity.spriteCounter > 5) {
+            if (entity.spriteCounter > (10 - Math.abs(entity.xSpeed))) {
                 if (entity.spriteNum == 1) {entity.spriteNum = 2;}
                 else if (entity.spriteNum == 2) {entity.spriteNum = 3;}
                 else if (entity.spriteNum == 3) {entity.spriteNum = 4;}
@@ -95,5 +98,4 @@ public class EntityUtil {
                 if (entity.direction.equals("left")) {entity.image = entity.downLeft;}
             }
         }
-    }
 }

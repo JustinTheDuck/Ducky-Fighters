@@ -70,11 +70,18 @@ public class Player extends Entity{
     }
 
     public void update(){
-        upPressed = keyH.upPressed;
-        leftPressed = keyH.leftPressed;
-        rightPressed = keyH.rightPressed;
         gp.cChecker.checkTile(this);
         entityUtil.updatePhysics(this);
+        if(keyH.upPressed && ySpeed <= 0) {
+            entityUtil.jump(this);
+        }
+        if(keyH.leftPressed) {
+            entityUtil.moveLeft(this);
+            spriteCounter++;
+        } else if(keyH.rightPressed) {
+            entityUtil.moveRight(this);
+            spriteCounter++;
+        } else {entityUtil.noMove(this);}
 
         basicCOUNTER++;
 

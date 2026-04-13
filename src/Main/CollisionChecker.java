@@ -20,7 +20,7 @@ public class CollisionChecker {
         int entityBottomRow = entityBottomY/gp.TileSize;
 
         int tileNum1, tileNum2;
-        if ((int) ((entityLeftX - entity.xSpeed) / gp.TileSize) >= 0 && (int) ((entityRightX + entity.xSpeed) / gp.TileSize) < gp.maxScreenCol && entityBottomRow < gp.maxScreenRow && entityTopRow > 0) {
+        if ((int) ((entityLeftX - 5) / gp.TileSize) >= 0 && (int) ((entityRightX + 5) / gp.TileSize) < gp.maxScreenCol && entityBottomRow < gp.maxScreenRow && entityTopRow > 0) {
             switch (entity.direction) {
                 case "left":
                     entityLeftCol = (int) ((entityLeftX - entity.xSpeed) / gp.TileSize);
