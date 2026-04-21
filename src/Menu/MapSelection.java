@@ -1,8 +1,8 @@
 package Menu;
 
-import Main.GamePanel;
-
 import java.awt.*;
+
+import Main.GamePanel;
 
 public class MapSelection {
     GamePanel gp;

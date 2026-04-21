@@ -1,13 +1,10 @@
 package Entities;
 
-import Main.KeyHandler;
-
 public class EntityUtil {
 
     public void jump(Entity entity) {
         if (entity.jump <= 2) {
             entity.jump++;
-            System.out.println("jumping");
             entity.ySpeed = 10;
         }
     }
@@ -41,19 +38,18 @@ public class EntityUtil {
         }
 
         switch(entity.direction) {
-            case "right":
+            case "right" -> {
                 if(entity.xAcceleration == entity.xAccelerationIncrease) {entity.xSpeed = Math.min(entity.xSpeed + entity.xAcceleration, entity.maxSpeed);}
                 else if(entity.xAcceleration == entity.xAccelerationDecay) {entity.xSpeed = Math.max(entity.xSpeed + entity.xAcceleration, 0);}
-                break;
-            case "left":
+            }
+            case "left" -> {
                 if(entity.xAcceleration == entity.xAccelerationIncrease) {entity.xSpeed = Math.max(entity.xSpeed - entity.xAcceleration, -entity.maxSpeed);}
                 else if(entity.xAcceleration == entity.xAccelerationDecay) {entity.xSpeed = Math.min(entity.xSpeed - entity.xAcceleration, 0);}
-                break;
+            }
         }
 
         entity.x = Math.toIntExact(Math.round(entity.x + entity.xSpeed));
 
-        if (!entity.downPressed && !entity.upPressed) {entity.upDown = "null";}
         
         if(entity.y >= 500) {
             entity.y = 0;
@@ -64,26 +60,24 @@ public class EntityUtil {
 
     public void drawCharacter(Entity entity) {
             if (entity.spriteCounter > (10 - Math.abs(entity.xSpeed))) {
-                if (entity.spriteNum == 1) {entity.spriteNum = 2;}
-                else if (entity.spriteNum == 2) {entity.spriteNum = 3;}
-                else if (entity.spriteNum == 3) {entity.spriteNum = 4;}
-                else if (entity.spriteNum == 4) {entity.spriteNum = 1;}
+                entity.spriteNum++;
+                if(entity.spriteNum > 4) {entity.spriteNum = 1;}
                 entity.spriteCounter = 0;
             }
             
             switch (entity.direction) {
-                case "right":
+                case "right" -> {
                     if (entity.spriteNum == 1) {entity.image = entity.right1;}
                     if (entity.spriteNum == 2) {entity.image = entity.right2;}
                     if (entity.spriteNum == 3) {entity.image = entity.right3;}
                     if (entity.spriteNum == 4) {entity.image = entity.right4;}
-                    break;
-                case "left":
+                }
+                case "left" -> {
                     if (entity.spriteNum == 1) {entity.image = entity.left1;}
                     if (entity.spriteNum == 2) {entity.image = entity.left2;}
                     if (entity.spriteNum == 3) {entity.image = entity.left3;}
                     if (entity.spriteNum == 4) {entity.image = entity.left4;}
-                    break;
+                }
             }
             if (entity.ySpeed > 0.5) {entity.upDown = "up";}
             else if(entity.ySpeed < -0.5) {entity.upDown = "down";}

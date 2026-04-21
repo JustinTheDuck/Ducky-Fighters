@@ -1,8 +1,8 @@
 package GUI;
 
-import Main.GamePanel;
-
 import java.awt.*;
+
+import Main.GamePanel;
 
 public class MatchTimer {
     GamePanel gp;

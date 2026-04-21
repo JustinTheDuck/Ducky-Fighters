@@ -1,6 +1,7 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
+import Entities.PlayerUtil;
 import Main.GamePanel;
 
 import java.awt.*;
@@ -43,7 +44,7 @@ public class Meatball extends Projectile {
                 spriteNumber = 1;
             }
         }
-        if(collided(x, y, hitbox, user)) {
+        if(PlayerUtil.collided(x, y, hitbox, user)) {
             if(user.equals("playerUlt")) {gp.player2.health -= damage;}
             else if(user.equals("player2Ult")) {gp.player.health -= damage;}
             life = 0;

@@ -1,9 +1,10 @@
 package Ultimate;
 
+import java.awt.*;
+
+import Entities.PlayerUtil;
 import Main.GamePanel;
 import Main.KeyHandler;
-
-import java.awt.*;
 
 public class Ultimate {
     GamePanel gp;
@@ -16,9 +17,6 @@ public class Ultimate {
 
     public static boolean[] playerInfo = new boolean[2];
     public static boolean[] player2Info = new boolean[2];
-
-    public static int[] playerHitbox = new int[4];
-    public static int[] player2Hitbox = new int[4];
 
     public static int SpriteNum;
     public static int SpriteCounter;
@@ -34,14 +32,14 @@ public class Ultimate {
     }
 
     public void updateHitbox() {
-        playerHitbox[0] = gp.player.x + gp.player.solidArea.x;
-        playerHitbox[1] = gp.player.x + gp.player.solidArea.x + gp.player.solidArea.width;
-        playerHitbox[2] = gp.player.y + gp.player.solidArea.y;
-        playerHitbox[3] = gp.player.y + gp.player.solidArea.y + gp.player.solidArea.height;
-        player2Hitbox[0] = gp.player2.x + gp.player2.solidArea.x;
-        player2Hitbox[1] = gp.player2.x + gp.player2.solidArea.x + gp.player2.solidArea.width;
-        player2Hitbox[2] = gp.player2.y + gp.player2.solidArea.y;
-        player2Hitbox[3] = gp.player2.y + gp.player2.solidArea.y + gp.player2.solidArea.height;
+        PlayerUtil.playerHitbox[0] = gp.player.x + gp.player.solidArea.x;
+        PlayerUtil.playerHitbox[1] = gp.player.x + gp.player.solidArea.x + gp.player.solidArea.width;
+        PlayerUtil.playerHitbox[2] = gp.player.y + gp.player.solidArea.y;
+        PlayerUtil.playerHitbox[3] = gp.player.y + gp.player.solidArea.y + gp.player.solidArea.height;
+        PlayerUtil.player2Hitbox[0] = gp.player2.x + gp.player2.solidArea.x;
+        PlayerUtil.player2Hitbox[1] = gp.player2.x + gp.player2.solidArea.x + gp.player2.solidArea.width;
+        PlayerUtil.player2Hitbox[2] = gp.player2.y + gp.player2.solidArea.y;
+        PlayerUtil.player2Hitbox[3] = gp.player2.y + gp.player2.solidArea.y + gp.player2.solidArea.height;
     }
 
     public void defaultValues() {

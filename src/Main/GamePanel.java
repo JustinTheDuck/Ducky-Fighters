@@ -2,6 +2,7 @@ package Main;
 
 import Entities.Player;
 import Entities.Player2;
+import Entities.PlayerUtil;
 import GUI.*;
 import Objects.Projectiles.ProjectileManager;
 
@@ -46,6 +47,7 @@ public class GamePanel extends JPanel implements Runnable {
     //For Entity use
     public Player player = new Player(this, keyH);
     public Player2 player2 = new Player2(this, keyH);
+    public PlayerUtil playerUtil = new PlayerUtil(this);
     public Ultimate ultimate = new Ultimate(this, keyH);
     public ProjectileManager projectiles = new ProjectileManager(this);
 

@@ -1,6 +1,7 @@
 package Ultimate;
 
 import Constants.Damage;
+import Entities.PlayerUtil;
 import Main.GamePanel;
 import Main.KeyHandler;
 
@@ -65,23 +66,13 @@ public class DuckUltimate {
         if(gp.player.direction.equals("right")) {xOffset = 20;}
         if(gp.player2.direction.equals("left")) {xOffset2 = -15;}
         if(gp.player2.direction.equals("right")) {xOffset2 = 20;}
-        //Basic Hitbox of Player 1
-        basicHitbox[0] = xOffset + gp.player.x + BasicHitbox.x;
-        basicHitbox[1] = xOffset + gp.player.x + BasicHitbox.x + BasicHitbox.width;
-        basicHitbox[2] = gp.player.y + BasicHitbox.y;
-        basicHitbox[3] = gp.player.y + BasicHitbox.y + BasicHitbox.height;
-        //Basic Hitbox of Player 2
-        basicHitbox2[0] = xOffset + gp.player2.x + BasicHitbox.x;
-        basicHitbox2[1] = xOffset + gp.player2.x + BasicHitbox.x + BasicHitbox.width;
-        basicHitbox2[2] = gp.player2.y + BasicHitbox.y;
-        basicHitbox2[3] = gp.player2.y + BasicHitbox.y + BasicHitbox.height;
     }
 
     public void updateP1() {
         updateHitbox();
         if(Ultimate.playerInfo[0]) {
             basicCounter++;
-            if(!basicHit && Ultimate.player2Hitbox[1] >= basicHitbox[0] && Ultimate.player2Hitbox[0] <= basicHitbox[1] && Ultimate.player2Hitbox[3] >= basicHitbox[2] && Ultimate.player2Hitbox[2] <= basicHitbox[3]) {gp.player2.health -= DAMAGE; basicHit = true; gp.player.basicCOUNTER = 0;}
+            if(!basicHit && PlayerUtil.collided(xOffset + gp.player.x, gp.player.y, BasicHitbox, "player")) {gp.player2.health -= DAMAGE; basicHit = true; gp.player.basicCOUNTER = 0;}
             //When to kill Punch
             if (life <= basicCounter) {gp.player.basicCOUNTER = 0; Ultimate.playerInfo[0] = false; basicCounter = 0; basicHit = false;}
         }
@@ -97,7 +88,7 @@ public class DuckUltimate {
         updateHitbox();
         if(Ultimate.player2Info[0]) {
             basicCounter2++;
-            if(!basicHit2 && Ultimate.playerHitbox[1] >= basicHitbox2[0] && Ultimate.playerHitbox[0] <= basicHitbox2[1] && Ultimate.playerHitbox[3] >= basicHitbox2[2] && Ultimate.playerHitbox[2] <= basicHitbox2[3]) {gp.player.health -= DAMAGE; basicHit2 = true; gp.player2.basicCOUNTER = 0;}
+            if(!basicHit2 && PlayerUtil.collided(xOffset2 + gp.player2.x, gp.player2.y, BasicHitbox, "player2")) {gp.player.health -= DAMAGE; basicHit2 = true; gp.player2.basicCOUNTER = 0;}
             //When to kill Punch
             if (life <= basicCounter2) {gp.player2.basicCOUNTER = 0; Ultimate.player2Info[0] = false; basicCounter2 = 0; basicHit2 = false;}
         }

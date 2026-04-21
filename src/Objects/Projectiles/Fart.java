@@ -1,6 +1,7 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
+import Entities.PlayerUtil;
 import Main.GamePanel;
 
 import java.awt.*;
@@ -30,7 +31,7 @@ public class Fart extends Projectile{
         } else if (direction.equals("left")) {
             x -= xSpeed;
         }
-        if(collided(x, y, hitbox, user)) {
+        if(PlayerUtil.collided(x, y, hitbox, user)) {
             if(user.equals("player")) {gp.player2.health -= damage;}
             else if(user.equals("player2")) {gp.player.health -= damage;}
         }

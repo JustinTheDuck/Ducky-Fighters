@@ -1,10 +1,10 @@
 package Entities;
 
-import Main.GamePanel;
-import Main.KeyHandler;
-
 import java.awt.*;
 import java.awt.image.BufferedImage;
+
+import Main.GamePanel;
+import Main.KeyHandler;
 
 public class Player extends Entity{
     KeyHandler keyH;
@@ -24,6 +24,7 @@ public class Player extends Entity{
         ultimateProgress = 0;
 
         setDefaultValues();
+        CharacterLoader.init();
     }
 
     public void setDefaultValues(){
@@ -42,11 +43,13 @@ public class Player extends Entity{
     }
 
     public void startGame() {
-        xSpeed = CharacterLoader.getCharacterSpeed(Character);
-        maxHealth = CharacterLoader.getCharacterMaxHealth(Character);
-        ultimateDELAY = CharacterLoader.getCharacterUltimateDelay(Character);
-        basicCOOLDOWN = CharacterLoader.getBasicCOODOWN(Character);
-        inertia = CharacterLoader.getCharacterInertia(Character);
+        Character character = CharacterLoader.getCharacter(Character);
+        xSpeed = character.xSpeed;
+        maxHealth = character.maxHealth;
+        ultimateDELAY = character.ultimateDELAY;
+        basicCOOLDOWN = character.basicCOOLDOWN;
+        inertia = character.inertia;
+        specialCOOLDOWN = character.specialCOOLDOWN;
         xAccelerationDecay = xAccelerationDecay / inertia;
         xAccelerationIncrease = xAccelerationIncrease / inertia;
         health = maxHealth;
@@ -82,7 +85,7 @@ public class Player extends Entity{
             entityUtil.moveRight(this);
             spriteCounter++;
         } else {entityUtil.noMove(this);}
-
+        playerUtil.updateSpecial(this);
         basicCOUNTER++;
 
         //increment ultimate meter based on DELAY and completion time

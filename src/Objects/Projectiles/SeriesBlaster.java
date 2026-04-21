@@ -1,6 +1,7 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
+import Entities.PlayerUtil;
 import Main.GamePanel;
 
 import java.awt.*;
@@ -30,9 +31,9 @@ public class SeriesBlaster extends Projectile{
         maxLife = 120;
         life = maxLife;
         damage = Damage.beamDamage;
-        hitbox = new Rectangle(0,0, 3 * gp.TileSize, 3 * gp.TileSize);
+        spriteNumber = 1;
+        hitbox = new Rectangle(0,0, 10 * gp.TileSize, 10 * gp.TileSize);
         this.gp = gp;
-        image = getImage("projectiles/fart/Fart");
     }
 
     @Override
@@ -43,9 +44,14 @@ public class SeriesBlaster extends Projectile{
         } else if (direction.equals("left")) {
             x -= xSpeed;
         }
-        if(collided(x, y, hitbox, user)) {
+        if(PlayerUtil.collided(x, y, hitbox, user)) {
             if(user.equals("player")) {gp.player2.health -= damage;}
             else if(user.equals("player2")) {gp.player.health -= damage;}
+        }
+        spriteCounter++;
+        if(spriteCounter > 9 && spriteNumber < 5) {
+            spriteNumber++;
+            spriteCounter = 0;
         }
     }
 

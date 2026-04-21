@@ -35,16 +35,4 @@ public abstract class Projectile {
         }
         return image;
     }
-    public boolean collided(int x, int y, Rectangle hitbox, String user) {
-        int xLeft = x + hitbox.x;
-        int xRight = x + hitbox.x + hitbox.width;
-        int yBottom = y + hitbox.y + hitbox.height;
-        int yTop = y + hitbox.y;
-        if (user.equals("player2") || user.equals("player2Ult")) {
-            return Ultimate.playerHitbox[1] >= xLeft && Ultimate.playerHitbox[0] <= xRight && Ultimate.playerHitbox[3] >= yTop && Ultimate.playerHitbox[2] <= yBottom;
-        } else if (user.equals("player") || user.equals("playerUlt")) {
-            return Ultimate.player2Hitbox[1] >= xLeft && Ultimate.player2Hitbox[0] <= xRight && Ultimate.player2Hitbox[3] >= yTop && Ultimate.player2Hitbox[2] <= yBottom;
-        }
-        return false;
-    }
 }

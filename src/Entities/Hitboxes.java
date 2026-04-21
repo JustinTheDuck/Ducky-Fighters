@@ -1,9 +1,10 @@
 package Entities;
 
-import Main.GamePanel;
 import Objects.Projectiles.ProjectileManager;
 
 import java.awt.*;
+
+import Main.GamePanel;
 
 import static Objects.Projectiles.ProjectileManager.attacks;
 

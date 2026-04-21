@@ -1,6 +1,7 @@
 package Ultimate;
 
 import Constants.Damage;
+import Entities.PlayerUtil;
 import Main.GamePanel;
 import Main.KeyHandler;
 
@@ -82,7 +83,7 @@ public class ZombieUltimate {
         //Player 2 Punch
         if(Ultimate.player2Info[0] && gp.player2.Character.equals("Zombie")) {
             basicCounter2++;
-            if(!basicHit2 && Ultimate.playerHitbox[1] >= basicHitbox2[0] && Ultimate.playerHitbox[0] <= basicHitbox2[1] && Ultimate.playerHitbox[3] >= basicHitbox2[2] && Ultimate.playerHitbox[2] <= basicHitbox2[3]) {gp.player.health -= Damage.zombiePunchDamage; basicHit2 = true; gp.player2.basicCOUNTER = 0;}
+            if(!basicHit2 && PlayerUtil.collided(gp.player.x, gp.player.y, BasicHitbox, "player")) {gp.player.health -= Damage.zombiePunchDamage; basicHit2 = true; gp.player2.basicCOUNTER = 0;}
             //When to kill Punch
             if (life <= basicCounter2) {gp.player2.basicCOUNTER = 0; Ultimate.player2Info[0] = false; basicCounter2 = 0; basicHit2 = false;}
         }
@@ -100,7 +101,7 @@ public class ZombieUltimate {
         //Player 1 Punch
         if(Ultimate.playerInfo[0]) {
             basicCounter++;
-            if(!basicHit && Ultimate.player2Hitbox[1] >= basicHitbox[0] && Ultimate.player2Hitbox[0] <= basicHitbox[1] && Ultimate.player2Hitbox[3] >= basicHitbox[2] && Ultimate.player2Hitbox[2] <= basicHitbox[3]) {gp.player2.health -= Damage.zombiePunchDamage; basicHit = true; gp.player.basicCOUNTER = 0;}
+            if(!basicHit && PlayerUtil.collided(gp.player2.x, gp.player2.y, BasicHitbox, "player2")) {gp.player2.health -= Damage.zombiePunchDamage; basicHit = true; gp.player.basicCOUNTER = 0;}
             //When to kill Punch
             if (life <= basicCounter) {gp.player.basicCOUNTER = 0; Ultimate.playerInfo[0] = false; basicCounter = 0; basicHit = false;}
         }

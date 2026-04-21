@@ -84,6 +84,9 @@ public class CharacterSelection {
         characterNames[4][0] = "Jaydown";
         tempImage = getImage(characterNames[4][0] + "/character_images/" + characterNames[4][0] + "_RightWalk1");
         characterImages[4][0] = tempImage.getSubimage(0, 100, 500, 250);
+        characterNames[5][0] = "Math";
+        tempImage = getImage(characterNames[5][0] + "/character_images/" + characterNames[5][0] + "_RightWalk1");
+        characterImages[5][0] = tempImage.getSubimage(0, 0, 24, 12);
     }
 
     public void drawCharacterSelection(Graphics2D g2) {

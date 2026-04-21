@@ -1,10 +1,10 @@
 package Entities;
 
-import Main.GamePanel;
-import Main.KeyHandler;
-
 import java.awt.*;
 import java.awt.image.BufferedImage;
+
+import Main.GamePanel;
+import Main.KeyHandler;
 
 public class Player2 extends Entity {
 
@@ -36,13 +36,15 @@ public class Player2 extends Entity {
     }
 
     public void startGame() {
-        xSpeed = CharacterLoader.getCharacterSpeed(Character);
-        maxHealth = CharacterLoader.getCharacterMaxHealth(Character);
-        ultimateDELAY = CharacterLoader.getCharacterUltimateDelay(Character);
-        basicCOOLDOWN = CharacterLoader.getBasicCOODOWN(Character);
-        inertia = CharacterLoader.getCharacterInertia(Character);
+        Character character = CharacterLoader.getCharacter(Character);
+        xSpeed = character.xSpeed;
+        maxHealth = character.maxHealth;
+        ultimateDELAY = character.ultimateDELAY;
+        basicCOOLDOWN = character.basicCOOLDOWN;
+        inertia = character.inertia;
         xAccelerationDecay = xAccelerationDecay / inertia;
         xAccelerationIncrease = xAccelerationIncrease / inertia;
+        specialCOOLDOWN = character.specialCOOLDOWN;
         health = maxHealth;
         getPlayerImages();
     }

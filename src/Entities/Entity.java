@@ -1,16 +1,17 @@
 package Entities;
 
-import Main.GamePanel;
-
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Objects;
+import javax.imageio.ImageIO;
+
+import Main.GamePanel;
 
 public class Entity {
     public GamePanel gp;
     public EntityUtil entityUtil = new EntityUtil();
+    public PlayerUtil playerUtil = new PlayerUtil(gp);
     //Entity Data
     public int x, y;
     public double ySpeed;
@@ -38,6 +39,9 @@ public class Entity {
     public int basicCOOLDOWN;
     public int basicCOUNTER;
 
+    public int specialCOOLDOWN;
+    public int specialCOUNTER;
+
     //Constants
     public final double gravity = 0.5;
 
@@ -60,7 +64,6 @@ public class Entity {
     public double xAccelerationIncrease = 0.25;
     public final double baseAcceleration = 0.25;
 
-    boolean leftPressed, rightPressed, upPressed, downPressed;
 
     public Entity(GamePanel gp) {
         this.gp = gp;
@@ -69,9 +72,7 @@ public class Entity {
     public BufferedImage getImage(String filePath) {
         try {
             image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(filePath + ".png")));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        } catch (IOException e) {}
         return image;
     }
 }

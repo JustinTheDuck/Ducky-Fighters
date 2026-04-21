@@ -56,14 +56,6 @@ public class ProjectileManager extends Entity {
         for (int i = attacks.size() - 1; i >= 0; i--) {
             attacks.get(i).update();
             if(attacks.get(i).life <= 0) {
-                switch(attacks.get(i).user) {
-                    case "player":
-                        gp.player.alive = false;
-                        break;
-                    case "player2":
-                        gp.player2.alive = false;
-                        break;
-                }
                 attacks.remove(i);
             }
         }

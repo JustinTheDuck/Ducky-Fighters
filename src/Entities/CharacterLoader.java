@@ -8,119 +8,78 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class CharacterLoader {
-    //Default values
-    static int xSpeed = 10;
-    static int maxHealth = 10000;
-    static int ultimateDELAY = 50;
-    static int basicCOOLDOWN = -1;
-    static int inertia = 1;
     static BufferedImage[] characterImages = new BufferedImage[12];
     static BufferedImage image;
 
+    static Character Duck = new Character();
+    static Character Rice = new Character();
+    static Character Zombie = new Character();
+    static Character Guy = new Character();
+    static Character Math = new Character();
 
-    public static int getCharacterSpeed(String Character) {
-        switch(Character){
-            case "Duck":
-                xSpeed = CharacterAttributes.duckSpeed;
-                break;
-            case"Rice":
-                xSpeed = CharacterAttributes.riceSpeed;
-                break;
-            case "Zombie":
-                xSpeed = CharacterAttributes.zombieSpeed;
-                break;
-            case "Guy":
-                xSpeed = CharacterAttributes.guySpeed;
-                break;
-            case "Math":
-                xSpeed = CharacterAttributes.mathSpeed;
-                break;
-        }
-        return xSpeed;
+    public static void init() {
+        Duck.characterImages = getPlayerImages("Duck");
+        Duck.inertia = CharacterAttributes.duckInertia;
+        Duck.xSpeed = CharacterAttributes.duckSpeed;
+        Duck.maxHealth = CharacterAttributes.duckHealth;
+        Duck.ultimateDELAY = CharacterAttributes.duckUltimateDelay;
+        Duck.basicCOOLDOWN = CharacterAttributes.duckBasicCooldown;
+        Duck.specialCOOLDOWN = CharacterAttributes.duckSpecialCOOLDOWN;
+
+        Rice.characterImages = getPlayerImages("Rice");
+        Rice.inertia = CharacterAttributes.riceInertia;
+        Rice.xSpeed = CharacterAttributes.riceSpeed;
+        Rice.maxHealth = CharacterAttributes.riceHealth;
+        Rice.ultimateDELAY = CharacterAttributes.riceUltimateDelay;
+        Rice.basicCOOLDOWN = CharacterAttributes.riceBasicCooldown;
+        Rice.specialCOOLDOWN = CharacterAttributes.riceSpecialCOOLDOWN;
+
+        Zombie.characterImages = getPlayerImages("Zombie");
+        Zombie.inertia = CharacterAttributes.zombieInertia;
+        Zombie.xSpeed = CharacterAttributes.zombieSpeed;
+        Zombie.maxHealth = CharacterAttributes.zombieHealth;
+        Zombie.ultimateDELAY = CharacterAttributes.zombieUltimateDelay;
+        Zombie.basicCOOLDOWN = CharacterAttributes.zombieBasicCooldown;
+        Zombie.specialCOOLDOWN = CharacterAttributes.zombieSpecialCOOLDOWN;
+
+        Guy.characterImages = getPlayerImages("Guy");
+        Guy.inertia = CharacterAttributes.guyInertia;
+        Guy.xSpeed = CharacterAttributes.guySpeed;
+        Guy.maxHealth = CharacterAttributes.guyHealth;
+        Guy.ultimateDELAY = CharacterAttributes.guyUltimateDelay;
+        Guy.basicCOOLDOWN = CharacterAttributes.guyBasicCooldown;
+        Guy.specialCOOLDOWN = CharacterAttributes.guySpecialCOOLDOWN;
+
+        Math.characterImages = getPlayerImages("Math");
+        Math.inertia = CharacterAttributes.mathInertia;
+        Math.xSpeed = CharacterAttributes.mathSpeed;
+        Math.maxHealth = CharacterAttributes.mathHealth;
+        Math.ultimateDELAY = CharacterAttributes.mathUltimateDelay;
+        Math.basicCOOLDOWN = CharacterAttributes.mathBasicCooldown;
+        Math.specialCOOLDOWN = CharacterAttributes.mathSpecialCOOLDOWN;
     }
 
-    public static int getBasicCOODOWN(String Character) {
-        switch(Character){
-            case"Duck", "Zombie","Math":
-                basicCOOLDOWN = 60;
-                break;
-            case"Rice":
-                basicCOOLDOWN = -1;
-                break;
-            case "Guy":
-                basicCOOLDOWN = 180;
-                break;
-        }
-        return basicCOOLDOWN;
-    }
-
-    public static int getCharacterMaxHealth(String Character) {
-        switch(Character){
+    public static Character getCharacter(String Character) {
+        Character character = new Character();
+        switch(Character) {
             case "Duck":
-                maxHealth = CharacterAttributes.duckHealth;
+                character = Duck;
                 break;
             case "Rice":
-                maxHealth = CharacterAttributes.riceHealth;
+                character = Rice;
                 break;
             case "Zombie":
-                maxHealth = CharacterAttributes.zombieHealth;
+                character = Zombie;
                 break;
             case "Guy":
-                maxHealth = CharacterAttributes.guyHealth;
+                character = Guy;
                 break;
             case "Math":
-                maxHealth = CharacterAttributes.mathHealth;
+                character = Math;
                 break;
         }
-        return maxHealth;
+        return character;
     }
-
-    public static int getCharacterUltimateDelay(String Character) {
-        switch(Character){
-            case "Duck":
-                ultimateDELAY = CharacterAttributes.duckUltimateDelay;
-                break;
-            case "Rice":
-                ultimateDELAY = CharacterAttributes.riceUltimateDelay;
-                break;
-            case "Zombie":
-                ultimateDELAY = CharacterAttributes.zombieUltimateDelay;
-                break;
-            case "Guy":
-                ultimateDELAY = CharacterAttributes.guyUltimateDelay;
-                break;
-            case "Math":
-                ultimateDELAY = CharacterAttributes.mathUltimateDelay;
-                break;
-        }
-        return ultimateDELAY;
-    }
-
-    public static int getCharacterInertia(String Character) {
-        switch(Character){
-            case "Duck":
-                inertia = CharacterAttributes.duckInertia;
-                break;
-            case "Rice":
-                inertia = CharacterAttributes.riceInertia;
-                break;
-            case "Zombie":
-                inertia = CharacterAttributes.zombieInertia;
-                break;
-            case "Guy":
-                inertia = CharacterAttributes.guyInertia;
-                break;
-            case "Jaydown":
-                inertia = 10;
-                break;
-            case "Math":
-                inertia = CharacterAttributes.mathInertia;
-                break;
-        }
-        return inertia;
-    }
-
-
     public static BufferedImage[] getPlayerImages(String character){
         characterImages[0] = getImage(character + "/character_images/" + character + "_RightWalk1");
         characterImages[1] = getImage(character + "/character_images/" + character + "_RightWalk2");

@@ -1,8 +1,9 @@
 package GUI;
 
+import javax.imageio.ImageIO;
+
 import Main.GamePanel;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -47,22 +48,18 @@ public class SpecialAttackBar {
     }
 
     public void draw(Graphics2D g2) {
-        double percent;
-        for (int i = attacks.size() - 1; i >= 0; i--) {
-            percent = attacks.get(i).getPercent();
-            if(attacks.get(i).user.equals("player")) {
-                if(percent >= 75) {g2.drawImage(spclBarRight_0, xLocation, yLocal, xSize / 2, ySize / 2, null);}
-                if(percent < 75 && percent >= 50) {g2.drawImage(spclBarRight_1, xLocation, yLocal, xSize / 2, ySize / 2, null);}
-                if(percent < 50 && percent >= 25) {g2.drawImage(spclBarRight_2, xLocation, yLocal, xSize / 2, ySize / 2, null);}
-                if(percent < 25) {g2.drawImage(spclBarRight_3, xLocation, yLocal, xSize / 2, ySize / 2, null);}
-            }
-            if(attacks.get(i).user.equals("player2")) {
-                if(percent >= 75) {g2.drawImage(spclBarLeft_0, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
-                if(percent < 75 && percent >= 50) {g2.drawImage(spclBarLeft_1, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
-                if(percent < 50 && percent >= 25) {g2.drawImage(spclBarLeft_2, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
-                if(percent < 25) {g2.drawImage(spclBarLeft_3, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
-            }
-        }
+        double percent = (double) gp.player.specialCOUNTER / gp.player.specialCOOLDOWN * 100;
+        if(percent >= 75) {g2.drawImage(spclBarRight_3, xLocation, yLocal, xSize / 2, ySize / 2, null);}
+        if(percent < 75 && percent >= 50) {g2.drawImage(spclBarRight_2, xLocation, yLocal, xSize / 2, ySize / 2, null);}
+        if(percent < 50 && percent >= 25) {g2.drawImage(spclBarRight_1, xLocation, yLocal, xSize / 2, ySize / 2, null);}
+        if(percent < 25) {g2.drawImage(spclBarRight_0, xLocation, yLocal, xSize / 2, ySize / 2, null);}
+
+        percent = (double) gp.player2.specialCOUNTER / gp.player2.specialCOOLDOWN * 100;
+        if(percent >= 75) {g2.drawImage(spclBarLeft_3, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
+        if(percent < 75 && percent >= 50) {g2.drawImage(spclBarLeft_2, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
+        if(percent < 50 && percent >= 25) {g2.drawImage(spclBarLeft_1, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
+        if(percent < 25) {g2.drawImage(spclBarLeft_0, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
+
         if(!gp.player.alive) {g2.drawImage(spclBarRight_4, xLocation, yLocal, xSize / 2, ySize / 2, null);}
         if(!gp.player2.alive) {g2.drawImage(spclBarLeft_4, gp.ScreenWidth - xLocation - xSize / 2, yLocal, xSize / 2, ySize / 2, null);}
     }
