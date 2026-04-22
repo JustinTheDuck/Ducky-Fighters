@@ -1,6 +1,6 @@
 package Menu;
 
-import Entities.CharacterLoader;
+import Entities.CharacterManager;
 import Main.GamePanel;
 
 import java.awt.*;
@@ -92,8 +92,8 @@ public class CharacterSelection {
                 g2.setColor(c);
                 g2.fillRect(offset + (width + characterOffset) * b, gp.TileSize + offset + (width + characterOffset) * a, width, 2 * height);
                 g2.setColor(Color.BLACK);
-                if(CharacterLoader.characters.size() > index) {
-                    text = CharacterLoader.characters.get(index).name;
+                if(CharacterManager.characters.size() > index) {
+                    text = CharacterManager.characters.get(index).name;
                 } else {
                     text = "Andy's fault";
                 }
@@ -103,8 +103,8 @@ public class CharacterSelection {
                 g2.fillRect(offset + (width + characterOffset) * b, gp.TileSize + offset + width - textHeight + (width + characterOffset) * a, width, textHeight);
                 g2.setColor(Color.WHITE);
                 g2.drawString(text, offset + (width + characterOffset) * b + 5, gp.TileSize + offset + width + (width + characterOffset) * a - 7);
-                if(CharacterLoader.characters.size() > index) {
-                    g2.drawImage(CharacterLoader.characters.get(index).characterSelection, offset + (width + characterOffset) * b, gp.TileSize + offset + width - height - textHeight + (width + characterOffset) * a, width, height, null);
+                if(CharacterManager.characters.size() > index) {
+                    g2.drawImage(CharacterManager.characters.get(index).characterSelection, offset + (width + characterOffset) * b, gp.TileSize + offset + width - height - textHeight + (width + characterOffset) * a, width, height, null);
                 }
                 int[] hitbox = new int[4];
                 hitbox[0] = (int) ((offset + (width + characterOffset) * b) * gp.ui.widthFactor);
@@ -117,16 +117,16 @@ public class CharacterSelection {
                         xLocation2 = offset + (width + characterOffset) * b + textHeight / 2;
                         yLocation2 = gp.TileSize + offset + (width + characterOffset) * a;
                         currentPlayerSelection = 3; delay = 0;
-                        player2Image = CharacterLoader.characters.get(index).characterSelection;
-                        character2 = CharacterLoader.characters.get(index).name;
+                        player2Image = CharacterManager.characters.get(index).characterSelection;
+                        character2 = CharacterManager.characters.get(index).name;
                     }
                     if(currentPlayerSelection == 1 && delay >= 10) {
                         player1Selected = true;
                         xLocation1 = offset + (width + characterOffset) * b + textHeight / 2;
                         yLocation1 = gp.TileSize + offset + (width + characterOffset) * a;
                         currentPlayerSelection = 2; delay = 0;
-                        player1Image = CharacterLoader.characters.get(index).characterSelection;
-                        character1 = CharacterLoader.characters.get(index).name;
+                        player1Image = CharacterManager.characters.get(index).characterSelection;
+                        character1 = CharacterManager.characters.get(index).name;
                     }
                 }
             }

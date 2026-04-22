@@ -1,7 +1,6 @@
 package Entities;
 
 import java.awt.*;
-import java.awt.image.BufferedImage;
 
 import Main.GamePanel;
 import Main.KeyHandler;
@@ -36,7 +35,7 @@ public class Player2 extends Entity {
     }
 
     public void startGame() {
-        Character character = CharacterLoader.getCharacter(Character);
+        Character character = CharacterManager.getCharacter(Character);
         xSpeed = character.xSpeed;
         maxHealth = character.maxHealth;
         ultimateDELAY = character.ultimateDELAY;
@@ -50,7 +49,7 @@ public class Player2 extends Entity {
     }
 
     public void getPlayerImages() {
-        characterImages = CharacterLoader.getPlayerImages(Character);
+        characterImages = CharacterManager.getPlayerImages(Character);
         right1 = characterImages[0];
         right2 = characterImages[1];
         right3 = characterImages[2];

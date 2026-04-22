@@ -7,8 +7,6 @@ import Main.GamePanel;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-import static Entities.CharacterLoader.getImage;
-
 public class SeriesBlaster extends Projectile{
     GamePanel gp;
 

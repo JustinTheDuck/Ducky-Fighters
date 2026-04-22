@@ -1,7 +1,6 @@
 package Entities;
 
 import Constants.CharacterAttributes;
-import Objects.Projectiles.Projectile;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -9,7 +8,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class CharacterLoader {
+public class CharacterManager {
     public static ArrayList<Character> characters = new ArrayList<>();
     static BufferedImage[] characterImages = new BufferedImage[12];
     static BufferedImage image;
@@ -67,9 +66,9 @@ public class CharacterLoader {
     }
 
     public static BufferedImage getImage(String filePath) {
-        try {image = ImageIO.read((CharacterLoader.class.getClassLoader().getResourceAsStream("player/" + filePath + ".png")));}
+        try {image = ImageIO.read((CharacterManager.class.getClassLoader().getResourceAsStream("player/" + filePath + ".png")));}
         catch (Exception e) {
-            try {image = ImageIO.read(Objects.requireNonNull(CharacterLoader.class.getClassLoader().getResourceAsStream("menu/error/Missing_Tile.png"))); System.out.println("Error: " + filePath + " not found");} catch (
+            try {image = ImageIO.read(Objects.requireNonNull(CharacterManager.class.getClassLoader().getResourceAsStream("menu/error/Missing_Tile.png"))); System.out.println("Error: " + filePath + " not found");} catch (
                     IOException ex) {throw new RuntimeException(ex);}}
         return image;
     }

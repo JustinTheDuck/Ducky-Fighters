@@ -1,6 +1,6 @@
 package Menu;
 
-import Entities.CharacterLoader;
+import Entities.CharacterManager;
 import Main.GamePanel;
 
 import javax.imageio.ImageIO;
@@ -144,9 +144,9 @@ public class Title {
     }
 
     private BufferedImage getImage(String filePath) {
-        try {image = ImageIO.read((CharacterLoader.class.getClassLoader().getResourceAsStream("menu/" + filePath + ".png")));}
+        try {image = ImageIO.read((CharacterManager.class.getClassLoader().getResourceAsStream("menu/" + filePath + ".png")));}
         catch (Exception e) {
-            try {image = ImageIO.read(Objects.requireNonNull(CharacterLoader.class.getClassLoader().getResourceAsStream("menu/error/Missing_Tile.png"))); System.out.println("Error: " + filePath + " not found");} catch (
+            try {image = ImageIO.read(Objects.requireNonNull(CharacterManager.class.getClassLoader().getResourceAsStream("menu/error/Missing_Tile.png"))); System.out.println("Error: " + filePath + " not found");} catch (
                     IOException ex) {throw new RuntimeException(ex);}}
         return image;
     }
