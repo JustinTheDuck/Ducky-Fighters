@@ -47,5 +47,5 @@ public final class CharacterAttributes {
     public final static int mathUltimateDelay = 5;
     public final static int mathInertia = 1;
     public final static int mathBasicCooldown = 60;
-    public final static int mathSpecialCOOLDOWN = 50;
+    public final static int mathSpecialCOOLDOWN = 240;
 }
