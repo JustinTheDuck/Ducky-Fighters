@@ -85,7 +85,7 @@ public class Player extends Entity{
             entityUtil.moveRight(this);
             spriteCounter++;
         } else {entityUtil.noMove(this);}
-        playerUtil.updateSpecial(this);
+        gp.playerUtil.updateSpecial(this);
         basicCOUNTER++;
 
         //increment ultimate meter based on DELAY and completion time

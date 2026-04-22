@@ -90,6 +90,7 @@ public class Player2 extends Entity {
         if (keyH.spclPressed2 && !alive) {
             gp.projectiles.attack(Character, x, y, direction, "player2");
         }
+        gp.playerUtil.updateSpecial(this);
     }
 
     public void addXVelocity(double xVelocity) {

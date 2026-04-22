@@ -1,82 +1,38 @@
 package Entities;
 
 import Constants.CharacterAttributes;
+import Objects.Projectiles.Projectile;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class CharacterLoader {
+    public static ArrayList<Character> characters = new ArrayList<>();
     static BufferedImage[] characterImages = new BufferedImage[12];
     static BufferedImage image;
 
-    static Character Duck = new Character();
-    static Character Rice = new Character();
-    static Character Zombie = new Character();
-    static Character Guy = new Character();
-    static Character Math = new Character();
-
     public static void init() {
-        Duck.characterImages = getPlayerImages("Duck");
-        Duck.inertia = CharacterAttributes.duckInertia;
-        Duck.xSpeed = CharacterAttributes.duckSpeed;
-        Duck.maxHealth = CharacterAttributes.duckHealth;
-        Duck.ultimateDELAY = CharacterAttributes.duckUltimateDelay;
-        Duck.basicCOOLDOWN = CharacterAttributes.duckBasicCooldown;
-        Duck.specialCOOLDOWN = CharacterAttributes.duckSpecialCOOLDOWN;
-
-        Rice.characterImages = getPlayerImages("Rice");
-        Rice.inertia = CharacterAttributes.riceInertia;
-        Rice.xSpeed = CharacterAttributes.riceSpeed;
-        Rice.maxHealth = CharacterAttributes.riceHealth;
-        Rice.ultimateDELAY = CharacterAttributes.riceUltimateDelay;
-        Rice.basicCOOLDOWN = CharacterAttributes.riceBasicCooldown;
-        Rice.specialCOOLDOWN = CharacterAttributes.riceSpecialCOOLDOWN;
-
-        Zombie.characterImages = getPlayerImages("Zombie");
-        Zombie.inertia = CharacterAttributes.zombieInertia;
-        Zombie.xSpeed = CharacterAttributes.zombieSpeed;
-        Zombie.maxHealth = CharacterAttributes.zombieHealth;
-        Zombie.ultimateDELAY = CharacterAttributes.zombieUltimateDelay;
-        Zombie.basicCOOLDOWN = CharacterAttributes.zombieBasicCooldown;
-        Zombie.specialCOOLDOWN = CharacterAttributes.zombieSpecialCOOLDOWN;
-
-        Guy.characterImages = getPlayerImages("Guy");
-        Guy.inertia = CharacterAttributes.guyInertia;
-        Guy.xSpeed = CharacterAttributes.guySpeed;
-        Guy.maxHealth = CharacterAttributes.guyHealth;
-        Guy.ultimateDELAY = CharacterAttributes.guyUltimateDelay;
-        Guy.basicCOOLDOWN = CharacterAttributes.guyBasicCooldown;
-        Guy.specialCOOLDOWN = CharacterAttributes.guySpecialCOOLDOWN;
-
-        Math.characterImages = getPlayerImages("Math");
-        Math.inertia = CharacterAttributes.mathInertia;
-        Math.xSpeed = CharacterAttributes.mathSpeed;
-        Math.maxHealth = CharacterAttributes.mathHealth;
-        Math.ultimateDELAY = CharacterAttributes.mathUltimateDelay;
-        Math.basicCOOLDOWN = CharacterAttributes.mathBasicCooldown;
-        Math.specialCOOLDOWN = CharacterAttributes.mathSpecialCOOLDOWN;
+        addCharacter("Duck", CharacterAttributes.duckInertia, CharacterAttributes.duckSpeed, CharacterAttributes.duckHealth, CharacterAttributes.duckUltimateDelay, CharacterAttributes.duckBasicCooldown, CharacterAttributes.duckSpecialCOOLDOWN, 0, 0, 24, 12);
+        addCharacter("Rice", CharacterAttributes.riceInertia, CharacterAttributes.riceSpeed, CharacterAttributes.riceHealth, CharacterAttributes.riceUltimateDelay, CharacterAttributes.riceBasicCooldown, CharacterAttributes.riceSpecialCOOLDOWN, 12, 0, 24, 12);
+        addCharacter("Zombie", CharacterAttributes.zombieInertia, CharacterAttributes.zombieSpeed, CharacterAttributes.zombieHealth, CharacterAttributes.zombieUltimateDelay, CharacterAttributes.zombieBasicCooldown, CharacterAttributes.zombieSpecialCOOLDOWN, 12, 0, 24, 12);
+        addCharacter("Guy", CharacterAttributes.guyInertia, CharacterAttributes.guySpeed, CharacterAttributes.guyHealth, CharacterAttributes.guyUltimateDelay, CharacterAttributes.guyBasicCooldown, CharacterAttributes.guySpecialCOOLDOWN, 0, 0, 24, 12);
+        addCharacter("Jaydown", CharacterAttributes.jaydownInertia, CharacterAttributes.jaydownSpeed, CharacterAttributes.jaydownHeath, CharacterAttributes.jaydownUltimateDelay, CharacterAttributes.jaydownBasicCooldown, CharacterAttributes.jaydownSpecialCooldown, 0, 100, 500, 250);
+        addCharacter("Math", CharacterAttributes.mathInertia, CharacterAttributes.mathSpeed, CharacterAttributes.mathHealth, CharacterAttributes.mathUltimateDelay, CharacterAttributes.mathBasicCooldown, CharacterAttributes.mathSpecialCOOLDOWN, 0, 0, 24, 12);
     }
 
     public static Character getCharacter(String Character) {
-        Character character = new Character();
-        switch(Character) {
-            case "Duck":
-                character = Duck;
+        Character character = null;
+        for (Character value : characters) {
+            if (value.name.equals(Character)) {
+                character = value;
                 break;
-            case "Rice":
-                character = Rice;
-                break;
-            case "Zombie":
-                character = Zombie;
-                break;
-            case "Guy":
-                character = Guy;
-                break;
-            case "Math":
-                character = Math;
-                break;
+            }
+        }
+        if(character == null) {
+            character = characters.get(0);
         }
         return character;
     }
@@ -94,6 +50,20 @@ public class CharacterLoader {
         characterImages[10] = getImage(character + "/character_images/" + character + "_RightDown");
         characterImages[11] = getImage(character + "/character_images/" + character + "_LeftDown");
         return characterImages;
+    }
+
+    public static void addCharacter(String name, int inertia, int xSpeed, int maxHealth, int ultimateDelay, int basicCooldown, int specialCooldown, int x, int y, int width, int height) {
+        Character character = new Character();
+        character.name = name;
+        character.characterImages = getPlayerImages(name);
+        character.inertia = inertia;
+        character.xSpeed = xSpeed;
+        character.maxHealth = maxHealth;
+        character.ultimateDELAY = ultimateDelay;
+        character.basicCOOLDOWN = basicCooldown;
+        character.specialCOOLDOWN = specialCooldown;
+        character.characterSelection = character.characterImages[0].getSubimage(x, y, width, height);
+        characters.add(character);
     }
 
     public static BufferedImage getImage(String filePath) {

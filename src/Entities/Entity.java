@@ -11,7 +11,6 @@ import Main.GamePanel;
 public class Entity {
     public GamePanel gp;
     public EntityUtil entityUtil = new EntityUtil();
-    public PlayerUtil playerUtil = new PlayerUtil(gp);
     //Entity Data
     public int x, y;
     public double ySpeed;
