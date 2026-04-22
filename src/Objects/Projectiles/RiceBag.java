@@ -76,9 +76,4 @@ public class RiceBag extends Projectile{
         if(spriteNumber == 8) {image = bag_8;}
         g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
     }
-
-    @Override
-    public int getPercent() {
-        return life * 100 / maxLife;
-    }
 }

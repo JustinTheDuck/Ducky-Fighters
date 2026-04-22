@@ -77,9 +77,4 @@ public class SeriesBlaster extends Projectile{
         }
         g2.drawImage(image, x, y, 2 * gp.TileSize, 2 * gp.TileSize, null);
     }
-
-    @Override
-    public int getPercent() {
-        return life * 100 / maxLife;
-    }
 }

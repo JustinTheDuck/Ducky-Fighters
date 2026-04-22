@@ -26,7 +26,6 @@ public abstract class Projectile {
 
     public abstract void update();
     public abstract void draw(Graphics2D g2);
-    public abstract int getPercent();
     public BufferedImage getImage(String filePath) {
         try {
             image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(filePath + ".png")));

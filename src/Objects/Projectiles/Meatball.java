@@ -59,9 +59,4 @@ public class Meatball extends Projectile {
         if(spriteNumber == 4) {image = ball_4;}
         g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
     }
-
-    @Override
-    public int getPercent() {
-        return life * 100 / maxLife;
-    }
 }
