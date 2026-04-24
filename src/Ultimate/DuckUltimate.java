@@ -11,10 +11,10 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Objects;
 
-import static Ultimate.Ultimate.SpriteNum;
+import static Ultimate.UltimateManager.SpriteNum;
 import static java.lang.Math.*;
 
-public class DuckUltimate {
+public class DuckUltimate extends Ultimate{
     GamePanel gp;
     KeyHandler keyH;
 
@@ -40,12 +40,12 @@ public class DuckUltimate {
     }
 
     public void getImages() {
-        basicLeft = getImage("basic_attack/Duck_LeftPunch");
-        basicRight = getImage("basic_attack/Duck_RightPunch");
-        ultimate_1 = getImage("ultimate/Duck_Ultimate1");
-        ultimate_2 = getImage("ultimate/Duck_Ultimate2");
-        ultimate_3 = getImage("ultimate/Duck_Ultimate3");
-        ultimate_4 = getImage("ultimate/Duck_Ultimate4");
+        basicLeft = getImage("Duck/basic_attack/Duck_LeftPunch");
+        basicRight = getImage("Duck/basic_attack/Duck_RightPunch");
+        ultimate_1 = getImage("Duck/ultimate/Duck_Ultimate1");
+        ultimate_2 = getImage("Duck/ultimate/Duck_Ultimate2");
+        ultimate_3 = getImage("Duck/ultimate/Duck_Ultimate3");
+        ultimate_4 = getImage("Duck/ultimate/Duck_Ultimate4");
     }
 
     //Calculate damage based on distance + maxYSpeed
@@ -66,78 +66,78 @@ public class DuckUltimate {
         if(gp.player2.direction.equals("right")) {xOffset2 = 20;}
     }
 
+    @Override
     public void updateP1() {
         updateHitbox();
-        if(Ultimate.playerInfo[0]) {
+        if(UltimateManager.playerInfo[0]) {
             basicCounter++;
             if(!basicHit && PlayerUtil.collided(xOffset + gp.player.x, gp.player.y, BasicHitbox, "player")) {gp.player2.health -= DAMAGE; basicHit = true; gp.player.basicCOUNTER = 0;}
             //When to kill Punch
-            if (life <= basicCounter) {gp.player.basicCOUNTER = 0; Ultimate.playerInfo[0] = false; basicCounter = 0; basicHit = false;}
+            if (life <= basicCounter) {gp.player.basicCOUNTER = 0; UltimateManager.playerInfo[0] = false; basicCounter = 0; basicHit = false;}
         }
-        if(Ultimate.playerInfo[1]) {
+        if(UltimateManager.playerInfo[1]) {
             //Update the max possible velocity of the player during ultimate
             if(gp.player.ySpeed <= maxYSpeed) {maxYSpeed = (int) gp.player.ySpeed;}
-            if(gp.player.ySpeed == 0 || gp.player.touchingY) {Ultimate.playerInfo[1] = false; gp.player.ultimateProgress = 0; gp.player2.health -= damage("player");}
+            if(gp.player.ySpeed == 0 || gp.player.touchingY) {
+                UltimateManager.playerInfo[1] = false; gp.player.ultimateProgress = 0; gp.player2.health -= damage("player");}
         }
     }
 
+    @Override
     public void updateP2() {
         //Player 2
         updateHitbox();
-        if(Ultimate.player2Info[0]) {
+        if(UltimateManager.player2Info[0]) {
             basicCounter2++;
             if(!basicHit2 && PlayerUtil.collided(xOffset2 + gp.player2.x, gp.player2.y, BasicHitbox, "player2")) {gp.player.health -= DAMAGE; basicHit2 = true; gp.player2.basicCOUNTER = 0;}
             //When to kill Punch
-            if (life <= basicCounter2) {gp.player2.basicCOUNTER = 0; Ultimate.player2Info[0] = false; basicCounter2 = 0; basicHit2 = false;}
+            if (life <= basicCounter2) {gp.player2.basicCOUNTER = 0; UltimateManager.player2Info[0] = false; basicCounter2 = 0; basicHit2 = false;}
         }
-        if(Ultimate.player2Info[1]) {
+        if(UltimateManager.player2Info[1]) {
             //Update the max possible velocity of the player during ultimate
             if(gp.player2.ySpeed <= maxYSpeed2) {maxYSpeed2 = (int) gp.player2.ySpeed;}
-            if(gp.player2.ySpeed == 0 || gp.player2.touchingY) {Ultimate.player2Info[1] = false; gp.player2.ultimateProgress = 0; gp.player.health -= damage("player2");}
+            if(gp.player2.ySpeed == 0 || gp.player2.touchingY) {
+                UltimateManager.player2Info[1] = false; gp.player2.ultimateProgress = 0; gp.player.health -= damage("player2");}
         }
     }
 
     public void basicAttack(String player) {
-        if(player.equals("player")) {Ultimate.playerInfo[0] = true; basicHit = false;}
-        if(player.equals("player2")) {Ultimate.player2Info[0] = true; basicHit2 = false;}
+        if(player.equals("player")) {
+            UltimateManager.playerInfo[0] = true; basicHit = false;}
+        if(player.equals("player2")) {
+            UltimateManager.player2Info[0] = true; basicHit2 = false;}
     }
 
+    @Override
     public void ultimateAttack(String player) {
         if(player.equals("player")) {
-            Ultimate.playerInfo[1] = true; maxYSpeed = 0;
+            UltimateManager.playerInfo[1] = true; maxYSpeed = 0;
             //Ensures that the player cannot jump during ultimate and does not prematurely stop midair
             gp.player.ySpeed = -6; gp.player.jump = 2;
         }
         if(player.equals("player2")) {
-            Ultimate.player2Info[1] = true; maxYSpeed2 = 0;
+            UltimateManager.player2Info[1] = true; maxYSpeed2 = 0;
             //Ensures that the player cannot jump during ultimate and does not prematurely stop midair
             gp.player2.ySpeed = -6; gp.player2.jump = 2;
         }
     }
 
+    @Override
     public void drawP1(Graphics2D g2) {
         //Animation pictures
         if(SpriteNum % 4 == 0) {ultimate = ultimate_1;}
         if(SpriteNum % 4 == 1) {ultimate = ultimate_2;}
         if(SpriteNum % 4 == 2) {ultimate = ultimate_3;}
         if(SpriteNum % 4 == 3) {ultimate = ultimate_4;}
-        if(Ultimate.playerInfo[0] && gp.player.direction.equals("left")){g2.drawImage(basicLeft, (int) Math.round(gp.player.x - 10), (int) Math.round(gp.player.y), gp.TileSize + 5, gp.TileSize + 5, null);}
-        if(Ultimate.playerInfo[0] && gp.player.direction.equals("right")){g2.drawImage(basicRight, (int) Math.round(gp.player.x + 10), (int) Math.round(gp.player.y), gp.TileSize + 5, gp.TileSize + 5, null);}
-        if(Ultimate.playerInfo[1]){g2.drawImage(ultimate, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize + 10, gp.TileSize + 5, null);}
+        if(UltimateManager.playerInfo[0] && gp.player.direction.equals("left")){g2.drawImage(basicLeft, (int) Math.round(gp.player.x - 10), (int) Math.round(gp.player.y), gp.TileSize + 5, gp.TileSize + 5, null);}
+        if(UltimateManager.playerInfo[0] && gp.player.direction.equals("right")){g2.drawImage(basicRight, (int) Math.round(gp.player.x + 10), (int) Math.round(gp.player.y), gp.TileSize + 5, gp.TileSize + 5, null);}
+        if(UltimateManager.playerInfo[1]){g2.drawImage(ultimate, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize + 10, gp.TileSize + 5, null);}
     }
 
+    @Override
     public void drawP2(Graphics2D g2) {
-        if(Ultimate.player2Info[0] && gp.player2.direction.equals("left")){g2.drawImage(basicLeft, (int) Math.round(gp.player2.x - 10), (int) Math.round(gp.player2.y), gp.TileSize + 5, gp.TileSize + 5, null);}
-        if(Ultimate.player2Info[0] && gp.player2.direction.equals("right")){g2.drawImage(basicRight, (int) Math.round(gp.player2.x + 10), (int) Math.round(gp.player2.y), gp.TileSize + 5, gp.TileSize + 5, null);}
-        if(Ultimate.player2Info[1]){g2.drawImage(ultimate, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize + 10, gp.TileSize + 5, null);}
-    }
-
-    public BufferedImage getImage(String filePath) {
-        try {
-            image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("player/Duck/" + filePath + ".png")));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return image;
+        if(UltimateManager.player2Info[0] && gp.player2.direction.equals("left")){g2.drawImage(basicLeft, (int) Math.round(gp.player2.x - 10), (int) Math.round(gp.player2.y), gp.TileSize + 5, gp.TileSize + 5, null);}
+        if(UltimateManager.player2Info[0] && gp.player2.direction.equals("right")){g2.drawImage(basicRight, (int) Math.round(gp.player2.x + 10), (int) Math.round(gp.player2.y), gp.TileSize + 5, gp.TileSize + 5, null);}
+        if(UltimateManager.player2Info[1]){g2.drawImage(ultimate, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize + 10, gp.TileSize + 5, null);}
     }
 }

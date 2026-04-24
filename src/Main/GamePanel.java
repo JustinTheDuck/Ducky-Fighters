@@ -7,7 +7,7 @@ import Entities.Player.PlayerUtil;
 import GUI.*;
 import Objects.Projectiles.ProjectileManager;
 
-import Ultimate.Ultimate;
+import Ultimate.UltimateManager;
 import Tile.TileManager;
 
 import Menu.Title;
@@ -50,7 +50,7 @@ public class GamePanel extends JPanel implements Runnable {
     public Player2 player2 = new Player2(this, keyH);
     public NPCManager npc = new NPCManager(this);
     public PlayerUtil playerUtil = new PlayerUtil(this);
-    public Ultimate ultimate = new Ultimate(this, keyH);
+    public UltimateManager ultimate = new UltimateManager(this, keyH);
     public ProjectileManager projectiles = new ProjectileManager(this);
 
     //For UI use

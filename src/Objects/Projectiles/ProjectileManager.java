@@ -1,12 +1,11 @@
 package Objects.Projectiles;
 
-import Entities.Entity;
 import Main.GamePanel;
 
 import java.util.ArrayList;
 import java.awt.*;
 
-import Ultimate.Ultimate;
+import Ultimate.UltimateManager;
 
 public class ProjectileManager {
     public static ArrayList<Projectile> attacks = new ArrayList<>();
@@ -26,10 +25,10 @@ public class ProjectileManager {
                 attacks.add(new Fireball(x, y, direction, user, gp)); gp.sound.playSFX("fireball");
                 break;
             case"Rice":
-                if(!Ultimate.playerInfo[1] && user.equals("player")) {attacks.add(new RiceBag(x, y, direction, user, gp)); gp.sound.playSFX("rice_bag");}
-                if(Ultimate.playerInfo[1] && user.equals("player")) {attacks.add(new Slash(x, y, direction, user, gp));}
-                if(!Ultimate.player2Info[1] && user.equals("player2")) {attacks.add(new RiceBag(x, y, direction, user, gp)); gp.sound.playSFX("rice_bag");}
-                if(Ultimate.player2Info[1] && user.equals("player2")) {attacks.add(new Slash(x, y, direction, user, gp));}
+                if(!UltimateManager.playerInfo[1] && user.equals("player")) {attacks.add(new RiceBag(x, y, direction, user, gp)); gp.sound.playSFX("rice_bag");}
+                if(UltimateManager.playerInfo[1] && user.equals("player")) {attacks.add(new Slash(x, y, direction, user, gp));}
+                if(!UltimateManager.player2Info[1] && user.equals("player2")) {attacks.add(new RiceBag(x, y, direction, user, gp)); gp.sound.playSFX("rice_bag");}
+                if(UltimateManager.player2Info[1] && user.equals("player2")) {attacks.add(new Slash(x, y, direction, user, gp));}
                 break;
             case "Zombie":
                 if(direction.equals("right")) {attacks.add(new Fart(x, y - 50, direction, user, gp));}

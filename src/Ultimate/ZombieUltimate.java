@@ -14,11 +14,10 @@ import java.util.Objects;
 import static java.lang.Math.pow;
 import static java.lang.Math.sqrt;
 
-public class ZombieUltimate {
+public class ZombieUltimate extends Ultimate {
     GamePanel gp;
     KeyHandler keyH;
 
-    BufferedImage image;
     public BufferedImage basicLeft, basicRight, basicLeftJump, basicLeftDown, basicRightJump, basicRightDown;
     public BufferedImage ultimate;
 
@@ -54,15 +53,15 @@ public class ZombieUltimate {
 
     public void updateHitbox() {
         //Basic Hitbox of Player 1
-        basicHitbox[0] = (int) (gp.player.x + BasicHitbox.x);
-        basicHitbox[1] = (int) (gp.player.x + BasicHitbox.x + BasicHitbox.width);
-        basicHitbox[2] = (int) (gp.player.y + BasicHitbox.y);
-        basicHitbox[3] = (int) (gp.player.y + BasicHitbox.y + BasicHitbox.height);
+        basicHitbox[0] = (int) Math.round(gp.player.x) + BasicHitbox.x;
+        basicHitbox[1] = (int) Math.round(gp.player.x) + BasicHitbox.x + BasicHitbox.width;
+        basicHitbox[2] = (int) Math.round(gp.player.y) + BasicHitbox.y;
+        basicHitbox[3] = (int) Math.round(gp.player.y) + BasicHitbox.y + BasicHitbox.height;
         //Basic Hitbox of Player 2
-        basicHitbox2[0] = (int) (gp.player2.x + BasicHitbox.x);
-        basicHitbox2[1] = (int) (gp.player2.x + BasicHitbox.x + BasicHitbox.width);
-        basicHitbox2[2] = (int) (gp.player2.y + BasicHitbox.y);
-        basicHitbox2[3] = (int) (gp.player2.y + BasicHitbox.y + BasicHitbox.height);
+        basicHitbox2[0] = (int) Math.round(gp.player2.x) + BasicHitbox.x;
+        basicHitbox2[1] = (int) Math.round(gp.player2.x) + BasicHitbox.x + BasicHitbox.width;
+        basicHitbox2[2] = (int) Math.round(gp.player2.y) + BasicHitbox.y;
+        basicHitbox2[3] = (int) Math.round(gp.player2.y) + BasicHitbox.y + BasicHitbox.height;
         //Tile locations of the apple for player 1
         leftColumn = ultX/gp.TileSize;
         rightColumn = (ultX + AppleHitbox.width)/gp.TileSize;
@@ -73,49 +72,53 @@ public class ZombieUltimate {
         bottomRow2 = (ultY2 + ySpeed)/gp.TileSize;
     }
 
+    @Override
     public void updateP2() {
         updateHitbox();
         //Player 2 Punch
-        if(Ultimate.player2Info[0] && gp.player2.Character.equals("Zombie")) {
+        if(UltimateManager.player2Info[0] && gp.player2.Character.equals("Zombie")) {
             basicCounter2++;
             if(!basicHit2 && PlayerUtil.collided(gp.player.x, gp.player.y, BasicHitbox, "player")) {gp.player.health -= Damage.zombiePunchDamage; basicHit2 = true; gp.player2.basicCOUNTER = 0;}
             //When to kill Punch
-            if (life <= basicCounter2) {gp.player2.basicCOUNTER = 0; Ultimate.player2Info[0] = false; basicCounter2 = 0; basicHit2 = false;}
+            if (life <= basicCounter2) {gp.player2.basicCOUNTER = 0; UltimateManager.player2Info[0] = false; basicCounter2 = 0; basicHit2 = false;}
         }
         //Apple data/When to calculate damage
-        if(Ultimate.player2Info[1] && gp.player2.Character.equals("Zombie")) {
+        if(UltimateManager.player2Info[1] && gp.player2.Character.equals("Zombie")) {
             ultY2 += ySpeed;
             tileNum1 = gp.tileM.mapTileNum[leftColumn2][bottomRow2]; tileNum2 = gp.tileM.mapTileNum[rightColumn2][bottomRow2];
-            if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {Ultimate.player2Info[1] = false; calculateDamage("player2"); PoisonDAMAGE2+= Damage.poisonDamage;}
+            if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
+                UltimateManager.player2Info[1] = false; calculateDamage("player2"); PoisonDAMAGE2+= Damage.poisonDamage;}
         }
         gp.player2.health -= PoisonDAMAGE;
     }
 
+    @Override
     public void updateP1() {
         updateHitbox();
         //Player 1 Punch
-        if(Ultimate.playerInfo[0]) {
+        if(UltimateManager.playerInfo[0]) {
             basicCounter++;
             if(!basicHit && PlayerUtil.collided(gp.player2.x, gp.player2.y, BasicHitbox, "player2")) {gp.player2.health -= Damage.zombiePunchDamage; basicHit = true; gp.player.basicCOUNTER = 0;}
             //When to kill Punch
-            if (life <= basicCounter) {gp.player.basicCOUNTER = 0; Ultimate.playerInfo[0] = false; basicCounter = 0; basicHit = false;}
+            if (life <= basicCounter) {gp.player.basicCOUNTER = 0; UltimateManager.playerInfo[0] = false; basicCounter = 0; basicHit = false;}
         }
-        if(Ultimate.playerInfo[1]) {
+        if(UltimateManager.playerInfo[1]) {
             ultY += ySpeed;
             tileNum1 = gp.tileM.mapTileNum[leftColumn][bottomRow]; tileNum2 = gp.tileM.mapTileNum[rightColumn][bottomRow];
-            if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {Ultimate.playerInfo[1] = false; calculateDamage("player"); PoisonDAMAGE += Damage.poisonDamage;}
+            if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
+                UltimateManager.playerInfo[1] = false; calculateDamage("player"); PoisonDAMAGE += Damage.poisonDamage;}
         }
         gp.player.health -= PoisonDAMAGE2;
     }
 
     public void getImages() {
-        basicLeft = getImage("basic_attack/Zombie_PunchLeft");
-        basicLeftDown = getImage("basic_attack/Zombie_PunchLeftDown");
-        basicLeftJump = getImage("basic_attack/Zombie_PunchLeftJump");
-        basicRight = getImage("basic_attack/Zombie_PunchRight");
-        basicRightDown = getImage("basic_attack/Zombie_PunchRightDown");
-        basicRightJump = getImage("basic_attack/Zombie_PunchRightJump");
-        ultimate = getImage("ultimate/Apple");
+        basicLeft = getImage("Zombie/basic_attack/Zombie_PunchLeft");
+        basicLeftDown = getImage("Zombie/basic_attack/Zombie_PunchLeftDown");
+        basicLeftJump = getImage("Zombie/basic_attack/Zombie_PunchLeftJump");
+        basicRight = getImage("Zombie/basic_attack/Zombie_PunchRight");
+        basicRightDown = getImage("Zombie/basic_attack/Zombie_PunchRightDown");
+        basicRightJump = getImage("Zombie/basic_attack/Zombie_PunchRightJump");
+        ultimate = getImage("Zombie/ultimate/Apple");
     }
 
     public void calculateDamage(String player) {
@@ -128,17 +131,21 @@ public class ZombieUltimate {
     }
 
     public void basicAttack(String player) {
-        if(player.equals("player")) {Ultimate.playerInfo[0] = true; basicHit = false;}
-        if(player.equals("player2")) {Ultimate.player2Info[0] = true; basicHit2 = false;}
+        if(player.equals("player")) {
+            UltimateManager.playerInfo[0] = true; basicHit = false;}
+        if(player.equals("player2")) {
+            UltimateManager.player2Info[0] = true; basicHit2 = false;}
     }
 
+    @Override
     public void ultimateAttack(String player) {
-        if(player.equals("player")) {Ultimate.playerInfo[1] = true; ultX = (int) gp.player.x; ultY = 0; gp.player.ultimateProgress = 0;}
-        if(player.equals("player2")) {Ultimate.player2Info[1] = true; ultX2 = (int) gp.player2.x; ultY2 = 0; gp.player2.ultimateProgress = 0;}
+        if(player.equals("player")) {UltimateManager.playerInfo[1] = true; ultX = (int) gp.player.x; ultY = 0; gp.player.ultimateProgress = 0;}
+        if(player.equals("player2")) {UltimateManager.player2Info[1] = true; ultX2 = (int) gp.player2.x; ultY2 = 0; gp.player2.ultimateProgress = 0;}
     }
 
+    @Override
     public void drawP1(Graphics2D g2) {
-        if(Ultimate.playerInfo[0]) {
+        if(UltimateManager.playerInfo[0]) {
             if(gp.player.direction.equals("left") && gp.player.upDown.equals("up")) {g2.drawImage(basicLeftJump, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
             if(gp.player.direction.equals("left") && gp.player.upDown.equals("null")) {g2.drawImage(basicLeft, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
             if(gp.player.direction.equals("left") && gp.player.upDown.equals("down")) {g2.drawImage(basicLeftDown, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
@@ -146,11 +153,12 @@ public class ZombieUltimate {
             if(gp.player.direction.equals("right") && gp.player.upDown.equals("null")) {g2.drawImage(basicRight, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
             if(gp.player.direction.equals("right") && gp.player.upDown.equals("down")) {g2.drawImage(basicRightDown, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
         }
-        if(Ultimate.playerInfo[1]) {g2.drawImage(ultimate, ultX, ultY, gp.TileSize, gp.TileSize, null);}
+        if(UltimateManager.playerInfo[1]) {g2.drawImage(ultimate, ultX, ultY, gp.TileSize, gp.TileSize, null);}
     }
 
+    @Override
     public void drawP2(Graphics2D g2) {
-        if(Ultimate.player2Info[0]) {
+        if(UltimateManager.player2Info[0]) {
             if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("up")) {g2.drawImage(basicLeftJump, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
             if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("null")) {g2.drawImage(basicLeft, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
             if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("down")) {g2.drawImage(basicLeftDown, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
@@ -158,12 +166,6 @@ public class ZombieUltimate {
             if(gp.player2.direction.equals("right") && gp.player2.upDown.equals("null")) {g2.drawImage(basicRight, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
             if(gp.player2.direction.equals("right") && gp.player2.upDown.equals("down")) {g2.drawImage(basicRightDown, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
         }
-        if(Ultimate.player2Info[1]) {g2.drawImage(ultimate, ultX2, ultY2, gp.TileSize, gp.TileSize, null);}
-    }
-
-    public BufferedImage getImage(String filePath) {
-        try {image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("player/Zombie/" + filePath + ".png")));}
-        catch (IOException e) {e.printStackTrace();}
-        return image;
+        if(UltimateManager.player2Info[1]) {g2.drawImage(ultimate, ultX2, ultY2, gp.TileSize, gp.TileSize, null);}
     }
 }
