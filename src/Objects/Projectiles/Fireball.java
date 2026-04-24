@@ -54,6 +54,10 @@ public class Fireball extends Projectile {
             else if(user.equals("player2")) {gp.player.health -= damage;}
             life = 0;
         }
+        if(user.equals("andy")) {
+            if(PlayerUtil.collided(x, y, hitbox, "player")) {gp.player2.health -= damage; life = 0;}
+            else if(PlayerUtil.collided(x, y, hitbox, "player2")) {gp.player.health -= damage; life = 0;}
+        }
     }
 
     @Override

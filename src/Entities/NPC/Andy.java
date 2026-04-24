@@ -2,6 +2,8 @@ package Entities.NPC;
 
 import Entities.Entity;
 import Main.GamePanel;
+import Objects.Projectiles.Fireball;
+import Objects.Projectiles.ProjectileManager;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -73,7 +75,10 @@ public class Andy extends Entity {
 
         if(attack) {
             spriteCounter++;
-            if(spriteNum == 6) {attack = false;}
+            if(spriteNum == 6) {
+                ProjectileManager.attacks.add(new Fireball((int) Math.round(x), (int) Math.round(y + 10), direction, "andy", gp));
+                attack = false;
+            }
         }
 
         if(spriteCounter > 10) {
