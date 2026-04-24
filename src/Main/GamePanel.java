@@ -1,8 +1,9 @@
 package Main;
 
-import Entities.Player;
-import Entities.Player2;
-import Entities.PlayerUtil;
+import Entities.NPC.NPCManager;
+import Entities.Player.Player;
+import Entities.Player.Player2;
+import Entities.Player.PlayerUtil;
 import GUI.*;
 import Objects.Projectiles.ProjectileManager;
 
@@ -47,6 +48,7 @@ public class GamePanel extends JPanel implements Runnable {
     //For Entity use
     public Player player = new Player(this, keyH);
     public Player2 player2 = new Player2(this, keyH);
+    public NPCManager npc = new NPCManager(this);
     public PlayerUtil playerUtil = new PlayerUtil(this);
     public Ultimate ultimate = new Ultimate(this, keyH);
     public ProjectileManager projectiles = new ProjectileManager(this);
@@ -151,6 +153,7 @@ public class GamePanel extends JPanel implements Runnable {
             //Update Character position
             player.update();
             player2.update();
+            npc.update();
             projectiles.update();
             healthBar.checkDead();
             ultimate.update();
@@ -175,6 +178,8 @@ public class GamePanel extends JPanel implements Runnable {
                 ultimate.drawP2((Graphics2D) g2);
 
                 projectiles.draw((Graphics2D) g2);
+
+                npc.draw((Graphics2D) g2);
 
                 if (ui.settings.hitboxes) {ui.hitboxes.drawHitboxes((Graphics2D) g2);}
             }

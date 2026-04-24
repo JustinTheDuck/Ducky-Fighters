@@ -1,7 +1,8 @@
-package Entities;
+package Entities.Player;
 
 import java.awt.*;
 
+import Entities.Entity;
 import Main.GamePanel;
 import Main.KeyHandler;
 
@@ -63,6 +64,8 @@ public class Player2 extends Entity {
         downRight = characterImages[10];
         downLeft = characterImages[11];
     }
+
+    @Override
     public void update() {
         gp.cChecker.checkTile(this);
         entityUtil.updatePhysics(this);
@@ -96,6 +99,7 @@ public class Player2 extends Entity {
         xSpeed += xVelocity;
     }
 
+    @Override
     public void draw(Graphics2D g2){
         entityUtil.drawCharacter(this);
         if(!gp.healthBar.hit2) {

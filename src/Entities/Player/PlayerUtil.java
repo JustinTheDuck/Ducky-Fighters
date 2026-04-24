@@ -1,6 +1,6 @@
-package Entities;
+package Entities.Player;
 
-import Ultimate.Ultimate;
+import Entities.Entity;
 
 import java.awt.*;
 

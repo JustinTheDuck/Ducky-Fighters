@@ -8,11 +8,11 @@ import java.awt.*;
 
 import Ultimate.Ultimate;
 
-public class ProjectileManager extends Entity {
+public class ProjectileManager {
     public static ArrayList<Projectile> attacks = new ArrayList<>();
+    GamePanel gp;
 
     public ProjectileManager(GamePanel gp) {
-        super(gp);
         this.gp = gp;
     }
 

@@ -1,7 +1,7 @@
 package Ultimate;
 
 import Constants.Damage;
-import Entities.PlayerUtil;
+import Entities.Player.PlayerUtil;
 import Main.GamePanel;
 import Main.KeyHandler;
 
@@ -23,9 +23,7 @@ public class DuckUltimate {
     boolean basicHit = false, basicHit2 = false;
     final int life = 30;
     Rectangle BasicHitbox = new Rectangle(16, 16, 16, 16);
-    int[] basicHitbox = new int[4];
     int xOffset, xOffset2;
-    int[] basicHitbox2 = new int[4];
     public BufferedImage basicLeft, basicRight;
     final int DAMAGE = Damage.duckPunchDamage;
 

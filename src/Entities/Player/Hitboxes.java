@@ -1,6 +1,4 @@
-package Entities;
-
-import Objects.Projectiles.ProjectileManager;
+package Entities.Player;
 
 import java.awt.*;
 

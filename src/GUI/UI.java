@@ -1,6 +1,6 @@
 package GUI;
 
-import Entities.Hitboxes;
+import Entities.Player.Hitboxes;
 import Main.GamePanel;
 import Main.KeyHandler;
 

@@ -2,7 +2,7 @@ package Ultimate;
 
 import java.awt.*;
 
-import Entities.PlayerUtil;
+import Entities.Player.PlayerUtil;
 import Main.GamePanel;
 import Main.KeyHandler;
 

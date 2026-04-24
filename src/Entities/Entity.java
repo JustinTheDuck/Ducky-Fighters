@@ -25,8 +25,8 @@ public class Entity {
     public int health, maxHealth;
     public String Character;
     public int inertia;
-    String user;
-    BufferedImage[] characterImages = new BufferedImage[12];
+    protected String user;
+    protected BufferedImage[] characterImages = new BufferedImage[12];
 
     //Ultimate data
     public int ultimateProgress;
@@ -58,12 +58,13 @@ public class Entity {
     //Momentum for Andy Vo
     public double xSpeed;
     public double xAcceleration;
-    public final double maxSpeed = 5.0;
+    public double maxSpeed = 5.0;
     public double xAccelerationDecay = -0.25;
     public double xAccelerationIncrease = 0.25;
     public final double baseAcceleration = 0.25;
 
-
+    public void update() {}
+    public void draw(Graphics2D g2) {}
     public Entity(GamePanel gp) {
         this.gp = gp;
     }

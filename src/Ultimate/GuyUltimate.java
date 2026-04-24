@@ -1,7 +1,7 @@
 package Ultimate;
 
 import Constants.Damage;
-import Entities.CharacterManager;
+import Entities.Player.CharacterManager;
 import Main.GamePanel;
 import Main.KeyHandler;
 
@@ -23,30 +23,15 @@ public class GuyUltimate {
     int meatball, meatball2;
     final int meatballSpawnCondition = 5;
 
-    //Meth data
-    public int currentTime, currentTime2;
-    public final int COOLDOWN = 180;
     public boolean special, special2;
-    static int maxLife = 120;
-    static int specialCounter, specialCounter2;
     int x, y, x2, y2;
-    int[] methHitbox = new int[4];
-    int[] methHitbox2 = new int[4];
-    public int methDAMAGE = Damage.spikeDamage;
-    Rectangle MethHitbox = new Rectangle(0, 0, 48, 48);
-    
+
     //Basic Data
 
     public GuyUltimate(GamePanel gp, KeyHandler keyH) {
         this.gp = gp;
         this.keyH = keyH;
-        getImages();
     }
-
-    public void getImages() {
-        meth = getImage("basic_attack/Guy_Meth");
-    }
-
 
     public void ultimateAttack(String player) {
         if (player.equals("player") && gp.player.Character.equals("Guy")) {Ultimate.playerInfo[1] = true; ultimateDecrement = 0; gp.player.ultimateCounting = false;}

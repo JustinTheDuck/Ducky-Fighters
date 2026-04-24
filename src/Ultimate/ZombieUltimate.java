@@ -1,7 +1,7 @@
 package Ultimate;
 
 import Constants.Damage;
-import Entities.PlayerUtil;
+import Entities.Player.PlayerUtil;
 import Main.GamePanel;
 import Main.KeyHandler;
 
@@ -30,11 +30,6 @@ public class ZombieUltimate {
     Rectangle BasicHitbox = new Rectangle(16, 16, 16, 16);
     int[] basicHitbox = new int[4];
     int[] basicHitbox2 = new int[4];
-
-    //Fart
-    Rectangle FartHitbox = new Rectangle(0, 0, 3 * 48, 3 * 48);
-    int[] fartHitbox = new int[4];
-    int[] fartHitbox2 = new int[4];
 
     //Ultimate
     int bottomRow, leftColumn, rightColumn;

@@ -1,11 +1,12 @@
-package Entities;
+package Entities.Player;
 
 import java.awt.*;
 
+import Entities.Entity;
 import Main.GamePanel;
 import Main.KeyHandler;
 
-public class Player extends Entity{
+public class Player extends Entity {
     KeyHandler keyH;
 
     public Player(GamePanel gp, KeyHandler keyH) {
@@ -71,6 +72,7 @@ public class Player extends Entity{
         downLeft = characterImages[11];
     }
 
+    @Override
     public void update(){
         gp.cChecker.checkTile(this);
         entityUtil.updatePhysics(this);
@@ -108,6 +110,7 @@ public class Player extends Entity{
    }
 
    //drawTitleScreen player
+   @Override
     public void draw(Graphics2D g2) {
         entityUtil.drawCharacter(this);
         if(!gp.healthBar.hit) {

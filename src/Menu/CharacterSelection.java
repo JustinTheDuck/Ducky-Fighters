@@ -1,6 +1,6 @@
 package Menu;
 
-import Entities.CharacterManager;
+import Entities.Player.CharacterManager;
 import Main.GamePanel;
 
 import java.awt.*;

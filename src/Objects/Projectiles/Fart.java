@@ -1,7 +1,7 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
-import Entities.PlayerUtil;
+import Entities.Player.PlayerUtil;
 import Main.GamePanel;
 
 import java.awt.*;

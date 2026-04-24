@@ -1,4 +1,4 @@
-package Entities;
+package Entities.Player;
 
 import Constants.CharacterAttributes;
 
