@@ -11,9 +11,7 @@ public class Andy extends Entity {
 
     boolean moveLeft, moveRight;
     boolean fall, attack;
-
-    int movementCounter;
-
+    
     BufferedImage[] walking = new BufferedImage[10];
     BufferedImage[] falling = new BufferedImage[10];
     BufferedImage[] attacking = new BufferedImage[10];
@@ -135,6 +133,6 @@ public class Andy extends Entity {
                 }
                 break;
         }
-        g2.drawImage(image, x, y, 2 * gp.TileSize, 2 * gp.TileSize, null);
+        g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), 2 * gp.TileSize, 2 * gp.TileSize, null);
     }
 }

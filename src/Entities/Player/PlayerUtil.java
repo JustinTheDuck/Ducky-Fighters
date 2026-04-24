@@ -15,11 +15,11 @@ public class PlayerUtil {
     public static int[] playerHitbox = new int[4];
     public static int[] player2Hitbox = new int[4];
 
-    public static boolean collided(int x, int y, Rectangle hitbox, String user) {
-        int xLeft = x + hitbox.x;
-        int xRight = x + hitbox.x + hitbox.width;
-        int yBottom = y + hitbox.y + hitbox.height;
-        int yTop = y + hitbox.y;
+    public static boolean collided(double x, double y, Rectangle hitbox, String user) {
+        double xLeft = x + hitbox.x;
+        double xRight = x + hitbox.x + hitbox.width;
+        double yBottom = y + hitbox.y + hitbox.height;
+        double yTop = y + hitbox.y;
         if (user.equals("player2") || user.equals("player2Ult")) {
             return PlayerUtil.playerHitbox[1] >= xLeft && PlayerUtil.playerHitbox[0] <= xRight && PlayerUtil.playerHitbox[3] >= yTop && PlayerUtil.playerHitbox[2] <= yBottom;
         } else if (user.equals("player") || user.equals("playerUlt")) {

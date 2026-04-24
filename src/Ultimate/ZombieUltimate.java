@@ -54,15 +54,15 @@ public class ZombieUltimate {
 
     public void updateHitbox() {
         //Basic Hitbox of Player 1
-        basicHitbox[0] = gp.player.x + BasicHitbox.x;
-        basicHitbox[1] = gp.player.x + BasicHitbox.x + BasicHitbox.width;
-        basicHitbox[2] = gp.player.y + BasicHitbox.y;
-        basicHitbox[3] = gp.player.y + BasicHitbox.y + BasicHitbox.height;
+        basicHitbox[0] = (int) (gp.player.x + BasicHitbox.x);
+        basicHitbox[1] = (int) (gp.player.x + BasicHitbox.x + BasicHitbox.width);
+        basicHitbox[2] = (int) (gp.player.y + BasicHitbox.y);
+        basicHitbox[3] = (int) (gp.player.y + BasicHitbox.y + BasicHitbox.height);
         //Basic Hitbox of Player 2
-        basicHitbox2[0] = gp.player2.x + BasicHitbox.x;
-        basicHitbox2[1] = gp.player2.x + BasicHitbox.x + BasicHitbox.width;
-        basicHitbox2[2] = gp.player2.y + BasicHitbox.y;
-        basicHitbox2[3] = gp.player2.y + BasicHitbox.y + BasicHitbox.height;
+        basicHitbox2[0] = (int) (gp.player2.x + BasicHitbox.x);
+        basicHitbox2[1] = (int) (gp.player2.x + BasicHitbox.x + BasicHitbox.width);
+        basicHitbox2[2] = (int) (gp.player2.y + BasicHitbox.y);
+        basicHitbox2[3] = (int) (gp.player2.y + BasicHitbox.y + BasicHitbox.height);
         //Tile locations of the apple for player 1
         leftColumn = ultX/gp.TileSize;
         rightColumn = (ultX + AppleHitbox.width)/gp.TileSize;
@@ -133,30 +133,30 @@ public class ZombieUltimate {
     }
 
     public void ultimateAttack(String player) {
-        if(player.equals("player")) {Ultimate.playerInfo[1] = true; ultX = gp.player.x; ultY = 0; gp.player.ultimateProgress = 0;}
-        if(player.equals("player2")) {Ultimate.player2Info[1] = true; ultX2 = gp.player2.x; ultY2 = 0; gp.player2.ultimateProgress = 0;}
+        if(player.equals("player")) {Ultimate.playerInfo[1] = true; ultX = (int) gp.player.x; ultY = 0; gp.player.ultimateProgress = 0;}
+        if(player.equals("player2")) {Ultimate.player2Info[1] = true; ultX2 = (int) gp.player2.x; ultY2 = 0; gp.player2.ultimateProgress = 0;}
     }
 
     public void drawP1(Graphics2D g2) {
         if(Ultimate.playerInfo[0]) {
-            if(gp.player.direction.equals("left") && gp.player.upDown.equals("up")) {g2.drawImage(basicLeftJump, gp.player.x, gp.player.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player.direction.equals("left") && gp.player.upDown.equals("null")) {g2.drawImage(basicLeft, gp.player.x, gp.player.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player.direction.equals("left") && gp.player.upDown.equals("down")) {g2.drawImage(basicLeftDown, gp.player.x, gp.player.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player.direction.equals("right") && gp.player.upDown.equals("up")) {g2.drawImage(basicRightJump, gp.player.x, gp.player.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player.direction.equals("right") && gp.player.upDown.equals("null")) {g2.drawImage(basicRight, gp.player.x, gp.player.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player.direction.equals("right") && gp.player.upDown.equals("down")) {g2.drawImage(basicRightDown, gp.player.x, gp.player.y, gp.TileSize, gp.TileSize, null);}
+            if(gp.player.direction.equals("left") && gp.player.upDown.equals("up")) {g2.drawImage(basicLeftJump, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player.direction.equals("left") && gp.player.upDown.equals("null")) {g2.drawImage(basicLeft, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player.direction.equals("left") && gp.player.upDown.equals("down")) {g2.drawImage(basicLeftDown, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player.direction.equals("right") && gp.player.upDown.equals("up")) {g2.drawImage(basicRightJump, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player.direction.equals("right") && gp.player.upDown.equals("null")) {g2.drawImage(basicRight, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player.direction.equals("right") && gp.player.upDown.equals("down")) {g2.drawImage(basicRightDown, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize, gp.TileSize, null);}
         }
         if(Ultimate.playerInfo[1]) {g2.drawImage(ultimate, ultX, ultY, gp.TileSize, gp.TileSize, null);}
     }
 
     public void drawP2(Graphics2D g2) {
         if(Ultimate.player2Info[0]) {
-            if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("up")) {g2.drawImage(basicLeftJump, gp.player2.x, gp.player2.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("null")) {g2.drawImage(basicLeft, gp.player2.x, gp.player2.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("down")) {g2.drawImage(basicLeftDown, gp.player2.x, gp.player2.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player2.direction.equals("right") && gp.player2.upDown.equals("up")) {g2.drawImage(basicRightJump, gp.player2.x, gp.player2.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player2.direction.equals("right") && gp.player2.upDown.equals("null")) {g2.drawImage(basicRight, gp.player2.x, gp.player2.y, gp.TileSize, gp.TileSize, null);}
-            if(gp.player2.direction.equals("right") && gp.player2.upDown.equals("down")) {g2.drawImage(basicRightDown, gp.player2.x, gp.player2.y, gp.TileSize, gp.TileSize, null);}
+            if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("up")) {g2.drawImage(basicLeftJump, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("null")) {g2.drawImage(basicLeft, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player2.direction.equals("left") && gp.player2.upDown.equals("down")) {g2.drawImage(basicLeftDown, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player2.direction.equals("right") && gp.player2.upDown.equals("up")) {g2.drawImage(basicRightJump, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player2.direction.equals("right") && gp.player2.upDown.equals("null")) {g2.drawImage(basicRight, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
+            if(gp.player2.direction.equals("right") && gp.player2.upDown.equals("down")) {g2.drawImage(basicRightDown, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize, gp.TileSize, null);}
         }
         if(Ultimate.player2Info[1]) {g2.drawImage(ultimate, ultX2, ultY2, gp.TileSize, gp.TileSize, null);}
     }

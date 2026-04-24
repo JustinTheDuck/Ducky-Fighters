@@ -12,7 +12,7 @@ public class Entity {
     public GamePanel gp;
     public EntityUtil entityUtil = new EntityUtil();
     //Entity Data
-    public int x, y;
+    public double x, y;
     public double ySpeed;
     public BufferedImage right1, right2, right3, right4, left1, left2, left3, left4, upRight, upLeft, downRight, downLeft, image;
     public String direction;

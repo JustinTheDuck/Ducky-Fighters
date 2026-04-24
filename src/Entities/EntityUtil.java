@@ -48,7 +48,7 @@ public class EntityUtil {
             }
         }
 
-        entity.x = Math.toIntExact(Math.round(entity.x + entity.xSpeed));
+        entity.x = entity.x + entity.xSpeed;
 
         
         if(entity.y >= 500) {

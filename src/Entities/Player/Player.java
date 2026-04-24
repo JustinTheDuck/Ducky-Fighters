@@ -100,7 +100,7 @@ public class Player extends Entity {
 
         //When to fire projectile
         if (keyH.spclPressed && !alive) {
-            gp.projectiles.attack(Character, x, y, direction, "player");
+            gp.projectiles.attack(Character, (int) Math.round(x), (int) Math.round(y), direction, "player");
         }
    }
 
@@ -114,10 +114,10 @@ public class Player extends Entity {
     public void draw(Graphics2D g2) {
         entityUtil.drawCharacter(this);
         if(!gp.healthBar.hit) {
-            g2.drawImage(image, x, y, gp.TileSize, gp.TileSize, null);
+            g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), gp.TileSize, gp.TileSize, null);
         } else {
             attacked++;
-            if(attacked % 12 >= 6) {g2.drawImage(image, x, y, gp.TileSize, gp.TileSize, null);}
+            if(attacked % 12 >= 6) {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), gp.TileSize, gp.TileSize, null);}
         }
     }
 }

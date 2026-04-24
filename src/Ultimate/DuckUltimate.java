@@ -121,15 +121,15 @@ public class DuckUltimate {
         if(SpriteNum % 4 == 1) {ultimate = ultimate_2;}
         if(SpriteNum % 4 == 2) {ultimate = ultimate_3;}
         if(SpriteNum % 4 == 3) {ultimate = ultimate_4;}
-        if(Ultimate.playerInfo[0] && gp.player.direction.equals("left")){g2.drawImage(basicLeft, gp.player.x - 10, gp.player.y, gp.TileSize + 5, gp.TileSize + 5, null);}
-        if(Ultimate.playerInfo[0] && gp.player.direction.equals("right")){g2.drawImage(basicRight, gp.player.x + 10, gp.player.y, gp.TileSize + 5, gp.TileSize + 5, null);}
-        if(Ultimate.playerInfo[1]){g2.drawImage(ultimate, gp.player.x, gp.player.y, gp.TileSize + 10, gp.TileSize + 5, null);}
+        if(Ultimate.playerInfo[0] && gp.player.direction.equals("left")){g2.drawImage(basicLeft, (int) Math.round(gp.player.x - 10), (int) Math.round(gp.player.y), gp.TileSize + 5, gp.TileSize + 5, null);}
+        if(Ultimate.playerInfo[0] && gp.player.direction.equals("right")){g2.drawImage(basicRight, (int) Math.round(gp.player.x + 10), (int) Math.round(gp.player.y), gp.TileSize + 5, gp.TileSize + 5, null);}
+        if(Ultimate.playerInfo[1]){g2.drawImage(ultimate, (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), gp.TileSize + 10, gp.TileSize + 5, null);}
     }
 
     public void drawP2(Graphics2D g2) {
-        if(Ultimate.player2Info[0] && gp.player2.direction.equals("left")){g2.drawImage(basicLeft, gp.player2.x - 10, gp.player2.y, gp.TileSize + 5, gp.TileSize + 5, null);}
-        if(Ultimate.player2Info[0] && gp.player2.direction.equals("right")){g2.drawImage(basicRight, gp.player2.x + 10, gp.player2.y, gp.TileSize + 5, gp.TileSize + 5, null);}
-        if(Ultimate.player2Info[1]){g2.drawImage(ultimate, gp.player2.x, gp.player2.y, gp.TileSize + 10, gp.TileSize + 5, null);}
+        if(Ultimate.player2Info[0] && gp.player2.direction.equals("left")){g2.drawImage(basicLeft, (int) Math.round(gp.player2.x - 10), (int) Math.round(gp.player2.y), gp.TileSize + 5, gp.TileSize + 5, null);}
+        if(Ultimate.player2Info[0] && gp.player2.direction.equals("right")){g2.drawImage(basicRight, (int) Math.round(gp.player2.x + 10), (int) Math.round(gp.player2.y), gp.TileSize + 5, gp.TileSize + 5, null);}
+        if(Ultimate.player2Info[1]){g2.drawImage(ultimate, (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), gp.TileSize + 10, gp.TileSize + 5, null);}
     }
 
     public BufferedImage getImage(String filePath) {

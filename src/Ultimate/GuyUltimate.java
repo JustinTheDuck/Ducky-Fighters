@@ -43,7 +43,7 @@ public class GuyUltimate {
             ultimateDecrement++;
             if (ultimateDecrement >= ultimateDecrementCondition) {
                 meatball++; ultimateDecrement = 0; gp.player.ultimateProgress--;
-                if (meatball >= meatballSpawnCondition) {gp.projectiles.attack("Guy", gp.player.x, gp.player.y, "right", "playerUlt"); meatball = 0;}
+                if (meatball >= meatballSpawnCondition) {gp.projectiles.attack("Guy", (int) Math.round(gp.player.x), (int) Math.round(gp.player.y), "right", "playerUlt"); meatball = 0;}
                 if (gp.player.ultimateProgress <= 0) {gp.player.ultimateCounting = true; Ultimate.playerInfo[1] = false;}}}
     }
 
@@ -52,7 +52,7 @@ public class GuyUltimate {
             ultimateDecrement2++;
             if (ultimateDecrement2 >= ultimateDecrementCondition) {
                 meatball2++; ultimateDecrement2 = 0; gp.player2.ultimateProgress--;
-                if (meatball2 >= meatballSpawnCondition) {gp.projectiles.attack("Guy", gp.player2.x, gp.player2.y, "right", "player2Ult"); meatball2 = 0;}
+                if (meatball2 >= meatballSpawnCondition) {gp.projectiles.attack("Guy", (int) Math.round(gp.player2.x), (int) Math.round(gp.player2.y), "right", "player2Ult"); meatball2 = 0;}
                 if (gp.player2.ultimateProgress <= 0) {gp.player2.ultimateCounting = true; Ultimate.player2Info[1] = false;}
             }
         }

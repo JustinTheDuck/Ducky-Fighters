@@ -32,14 +32,14 @@ public class Ultimate {
     }
 
     public void updateHitbox() {
-        PlayerUtil.playerHitbox[0] = gp.player.x + gp.player.solidArea.x;
-        PlayerUtil.playerHitbox[1] = gp.player.x + gp.player.solidArea.x + gp.player.solidArea.width;
-        PlayerUtil.playerHitbox[2] = gp.player.y + gp.player.solidArea.y;
-        PlayerUtil.playerHitbox[3] = gp.player.y + gp.player.solidArea.y + gp.player.solidArea.height;
-        PlayerUtil.player2Hitbox[0] = gp.player2.x + gp.player2.solidArea.x;
-        PlayerUtil.player2Hitbox[1] = gp.player2.x + gp.player2.solidArea.x + gp.player2.solidArea.width;
-        PlayerUtil.player2Hitbox[2] = gp.player2.y + gp.player2.solidArea.y;
-        PlayerUtil.player2Hitbox[3] = gp.player2.y + gp.player2.solidArea.y + gp.player2.solidArea.height;
+        PlayerUtil.playerHitbox[0] = (int) (gp.player.x + gp.player.solidArea.x);
+        PlayerUtil.playerHitbox[1] = (int) (gp.player.x + gp.player.solidArea.x + gp.player.solidArea.width);
+        PlayerUtil.playerHitbox[2] = (int) (gp.player.y + gp.player.solidArea.y);
+        PlayerUtil.playerHitbox[3] = (int) (gp.player.y + gp.player.solidArea.y + gp.player.solidArea.height);
+        PlayerUtil.player2Hitbox[0] = (int) (gp.player2.x + gp.player2.solidArea.x);
+        PlayerUtil.player2Hitbox[1] = (int) (gp.player2.x + gp.player2.solidArea.x + gp.player2.solidArea.width);
+        PlayerUtil.player2Hitbox[2] = (int) (gp.player2.y + gp.player2.solidArea.y);
+        PlayerUtil.player2Hitbox[3] = (int) (gp.player2.y + gp.player2.solidArea.y + gp.player2.solidArea.height);
     }
 
     public void defaultValues() {
