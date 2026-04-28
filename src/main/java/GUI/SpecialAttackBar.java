@@ -11,9 +11,6 @@ import java.util.Objects;
 
 import static GUI.GUIConstants.*;
 
-
-import static Objects.Projectiles.ProjectileManager.attacks;
-
 public class SpecialAttackBar {
     GamePanel gp;
     BufferedImage image, spclBarRight_0, spclBarRight_1, spclBarRight_2, spclBarRight_3, spclBarRight_4, spclBarLeft_0, spclBarLeft_1, spclBarLeft_2, spclBarLeft_3, spclBarLeft_4;

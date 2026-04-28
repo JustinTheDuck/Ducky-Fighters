@@ -87,7 +87,7 @@ public class Player2 extends Entity {
             ultimateNum = 0;
         }
 
-        if (!keyH.downPressed && !keyH.upPressed) {upDown = "null";}
+        if (!keyH.downPressed2 && !keyH.upPressed2) {upDown = "null";}
 
         if (keyH.spclPressed2 && !alive) {
             gp.projectiles.attack(Character, (int) Math.round(x), (int) Math.round(y), direction, "player2");

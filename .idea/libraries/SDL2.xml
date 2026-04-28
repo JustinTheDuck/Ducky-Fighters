@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="SDL2">
+    <CLASSES />
+    <JAVADOC>
+      <root url="file://$USER_HOME$/Documents/sdl2gdx-1.0.5/sdl2gdx-1.0.5/docs" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="file://$USER_HOME$/Documents/sdl2gdx-1.0.5/sdl2gdx-1.0.5/src" />
+    </SOURCES>
+  </library>
+</component>

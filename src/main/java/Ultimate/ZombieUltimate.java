@@ -5,11 +5,8 @@ import Entities.Player.PlayerUtil;
 import Main.GamePanel;
 import Main.KeyHandler;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.util.Objects;
 
 import static java.lang.Math.pow;
 import static java.lang.Math.sqrt;

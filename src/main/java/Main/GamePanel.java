@@ -41,6 +41,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     public TileManager tileM = new TileManager(this);
     KeyHandler keyH = new KeyHandler(this);
+    ControllerHandler controllerH = new ControllerHandler(this, keyH);
     public MouseHandler mouseH = new MouseHandler(this);
     Thread gameThread;
     public CollisionChecker cChecker = new CollisionChecker(this);
@@ -148,6 +149,7 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     public void update() {
+        controllerH.update();
         //if(sound.music != null) {if (gameState == titleState && !sound.music.isRunning()) {sound.playMusic();}}
         if(gameState == playState && !title.characterSelection.starting) {
             //Update Character position
