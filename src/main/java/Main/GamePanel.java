@@ -40,8 +40,8 @@ public class GamePanel extends JPanel implements Runnable {
     int FPS = 60;
 
     public TileManager tileM = new TileManager(this);
-    KeyHandler keyH = new KeyHandler(this);
-    ControllerHandler controllerH = new ControllerHandler(this, keyH);
+    public KeyHandler keyH = new KeyHandler(this);
+    public ControllerHandler controllerH = new ControllerHandler(this, keyH);
     public MouseHandler mouseH = new MouseHandler(this);
     Thread gameThread;
     public CollisionChecker cChecker = new CollisionChecker(this);
@@ -63,7 +63,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     //For Menu
     public Sound sound = new Sound();
-    public Title title = new Title(this);
+    public Title title = new Title(this, keyH, controllerH);
 
     //GAME STATE
     public int gameState;

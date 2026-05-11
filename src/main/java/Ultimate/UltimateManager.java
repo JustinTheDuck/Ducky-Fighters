@@ -33,6 +33,11 @@ public class UltimateManager {
         defaultValues();
     }
 
+    public void reset() {
+        defaultValues();
+        zombieUltimate.reset();
+    }
+
     public void updateHitbox() {
         PlayerUtil.playerHitbox[0] = (int) (gp.player.x + gp.player.solidArea.x);
         PlayerUtil.playerHitbox[1] = (int) (gp.player.x + gp.player.solidArea.x + gp.player.solidArea.width);
@@ -47,6 +52,8 @@ public class UltimateManager {
     public void defaultValues() {
         playerInfo[0] = false;
         playerInfo[1] = false;
+        player2Info[0] = false;
+        player2Info[1] = false;
     }
 
     public void update() {
@@ -58,20 +65,20 @@ public class UltimateManager {
         switch (gp.player.Character) {
             case "Duck":
                 if (!playerInfo[0] && gp.player.basicCOOLDOWN <= gp.player.basicCOUNTER && keyH.basicPressed) {duckUltimate.basicAttack("player");}
-                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.downPressed) {duckUltimate.ultimateAttack("player");}
+                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.ultimatePressed) {duckUltimate.ultimateAttack("player");}
                 duckUltimate.updateP1();
                 break;
             case "Rice":
-                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.basicPressed) {riceUltimate.ultimateAttack("player");}
+                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.ultimatePressed) {riceUltimate.ultimateAttack("player");}
                 riceUltimate.updateP1();
                 break;
             case "Zombie":
                 if (!playerInfo[0] && gp.player.basicCOOLDOWN <= gp.player.basicCOUNTER && keyH.basicPressed) {zombieUltimate.basicAttack("player");}
-                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.downPressed) {zombieUltimate.ultimateAttack("player");}
+                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.ultimatePressed) {zombieUltimate.ultimateAttack("player");}
                 zombieUltimate.updateP1();
                 break;
             case "Guy":
-                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.downPressed) {guyUltimate.ultimateAttack("player");}
+                if (!playerInfo[1] && gp.player.ultimateProgress == 100 && keyH.ultimatePressed) {guyUltimate.ultimateAttack("player");}
                 guyUltimate.updateP1();
                 break;
             case "Jaydown":
@@ -81,20 +88,20 @@ public class UltimateManager {
         switch (gp.player2.Character) {
             case "Duck":
                 if (!player2Info[0] && gp.player2.basicCOOLDOWN <= gp.player2.basicCOUNTER && keyH.basicPressed2) {duckUltimate.basicAttack("player2");}
-                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.downPressed2) {duckUltimate.ultimateAttack("player2");}
+                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.ultimatePressed2) {duckUltimate.ultimateAttack("player2");}
                 duckUltimate.updateP2();
                 break;
             case "Rice":
-                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.basicPressed2) {riceUltimate.ultimateAttack("player2");}
+                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.ultimatePressed2) {riceUltimate.ultimateAttack("player2");}
                 riceUltimate.updateP2();
                 break;
             case "Zombie":
                 if (!player2Info[0] && gp.player2.basicCOOLDOWN <= gp.player2.basicCOUNTER && keyH.basicPressed2) {zombieUltimate.basicAttack("player2");}
-                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.downPressed2) {zombieUltimate.ultimateAttack("player2");}
+                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.ultimatePressed2) {zombieUltimate.ultimateAttack("player2");}
                 zombieUltimate.updateP2();
                 break;
             case "Guy":
-                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.downPressed2) {guyUltimate.ultimateAttack("player2");}
+                if (!player2Info[1] && gp.player2.ultimateProgress == 100 && keyH.ultimatePressed2) {guyUltimate.ultimateAttack("player2");}
                 guyUltimate.updateP2();
                 break;
             case "Jaydown":

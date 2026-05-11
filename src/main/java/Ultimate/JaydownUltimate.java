@@ -29,7 +29,9 @@ public class JaydownUltimate extends Ultimate{
 
     @Override
     public void updateP2() {
-
+        if(PlayerUtil.collided(gp.player2.x, gp.player2.y, gp.player2.solidArea, "player2") && Math.sqrt(Math.pow(gp.player2.xSpeed, 2) + Math.pow(gp.player2.ySpeed, 2)) > 0) {
+            gp.player.health -= (int) Math.round(Math.sqrt(Math.pow(gp.player2.xSpeed, 2) + Math.pow(gp.player2.ySpeed, 2)));
+        }
     }
 
     @Override

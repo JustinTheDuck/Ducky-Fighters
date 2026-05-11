@@ -48,6 +48,11 @@ public class ZombieUltimate extends Ultimate {
         getImages();
     }
 
+    public void reset() {
+        PoisonDAMAGE = 0;
+        PoisonDAMAGE2 = 0;
+    }
+
     public void updateHitbox() {
         //Basic Hitbox of Player 1
         basicHitbox[0] = (int) Math.round(gp.player.x) + BasicHitbox.x;

@@ -87,8 +87,6 @@ public class Player2 extends Entity {
             ultimateNum = 0;
         }
 
-        if (!keyH.downPressed2 && !keyH.upPressed2) {upDown = "null";}
-
         if (keyH.spclPressed2 && !alive) {
             gp.projectiles.attack(Character, (int) Math.round(x), (int) Math.round(y), direction, "player2");
         }
@@ -103,10 +101,10 @@ public class Player2 extends Entity {
     public void draw(Graphics2D g2){
         entityUtil.drawCharacter(this);
         if(!gp.healthBar.hit2) {
-            g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), gp.TileSize, gp.TileSize, null);
+            g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), solidArea.width + 2 * solidArea.x, solidArea.height + 2 * solidArea.x, null);
         } else {
             attacked++;
-            if(attacked % 12 >= 6) {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), gp.TileSize, gp.TileSize, null);}
+            if(attacked % 12 >= 6) {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), solidArea.width + 2 * solidArea.x, solidArea.height + 2 * solidArea.x, null);}
         }
     }
 }

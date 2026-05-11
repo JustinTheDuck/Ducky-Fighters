@@ -4,12 +4,21 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 public class KeyHandler implements KeyListener {
-    public boolean upPressed, leftPressed, rightPressed, downPressed, upPressed2, leftPressed2, rightPressed2, downPressed2;
+    public boolean ultimatePressed, ultimatePressed2;
+    public boolean upPressed;
+    public boolean leftPressed;
+    public boolean rightPressed;
+    public boolean upPressed2;
+    public boolean leftPressed2;
+    public boolean rightPressed2;
+    public boolean scrollUp, scrollDown;
+    public boolean scrollUp2, scrollDown2;
     public boolean spclPressed, spclPressed2, basicPressed, basicPressed2;
     public boolean gameClosePressed;
     public boolean confirm;
 
     public boolean controllerOneConnected;
+    public boolean controllerTwoConnected;
 
     GamePanel gp;
 
@@ -27,17 +36,19 @@ public class KeyHandler implements KeyListener {
         if(!controllerOneConnected) {
             if (code == KeyEvent.VK_W) {upPressed = true;}
             if (code == KeyEvent.VK_A) {leftPressed = true;}
-            if (code == KeyEvent.VK_S) {downPressed = true;}
+            if (code == KeyEvent.VK_S) {ultimatePressed = true;}
             if (code == KeyEvent.VK_D) {rightPressed = true;}
             if (code == KeyEvent.VK_E) {basicPressed = true;}
             if (code == KeyEvent.VK_Q) {spclPressed = true;}
         }
-        if (code == KeyEvent.VK_UP) {upPressed2 = true;}
-        if (code == KeyEvent.VK_LEFT) {leftPressed2 = true;}
-        if (code == KeyEvent.VK_DOWN) {downPressed2 = true;}
-        if (code == KeyEvent.VK_RIGHT) {rightPressed2 = true;}
-        if (code == KeyEvent.VK_N) {spclPressed2 = true;}
-        if (code == KeyEvent.VK_M) {basicPressed2 = true;}
+        if(!controllerTwoConnected) {
+            if (code == KeyEvent.VK_UP) {upPressed2 = true;}
+            if (code == KeyEvent.VK_LEFT) {leftPressed2 = true;}
+            if (code == KeyEvent.VK_DOWN) {ultimatePressed2 = true;}
+            if (code == KeyEvent.VK_RIGHT) {rightPressed2 = true;}
+            if (code == KeyEvent.VK_N) {spclPressed2 = true;}
+            if (code == KeyEvent.VK_M) {basicPressed2 = true;}
+        }
         if (code == KeyEvent.VK_ESCAPE) {
             if(gp.gameState == gp.playState) {gp.gameState = gp.pauseState; gp.ui.currentPauseState = gp.ui.baseState;}
             else if(gp.gameState == gp.pauseState && gp.ui.currentPauseState == gp.ui.baseState) {gp.gameState = gp.playState;}
@@ -50,6 +61,7 @@ public class KeyHandler implements KeyListener {
                 gp.projectiles.reset();
                 gp.matchTimer.reset();
                 gp.title.characterSelection.reset();
+                gp.ultimate.reset();
             }
         }
         if(code == KeyEvent.VK_ENTER) {confirm = true;}
@@ -62,18 +74,20 @@ public class KeyHandler implements KeyListener {
         if (!controllerOneConnected) {
             if (code == KeyEvent.VK_W) {upPressed = false;}
             if (code == KeyEvent.VK_A) {leftPressed = false;}
-            if (code == KeyEvent.VK_S) {downPressed = false;}
+            if (code == KeyEvent.VK_S) {ultimatePressed = false;}
             if (code == KeyEvent.VK_D) {rightPressed = false;}
             if (code == KeyEvent.VK_Q) {spclPressed = false;}
             if (code == KeyEvent.VK_E) {basicPressed = false;}
         }
-        if (code == KeyEvent.VK_UP) {upPressed2 = false;}
-        if (code == KeyEvent.VK_LEFT) {leftPressed2 = false;}
-        if (code == KeyEvent.VK_DOWN) {downPressed2 = false;}
-        if (code == KeyEvent.VK_RIGHT) {rightPressed2 = false;}
-        if (code == KeyEvent.VK_N) {spclPressed2 = false;}
-        if (code == KeyEvent.VK_M) {basicPressed2 = false;}
-        if (code == KeyEvent.VK_ESCAPE) {gameClosePressed = false;}
-        if(code == KeyEvent.VK_ENTER) {confirm = false;}
+        if(!controllerTwoConnected) {
+            if (code == KeyEvent.VK_UP) {upPressed2 = false;}
+            if (code == KeyEvent.VK_LEFT) {leftPressed2 = false;}
+            if (code == KeyEvent.VK_DOWN) {ultimatePressed2 = false;}
+            if (code == KeyEvent.VK_RIGHT) {rightPressed2 = false;}
+            if (code == KeyEvent.VK_N) {spclPressed2 = false;}
+            if (code == KeyEvent.VK_M) {basicPressed2 = false;}
+            if (code == KeyEvent.VK_ESCAPE) {gameClosePressed = false;}
+            if (code == KeyEvent.VK_ENTER) {confirm = false;}
+        }
     }
 }

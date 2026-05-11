@@ -42,8 +42,10 @@ public class UI {
         this.keyH = keyH;
 
         InputStream is = getClass().getResourceAsStream("/fonts/times.ttf");
-        try {TimesNewRoman = Font.createFont(Font.TRUETYPE_FONT, is);}
-        catch (FontFormatException | IOException e) {e.printStackTrace();}
+        try {
+            assert is != null;
+            TimesNewRoman = Font.createFont(Font.TRUETYPE_FONT, is);}
+        catch (FontFormatException | IOException ignored) {}
 
         arial_80 = new Font("Arial", Font.PLAIN, 80);
         x = gp.ScreenWidth / 2;
@@ -79,8 +81,8 @@ public class UI {
             text = "Quit";
             textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
             textHeight = (int) g2.getFontMetrics().getStringBounds(text, g2).getHeight();
-            quitHitbox[0] = Math.toIntExact(Math.round((x - textLength / 2) * widthFactor));
-            quitHitbox[1] = Math.toIntExact(Math.round((x + textLength / 2) * widthFactor));
+            quitHitbox[0] = Math.toIntExact(Math.round((x - (double) textLength / 2) * widthFactor));
+            quitHitbox[1] = Math.toIntExact(Math.round((x + (double) textLength / 2) * widthFactor));
             quitHitbox[2] = Math.toIntExact(Math.round((gp.ScreenHeight - 2 * textHeight - yOffset) * heightFactor));
             quitHitbox[3] = Math.toIntExact(Math.round((gp.ScreenHeight - textHeight - yOffset) * heightFactor));
             if(gp.mouseH.x > quitHitbox[0] && gp.mouseH.x < quitHitbox[1] && gp.mouseH.y > quitHitbox[2] && gp.mouseH.y < quitHitbox[3]) {
@@ -103,8 +105,8 @@ public class UI {
 
             text = "Settings";
             textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-            settingsHitbox[0] = Math.toIntExact(Math.round((x - textLength / 2) * widthFactor));
-            settingsHitbox[1] = Math.toIntExact(Math.round((x + textLength / 2) * widthFactor));
+            settingsHitbox[0] = Math.toIntExact(Math.round((x - (double) textLength / 2) * widthFactor));
+            settingsHitbox[1] = Math.toIntExact(Math.round((x + (double) textLength / 2) * widthFactor));
             settingsHitbox[2] = Math.toIntExact(Math.round((gp.ScreenHeight - 4 * textHeight - yOffset) * heightFactor));
             settingsHitbox[3] = Math.toIntExact(Math.round((gp.ScreenHeight - 3 * textHeight - yOffset) * heightFactor));
             if(gp.mouseH.x > settingsHitbox[0] && gp.mouseH.x < settingsHitbox[1] && gp.mouseH.y > settingsHitbox[2] && gp.mouseH.y < settingsHitbox[3]) {
