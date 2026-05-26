@@ -1,6 +1,6 @@
 package Menu;
 
-import Entities.Player.CharacterManager;
+import Avatar.CharacterManager;
 import Main.ControllerHandler;
 import Main.GamePanel;
 import Main.KeyHandler;

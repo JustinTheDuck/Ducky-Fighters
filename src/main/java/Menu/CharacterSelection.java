@@ -1,6 +1,6 @@
 package Menu;
 
-import Entities.Player.CharacterManager;
+import Avatar.CharacterManager;
 import Main.GamePanel;
 
 import java.awt.*;
@@ -133,7 +133,7 @@ public class CharacterSelection {
                         character1 = CharacterManager.characters.get(index).name;
                     }
                 }
-                if(!player1Selected && gp.keyH.controllerOneConnected && gp.keyH.basicPressed && gp.controllerH.controllerX > hitbox[0] && gp.controllerH.controllerX < hitbox[1] && gp.controllerH.controllerY > hitbox[2] && gp.controllerH.controllerY < hitbox[3] && delay >= 10) {
+                if(!player1Selected && gp.keyH.controllerOneConnected && gp.keyH.basicPressed && gp.controllerH.controllerX > hitbox[0] / gp.ui.widthFactor  && gp.controllerH.controllerX < hitbox[1] / gp.ui.widthFactor && gp.controllerH.controllerY > hitbox[2] / gp.ui.heightFactor && gp.controllerH.controllerY < hitbox[3] / gp.ui.heightFactor && delay >= 10) {
                     player1Selected = true;
                     delay = 0;
                     xLocation1 = offset + (width + characterOffset) * b + textHeight / 2;
@@ -144,7 +144,7 @@ public class CharacterSelection {
                         character1 = CharacterManager.characters.get(index).name;
                     }
                 }
-                if(!player2Selected && gp.keyH.controllerTwoConnected && gp.keyH.basicPressed2 && gp.controllerH.controllerX2 > hitbox[0] && gp.controllerH.controllerX2 < hitbox[1] && gp.controllerH.controllerY2 > hitbox[2] && gp.controllerH.controllerY2 < hitbox[3] && delay >= 10) {
+                if(!player2Selected && gp.keyH.controllerTwoConnected && gp.keyH.basicPressed2 && gp.controllerH.controllerX2 > hitbox[0]  / gp.ui.widthFactor && gp.controllerH.controllerX2 < hitbox[1]  / gp.ui.widthFactor && gp.controllerH.controllerY2 > hitbox[2] / gp.ui.heightFactor && gp.controllerH.controllerY2 < hitbox[3]/ gp.ui.heightFactor && delay >= 10) {
                     player2Selected = true;
                     delay = 0;
                     xLocation2 = offset + (width + characterOffset) * b + textHeight / 2;
@@ -187,8 +187,8 @@ public class CharacterSelection {
             g2.setPaint(gradient);
             g2.drawString(text, gp.ui.x - textLength / 2, gp.ui.y + textHeight / 2 - 13 - 3 * borderSize / 4);
             if(gp.mouseH.x > startHitbox[0] && gp.mouseH.x < startHitbox[1] && gp.mouseH.y > startHitbox[2] && gp.mouseH.y < startHitbox[3] && gp.mouseH.pressed) {gp.gameState = gp.playState; gp.player.Character = character1; gp.player2.Character = character2; startGame();}
-            if(gp.controllerH.controllerX > startHitbox[0] && gp.controllerH.controllerX < startHitbox[1] && gp.controllerH.controllerY > startHitbox[2] && gp.controllerH.controllerY < startHitbox[3] && gp.keyH.basicPressed) {gp.gameState = gp.playState; gp.player.Character = character1; gp.player2.Character = character2; startGame();}
-            if(gp.controllerH.controllerX2 > startHitbox[0] && gp.controllerH.controllerX2 < startHitbox[1] && gp.controllerH.controllerY2 > startHitbox[2] && gp.controllerH.controllerY2 < startHitbox[3] && gp.keyH.basicPressed2) {gp.gameState = gp.playState; gp.player.Character = character1; gp.player2.Character = character2; startGame();}
+            if(gp.controllerH.controllerX > startHitbox[0]  / gp.ui.widthFactor && gp.controllerH.controllerX < startHitbox[1]  / gp.ui.widthFactor && gp.controllerH.controllerY > startHitbox[2]  / gp.ui.heightFactor && gp.controllerH.controllerY < startHitbox[3] / gp.ui.heightFactor && gp.keyH.basicPressed) {gp.gameState = gp.playState; gp.player.Character = character1; gp.player2.Character = character2; startGame();}
+            if(gp.controllerH.controllerX2 > startHitbox[0] / gp.ui.widthFactor && gp.controllerH.controllerX2 < startHitbox[1] / gp.ui.widthFactor && gp.controllerH.controllerY2 > startHitbox[2] / gp.ui.heightFactor && gp.controllerH.controllerY2 < startHitbox[3] / gp.ui.heightFactor && gp.keyH.basicPressed2) {gp.gameState = gp.playState; gp.player.Character = character1; gp.player2.Character = character2; startGame();}
         }
 
         g2.setColor(Color.BLACK);

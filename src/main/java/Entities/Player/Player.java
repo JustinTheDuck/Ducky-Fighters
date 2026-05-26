@@ -5,15 +5,23 @@ import java.awt.*;
 import Entities.Entity;
 import Main.GamePanel;
 import Main.KeyHandler;
+import Avatar.Avatar;
+import Avatar.CharacterManager;
 
 public class Player extends Entity {
     KeyHandler keyH;
+    public Avatar avatar;
+    public boolean upPressed, leftPressed, rightPressed, basicPressed, specialPressed, ultimatePressed;
 
-    public Player(GamePanel gp, KeyHandler keyH) {
-        //Calling superclass of constructor
+    public Player(GamePanel gp, KeyHandler keyH, Avatar avatar, int playerNumber, int x, int y) {
         super(gp);
 
         this.keyH = keyH;
+        this.playerNumber = playerNumber;
+        this.x = x;
+        this.y = y;
+        this.avatar = avatar;
+
         //Hitbox Data
         solidArea = new Rectangle();
         solidArea.x = 8;
@@ -24,14 +32,10 @@ public class Player extends Entity {
         ultimateProgress = 0;
 
         setDefaultValues();
-        CharacterManager.init();
     }
 
     public void setDefaultValues(){
         //Get default starting values for character
-        user = "player";
-        x = 150;
-        y = 100;
         direction = "right";
         upDown = "null";
         touchingX = false;
@@ -40,20 +44,11 @@ public class Player extends Entity {
         alive = false;
         ultimateProgress = 0;
         spriteNum = 1;
-    }
-
-    public void startGame() {
-        Character character = CharacterManager.getCharacter(Character);
-        xSpeed = character.xSpeed;
-        maxHealth = character.maxHealth;
-        ultimateDELAY = character.ultimateDELAY;
-        basicCOOLDOWN = character.basicCOOLDOWN;
-        inertia = character.inertia;
-        specialCOOLDOWN = character.specialCOOLDOWN;
-        xAccelerationDecay = xAccelerationDecay / inertia;
-        xAccelerationIncrease = xAccelerationIncrease / inertia;
-        health = maxHealth;
-        getPlayerImages();
+        solidArea = new Rectangle();
+        solidArea.x = 8;
+        solidArea.y = 0;
+        solidArea.width = 32;
+        solidArea.height = 32;
     }
 
     public void getPlayerImages() {
@@ -86,8 +81,6 @@ public class Player extends Entity {
             entityUtil.moveRight(this);
             spriteCounter++;
         } else {entityUtil.noMove(this);}
-        gp.playerUtil.updateSpecial(this);
-        basicCOUNTER++;
 
         //increment ultimate meter based on DELAY and completion time
         if(ultimateCounting) {
@@ -97,27 +90,24 @@ public class Player extends Entity {
                 ultimateNum = 0;
             }
         }
+        if(specialCOUNTER < specialCOOLDOWN) {specialCOUNTER++;}
+        else if(specialCOUNTER == specialCOOLDOWN) {alive = false;}
 
-        //When to fire projectile
-        if (keyH.spclPressed && !alive) {
-            gp.projectiles.attack(Character, (int) Math.round(x), (int) Math.round(y), direction, "player");
-        }
-   }
+        avatar.updateBasic(this);
+        avatar.updateSpecial(this);
+        avatar.updateUltimate(this);
+        keyH.updateKeys(this);
+    }
 
-   //For some knockback lol
-   public void addXVelocity(double xVelocity) {
-        xSpeed += xVelocity;
-   }
-
-   //drawTitleScreen player
    @Override
     public void draw(Graphics2D g2) {
         entityUtil.drawCharacter(this);
         if(!gp.healthBar.hit) {
-            g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), solidArea.width + 2 * solidArea.x, solidArea.height + 2 * solidArea.x, null);
+            g2.drawImage(image, (int) Math.round(x), (int) Math.round(y) + solidArea.y, solidArea.width + 2 * solidArea.x, solidArea.width + 2 * solidArea.x, null);
         } else {
             attacked++;
-            if(attacked % 12 >= 6) {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), solidArea.height + 2 * solidArea.x, solidArea.height + 2 * solidArea.x, null);}
+            if(attacked % 12 >= 6) {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y) + solidArea.y, solidArea.width + 2 * solidArea.x, solidArea.width + 2 * solidArea.x, null);}
         }
+        avatar.draw(this, g2);
     }
 }

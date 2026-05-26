@@ -1,6 +1,5 @@
-package Ultimate;
+package Avatar;
 
-import Entities.Player.PlayerUtil;
 import Main.GamePanel;
 import Main.KeyHandler;
 
@@ -23,14 +22,14 @@ public class JaydownUltimate extends Ultimate{
     @Override
     public void updateP1() {
         if(PlayerUtil.collided(gp.player.x, gp.player.y, gp.player.solidArea, "player") && Math.sqrt(Math.pow(gp.player.xSpeed, 2) + Math.pow(gp.player.ySpeed, 2)) > 0) {
-            gp.player2.health -= (int) Math.round(Math.sqrt(Math.pow(gp.player.xSpeed, 2) + Math.pow(gp.player.ySpeed, 2)));
+            gp.player2.health -= (int) Math.sqrt(gp.player.inertia * (int) Math.round(Math.sqrt(Math.pow(gp.player.xSpeed, 2) + Math.pow(gp.player.ySpeed, 2))));
         }
     }
 
     @Override
     public void updateP2() {
         if(PlayerUtil.collided(gp.player2.x, gp.player2.y, gp.player2.solidArea, "player2") && Math.sqrt(Math.pow(gp.player2.xSpeed, 2) + Math.pow(gp.player2.ySpeed, 2)) > 0) {
-            gp.player.health -= (int) Math.round(Math.sqrt(Math.pow(gp.player2.xSpeed, 2) + Math.pow(gp.player2.ySpeed, 2)));
+            gp.player.health -= (int) Math.sqrt(gp.player2.inertia * (int) Math.round(Math.sqrt(Math.pow(gp.player2.xSpeed, 2) + Math.pow(gp.player2.ySpeed, 2))));
         }
     }
 

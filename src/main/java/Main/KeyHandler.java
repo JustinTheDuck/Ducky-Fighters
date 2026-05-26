@@ -1,5 +1,8 @@
 package Main;
 
+import Entities.Entity;
+import Entities.Player.Player;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
@@ -56,8 +59,6 @@ public class KeyHandler implements KeyListener {
             else if(gp.gameState == gp.pauseState && gp.ui.currentPauseState == gp.ui.settingsState) {gp.ui.currentPauseState = gp.ui.baseState;}
             else if(gp.gameState == gp.lossState) {
                 gp.gameState = gp.titleState;
-                gp.player.setDefaultValues();
-                gp.player2.setDefaultValues();
                 gp.projectiles.reset();
                 gp.matchTimer.reset();
                 gp.title.characterSelection.reset();
@@ -88,6 +89,22 @@ public class KeyHandler implements KeyListener {
             if (code == KeyEvent.VK_M) {basicPressed2 = false;}
             if (code == KeyEvent.VK_ESCAPE) {gameClosePressed = false;}
             if (code == KeyEvent.VK_ENTER) {confirm = false;}
+        }
+    }
+
+    public void updateKeys(Player player) {
+        if(player.playerNumber == 1) {
+            player.basicPressed = basicPressed;
+            player.upPressed = upPressed;
+            player.specialPressed = spclPressed;
+            player.leftPressed = leftPressed;
+            player.rightPressed = rightPressed;
+        } else if (player.playerNumber == 2) {
+            player.basicPressed = basicPressed2;
+            player.upPressed = upPressed2;
+            player.specialPressed = spclPressed2;
+            player.leftPressed = leftPressed2;
+            player.rightPressed = rightPressed2;
         }
     }
 }

@@ -243,7 +243,7 @@ public class Controls {
         g2.setFont(gp.ui.TimesNewRoman);
         g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 30F));
         g2.setColor(Color.white);
-        text = "Ultimate";
+        text = "Avatar";
         textHeight = (int) g2.getFontMetrics().getStringBounds(text, g2).getHeight();
         textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         g2.drawString(text, gp.ui.x + gp.ui.width - ultWidth + xOffset + factor * keyWidth, gp.ui.y - gp.ui.height / 2 + 3 * yOffset + textHeight - 5);

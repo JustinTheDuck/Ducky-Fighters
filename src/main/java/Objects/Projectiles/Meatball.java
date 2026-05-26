@@ -1,11 +1,13 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
-import Entities.Player.PlayerUtil;
+import Entities.Entity;
+import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public class Meatball extends Projectile {
     BufferedImage ball_1 = getImage("projectiles/meatball/Meatball_1");
@@ -15,10 +17,10 @@ public class Meatball extends Projectile {
 
     GamePanel gp;
 
-    public Meatball(int x, int y, String direction, String user, GamePanel gp) {
+    public Meatball(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;
         this.y = y;
-        this.user = user;
+        this.playerNumber = playerNumber;
         ySpeed = 5;
         g = 0.5;
         maxLife = 80;
@@ -44,9 +46,11 @@ public class Meatball extends Projectile {
                 spriteNumber = 1;
             }
         }
-        if(PlayerUtil.collided(x, y, hitbox, user)) {
-            if(user.equals("playerUlt")) {gp.player2.health -= damage;}
-            else if(user.equals("player2Ult")) {gp.player.health -= damage;}
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox, playerNumber);
+        if(!collidedEntities.isEmpty()) {
+            for(Entity entity : collidedEntities) {
+                entity.health -= Damage.meatballDamage;
+            }
             life = 0;
         }
     }

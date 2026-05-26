@@ -1,4 +1,4 @@
-package Entities.Player;
+package Avatar;
 
 import Constants.CharacterAttributes;
 
@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class CharacterManager {
-    public static ArrayList<Character> characters = new ArrayList<>();
+    public static ArrayList<Avatar> characters = new ArrayList<>();
     static BufferedImage[] characterImages = new BufferedImage[12];
     static BufferedImage image;
 
@@ -22,18 +22,18 @@ public class CharacterManager {
         addCharacter("Math", CharacterAttributes.mathInertia, CharacterAttributes.mathSpeed, CharacterAttributes.mathHealth, CharacterAttributes.mathUltimateDelay, CharacterAttributes.mathBasicCooldown, CharacterAttributes.mathSpecialCOOLDOWN, 0, 0, 24, 12);
     }
 
-    public static Character getCharacter(String Character) {
-        Character character = null;
-        for (Character value : characters) {
+    public static Avatar getCharacter(String Character) {
+        Avatar avatar = null;
+        for (Avatar value : characters) {
             if (value.name.equals(Character)) {
-                character = value;
+                avatar = value;
                 break;
             }
         }
-        if(character == null) {
-            character = characters.get(0);
+        if(avatar == null) {
+            avatar = characters.get(0);
         }
-        return character;
+        return avatar;
     }
     public static BufferedImage[] getPlayerImages(String character){
         characterImages[0] = getImage(character + "/character_images/" + character + "_RightWalk1");
@@ -52,7 +52,7 @@ public class CharacterManager {
     }
 
     public static void addCharacter(String name, int inertia, int xSpeed, int maxHealth, int ultimateDelay, int basicCooldown, int specialCooldown, int x, int y, int width, int height) {
-        Character character = new Character();
+        Avatar character = new Avatar();
         character.name = name;
         character.characterImages = getPlayerImages(name);
         character.inertia = inertia;

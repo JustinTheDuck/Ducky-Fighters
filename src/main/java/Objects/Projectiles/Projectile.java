@@ -18,6 +18,7 @@ public abstract class Projectile {
     protected int life = maxLife;
     protected int damage = 0;
     protected int spriteNumber, spriteCounter, spriteFrequency;
+    protected int playerNumber;
     protected String direction = "";
     public String user = "";
     public Rectangle hitbox = new Rectangle(0, 0, 48, 48);

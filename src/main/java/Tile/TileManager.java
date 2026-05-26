@@ -1,6 +1,7 @@
 package Tile;
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,6 +16,10 @@ public class TileManager {
     GamePanel gp;
     public Tile[] tile;
     public int[][] mapTileNum;
+
+    public boolean domainExpansion = false;
+
+    BufferedImage image;
 
     public TileManager(GamePanel gp) {
 
@@ -101,11 +106,13 @@ public class TileManager {
         int x = 0;
         int y = 0;
 
+        if(domainExpansion) {g2.drawImage(gp.ultimate.mathUltimate.domain, 0, 0, gp.TileSize * gp.maxScreenCol, gp.TileSize * gp.maxScreenRow, null);}
         while (col < gp.maxScreenCol && row < gp.maxScreenRow) {
 
             int tileNum = mapTileNum[col][row];
-
-            g2.drawImage(tile[tileNum].image, x, y, gp.TileSize, gp.TileSize, null);
+            if(domainExpansion && tileNum == 0) {image = null;}
+            else {image = tile[tileNum].image;}
+            g2.drawImage(image, x, y, gp.TileSize, gp.TileSize, null);
             col++;
             x += gp.TileSize;
 

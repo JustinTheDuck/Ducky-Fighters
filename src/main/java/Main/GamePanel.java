@@ -1,13 +1,9 @@
 package Main;
 
-import Entities.NPC.NPCManager;
-import Entities.Player.Player;
-import Entities.Player.Player2;
-import Entities.Player.PlayerUtil;
+import Entities.EntityManager;
 import GUI.*;
 import Objects.Projectiles.ProjectileManager;
 
-import Ultimate.UltimateManager;
 import Tile.TileManager;
 
 import Menu.Title;
@@ -46,13 +42,8 @@ public class GamePanel extends JPanel implements Runnable {
     Thread gameThread;
     public CollisionChecker cChecker = new CollisionChecker(this);
 
-    //For Entity use
-    public Player player = new Player(this, keyH);
-    public Player2 player2 = new Player2(this, keyH);
-    public NPCManager npc = new NPCManager(this);
-    public PlayerUtil playerUtil = new PlayerUtil(this);
-    public UltimateManager ultimate = new UltimateManager(this, keyH);
     public ProjectileManager projectiles = new ProjectileManager(this);
+    public EntityManager entityM = new EntityManager(this);
 
     //For UI use
     public HealthBar healthBar = new HealthBar(this);
@@ -91,7 +82,7 @@ public class GamePanel extends JPanel implements Runnable {
         ui.heightFactor = (double) ScreenHeight2 /ScreenHeight;
 
         //sound.playMusic();
-        //setFullScreen();
+        setFullScreen();
     }
 
     public void setFullScreen() {
@@ -153,12 +144,10 @@ public class GamePanel extends JPanel implements Runnable {
         //if(sound.music != null) {if (gameState == titleState && !sound.music.isRunning()) {sound.playMusic();}}
         if(gameState == playState && !title.characterSelection.starting) {
             //Update Character position
-            player.update();
-            player2.update();
-            npc.update();
+            entityM.update();
+
             projectiles.update();
             healthBar.checkDead();
-            ultimate.update();
         } else if (gameState == lossState && keyH.gameClosePressed) {closeWindow();}
     }
 
@@ -169,20 +158,13 @@ public class GamePanel extends JPanel implements Runnable {
             tileM.draw((Graphics2D) g2);
 
             if(!cinematicMode) {
+                entityM.draw((Graphics2D) g2);
                 healthBar.draw((Graphics2D) g2);
                 ultimateBar.draw((Graphics2D) g2);
                 specialAttackBar.draw((Graphics2D) g2);
                 matchTimer.draw((Graphics2D) g2);
 
-                player.draw((Graphics2D) g2);
-                ultimate.drawP1((Graphics2D) g2);
-                player2.draw((Graphics2D) g2);
-                ultimate.drawP2((Graphics2D) g2);
-
                 projectiles.draw((Graphics2D) g2);
-
-                npc.draw((Graphics2D) g2);
-
                 if (ui.settings.hitboxes) {ui.hitboxes.drawHitboxes((Graphics2D) g2);}
             }
 

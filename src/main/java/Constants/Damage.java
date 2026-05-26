@@ -12,7 +12,7 @@ public final class Damage {
 
     //Zombie
     public final static int fartDamage = 5;
-    public final static int poisonDamage = 1;
+    public final static int poisonDamage = 5;
     public final static int zombiePunchDamage = 20;
 
     //Guy
@@ -20,5 +20,5 @@ public final class Damage {
     public final static int meatballDamage = 50;
 
     //Math
-    public final static int beamDamage = 2;
+    public final static int beamDamage = 3;
 }

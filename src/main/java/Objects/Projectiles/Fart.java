@@ -1,23 +1,24 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
-import Entities.Player.PlayerUtil;
+import Entities.Entity;
+import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 public class Fart extends Projectile{
     GamePanel gp;
 
-    public Fart(int x, int y, String direction, String user, GamePanel gp) {
+    public Fart(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;
         this.y = y;
         this.direction = direction;
-        this.user = user;
+        this.playerNumber = playerNumber;
         xSpeed = 5;
         maxLife = 120;
         life = maxLife;
-        damage = Damage.fartDamage;
         hitbox = new Rectangle(0,0, 3 * gp.TileSize, 3 * gp.TileSize);
         this.gp = gp;
         image = getImage("projectiles/fart/Fart");
@@ -31,9 +32,11 @@ public class Fart extends Projectile{
         } else if (direction.equals("left")) {
             x -= xSpeed;
         }
-        if(PlayerUtil.collided(x, y, hitbox, user)) {
-            if(user.equals("player")) {gp.player2.health -= damage;}
-            else if(user.equals("player2")) {gp.player.health -= damage;}
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox, playerNumber);
+        if(!collidedEntities.isEmpty()) {
+            for(Entity entity: collidedEntities) {
+                entity.health -= Damage.fartDamage;
+            }
         }
     }
 

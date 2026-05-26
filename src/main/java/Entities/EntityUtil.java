@@ -1,5 +1,11 @@
 package Entities;
 
+import Main.GamePanel;
+import com.badlogic.gdx.scenes.scene2d.ui.List;
+
+import java.awt.*;
+import java.util.ArrayList;
+
 public class EntityUtil {
 
     public void jump(Entity entity) {
@@ -91,5 +97,22 @@ public class EntityUtil {
                 if (entity.direction.equals("right")) {entity.image = entity.downRight;}
                 if (entity.direction.equals("left")) {entity.image = entity.downLeft;}
             }
+    }
+
+    public static ArrayList<Entity> collided(double x, double y, Rectangle hitbox, int playerNumber) {
+        ArrayList<Entity> collidedEntities = new ArrayList<>();
+        double xLeft = x + hitbox.x;
+        double xRight = x + hitbox.x + hitbox.width;
+        double yBottom = y + hitbox.y + hitbox.height;
+        double yTop = y + hitbox.y;
+
+        for(Entity entity : EntityManager.Entities) {
+            double xLeft2 = entity.solidArea.x + entity.x;
+            double xRight2 = entity.x + entity.solidArea.x + entity.solidArea.width;
+            double yBottom2 = entity.y + entity.solidArea.y + entity.solidArea.height;
+            double yTop2 = entity.y + entity.solidArea.y;
+            if(xRight2 >= xLeft && xLeft2 <= xRight && yBottom2 >= yTop && yTop2 <= yBottom && entity.playerNumber != playerNumber) {collidedEntities.add(entity);}
         }
+        return collidedEntities;
+    }
 }

@@ -25,7 +25,7 @@ public class Entity {
     public int health, maxHealth;
     public String Character;
     public int inertia;
-    protected String user;
+    public String user;
     protected BufferedImage[] characterImages = new BufferedImage[12];
 
     //Ultimate data
@@ -35,6 +35,7 @@ public class Entity {
     public boolean ultimateCounting;
 
     //Basic Attack data
+    public int playerNumber;
     public int basicCOOLDOWN;
     public int basicCOUNTER;
 

@@ -20,9 +20,10 @@ public class Andy extends Entity {
 
     public Andy(GamePanel gp) {
         super(gp);
-        x = gp.ScreenWidth / 2;
+        x = (double) gp.ScreenWidth / 2;
         y = 0;
         maxHealth = 67676767;
+        playerNumber = -1;
         health = maxHealth;
         direction = "right";
         upDown = "null";
@@ -76,7 +77,7 @@ public class Andy extends Entity {
         if(attack) {
             spriteCounter++;
             if(spriteNum == 6) {
-                ProjectileManager.attacks.add(new Fireball((int) Math.round(x), (int) Math.round(y + 10), direction, "andy", gp));
+                ProjectileManager.attacks.add(new Fireball((int) Math.round(x), (int) Math.round(y + 10), direction, playerNumber, gp));
                 attack = false;
             }
         }

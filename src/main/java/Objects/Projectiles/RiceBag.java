@@ -1,11 +1,13 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
-import Entities.Player.PlayerUtil;
+import Entities.Entity;
+import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public class RiceBag extends Projectile{
 
@@ -20,11 +22,11 @@ public class RiceBag extends Projectile{
     BufferedImage bag_7 = getImage("projectiles/rice_bag/RiceBag_7");
     BufferedImage bag_8 = getImage("projectiles/rice_bag/RiceBag_8");
 
-    public RiceBag(int x, int y, String direction, String user, GamePanel gp) {
+    public RiceBag(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;
         this.y = y;
         this.direction = direction;
-        this.user = user;
+        this.playerNumber = playerNumber;
         xSpeed = 10;
         ySpeed = 0;
         g = 0.5;
@@ -57,9 +59,11 @@ public class RiceBag extends Projectile{
         }
 
         damage = (int) ySpeed * Damage.riceBagDamageMultiplier;
-        if(PlayerUtil.collided(x, y, hitbox, user)) {
-            if(user.equals("player")) {gp.player2.health -= damage;}
-            else if(user.equals("player2")) {gp.player.health -= damage;}
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox, playerNumber);
+        if(!collidedEntities.isEmpty()) {
+            for(Entity entity: collidedEntities) {
+                entity.health -= damage;
+            }
             life = 0;
         }
     }

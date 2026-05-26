@@ -16,6 +16,7 @@ public final class CharacterAttributes {
     public final static int riceInertia = 1;
     public final static int riceBasicCooldown = -1;
     public final static int riceSpecialCOOLDOWN = 100;
+    public final static int riceSlashCOOLDOWN = 50;
 
     //Zombie
     public final static int zombieHealth = 1000;

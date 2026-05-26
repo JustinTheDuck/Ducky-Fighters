@@ -25,10 +25,10 @@ public class Hitboxes {
         g2.fillRect((int) Math.round(gp.player.x) + gp.player.solidArea.x, (int) Math.round(gp.player.y) + gp.player.solidArea.y, gp.player.solidArea.width, borderSize);
         g2.fillRect((int) Math.round(gp.player.x) + gp.player.solidArea.x, (int) Math.round(gp.player.y) + gp.player.solidArea.y, borderSize, gp.player.solidArea.height);
         g2.fillRect((int) Math.round(gp.player.x) + gp.player.solidArea.x + gp.player.solidArea.width - borderSize, (int) Math.round(gp.player.y) + gp.player.solidArea.y, borderSize, gp.player.solidArea.height);
-        g2.fillRect((int) Math.round(gp.player.x) + gp.player.solidArea.x, (int) Math.round(gp.player.y) + 2 * gp.player.solidArea.y + gp.player.solidArea.height - borderSize,gp.player.solidArea.width, borderSize);
+        g2.fillRect((int) Math.round(gp.player.x) + gp.player.solidArea.x, (int) Math.round(gp.player.y) + gp.player.solidArea.y + gp.player.solidArea.height - borderSize,gp.player.solidArea.width, borderSize);
         g2.fillRect((int) Math.round(gp.player2.x) + gp.player2.solidArea.x, (int) Math.round(gp.player2.y) + gp.player2.solidArea.y, gp.player2.solidArea.width, borderSize);
         g2.fillRect((int) Math.round(gp.player2.x) + gp.player2.solidArea.x, (int) Math.round(gp.player2.y) + gp.player2.solidArea.y, borderSize, gp.player2.solidArea.height);
         g2.fillRect((int) Math.round(gp.player2.x) + gp.player2.solidArea.x + gp.player2.solidArea.width - borderSize, (int) Math.round(gp.player2.y) + gp.player2.solidArea.y, borderSize, gp.player2.solidArea.height);
-        g2.fillRect((int) Math.round(gp.player2.x) + gp.player2.solidArea.x, (int) Math.round(gp.player2.y) + 2 * gp.player2.solidArea.y + gp.player2.solidArea.height - borderSize,gp.player2.solidArea.width, borderSize);
+        g2.fillRect((int) Math.round(gp.player2.x) + gp.player2.solidArea.x, (int) Math.round(gp.player2.y) + gp.player2.solidArea.y + gp.player2.solidArea.height - borderSize,gp.player2.solidArea.width, borderSize);
     }
 }

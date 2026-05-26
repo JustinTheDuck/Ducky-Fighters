@@ -1,7 +1,6 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
-import Entities.Player.PlayerUtil;
 import Main.GamePanel;
 
 import java.awt.*;
@@ -29,7 +28,7 @@ public class SeriesBlaster extends Projectile{
         this.y = y;
         this.direction = direction;
         this.user = user;
-        maxLife = 120;
+        maxLife = 100;
         life = maxLife;
         damage = Damage.beamDamage;
         spriteNumber = 1;
