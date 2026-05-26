@@ -24,8 +24,6 @@ public class ProjectileManager {
                 if(direction.equals("left")) {attacks.add(new SeriesBlaster(x - 75, y - gp.TileSize / 2, direction, user, gp));}
                 gp.sound.playSFX("gasterBlaster");
                 break;
-            case "Jaydown":
-                attacks.add(new Yummy(x, y, "", user, gp));
         }
     }
 

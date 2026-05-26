@@ -6,7 +6,6 @@ import Entities.EntityManager;
 import Entities.EntityUtil;
 import Entities.Player.Player;
 import Main.GamePanel;
-import Main.KeyHandler;
 import Objects.Projectiles.Fireball;
 import Objects.Projectiles.ProjectileManager;
 
@@ -64,13 +63,15 @@ public class Duck extends Avatar {
     public void updateBasic(Player player) {
         updateHitbox(player);
         if(player.basicCOUNTER >= player.basicCOOLDOWN && player.basicPressed) {basicActivated = true; basicHit = false;}
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x + xOffset, player.y, basicHitbox, player.playerNumber);
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x + xOffset, player.y, basicHitbox);
         if(basicActivated) {
             basicCounter++;
             if (life <= basicCounter) {player.basicCOUNTER = 0; basicActivated = false; basicCounter = 0; basicHit = false;}
             if(!collidedEntities.isEmpty() && !basicHit) {
                 for(Entity entity : collidedEntities) {
-                    entity.health -= Damage.duckPunchDamage;
+                    if(entity.playerNumber != player.playerNumber) {
+                        entity.health -= Damage.duckPunchDamage;
+                    }
                 }
                 basicHit = true;
             }

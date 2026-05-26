@@ -32,10 +32,12 @@ public class Fart extends Projectile{
         } else if (direction.equals("left")) {
             x -= xSpeed;
         }
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox, playerNumber);
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
         if(!collidedEntities.isEmpty()) {
             for(Entity entity: collidedEntities) {
-                entity.health -= Damage.fartDamage;
+                if(entity.playerNumber != playerNumber) {
+                    entity.health -= Damage.fartDamage;
+                }
             }
         }
     }

@@ -6,7 +6,6 @@ import Entities.EntityManager;
 import Entities.EntityUtil;
 import Entities.Player.Player;
 import Main.GamePanel;
-import Main.KeyHandler;
 import Objects.Projectiles.Fart;
 import Objects.Projectiles.ProjectileManager;
 
@@ -73,13 +72,15 @@ public class Zombie extends Avatar {
     @Override
     public void updateBasic(Player player) {
         if(player.basicCOUNTER >= player.basicCOOLDOWN && player.basicPressed) {basicActivated = true; basicHit = false;}
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x, player.y, BasicHitbox, player.playerNumber);
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x, player.y, BasicHitbox);
         if(basicActivated) {
             basicCounter++;
             if (life <= basicCounter) {player.basicCOUNTER = 0; basicActivated = false; basicCounter = 0; basicHit = false;}
             if(!collidedEntities.isEmpty() && !basicHit) {
                 for(Entity entity : collidedEntities) {
-                    entity.health -= Damage.zombiePunchDamage;
+                    if(entity.playerNumber != player.playerNumber) {
+                        entity.health -= Damage.zombiePunchDamage;
+                    }
                 }
                 basicHit = true;
             }

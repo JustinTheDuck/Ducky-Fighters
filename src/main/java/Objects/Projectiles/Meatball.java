@@ -46,10 +46,12 @@ public class Meatball extends Projectile {
                 spriteNumber = 1;
             }
         }
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox, playerNumber);
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
         if(!collidedEntities.isEmpty()) {
             for(Entity entity : collidedEntities) {
-                entity.health -= Damage.meatballDamage;
+                if(entity.playerNumber != playerNumber) {
+                    entity.health -= Damage.meatballDamage;
+                }
             }
             life = 0;
         }

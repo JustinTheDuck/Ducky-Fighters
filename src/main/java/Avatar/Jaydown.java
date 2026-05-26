@@ -1,0 +1,45 @@
+package Avatar;
+
+import Entities.Entity;
+import Entities.EntityUtil;
+import Entities.Player.Player;
+import Main.GamePanel;
+import Main.KeyHandler;
+import Objects.Projectiles.ProjectileManager;
+import Objects.Projectiles.Yummy;
+
+import java.awt.*;
+import java.util.ArrayList;
+
+public class Jaydown extends Avatar{
+    GamePanel gp;
+    KeyHandler keyH;
+
+    public Jaydown(GamePanel gp, KeyHandler keyH) {
+        this.gp = gp;
+        this.keyH = keyH;
+    }
+
+    @Override
+    public void updateBasic(Player player) {
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x, player.y, player.solidArea);
+        if(!collidedEntities.isEmpty()) {
+            for(Entity entity : collidedEntities) {
+                if (entity.playerNumber != player.playerNumber) {
+                    entity.health -= (int) Math.sqrt(player.inertia * (int) Math.round(Math.sqrt(Math.pow(player.xSpeed, 2) + Math.pow(player.ySpeed, 2))));
+                }
+            }
+        }
+    }
+
+    public void updateSpecial(Player player) {
+        if (player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+            ProjectileManager.attacks.add(new Yummy((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
+            player.specialCOUNTER = 0;
+            player.alive = true;
+        }
+    }
+
+    @Override
+    public void draw(Player player, Graphics2D g2) {}
+}

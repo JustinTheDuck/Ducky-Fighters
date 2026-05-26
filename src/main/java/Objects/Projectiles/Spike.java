@@ -34,10 +34,12 @@ public class Spike extends Projectile {
                 spriteNumber = 1;
             }
         }
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox, playerNumber);
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
         if(!collidedEntities.isEmpty()) {
             for(Entity entity: collidedEntities) {
-                entity.health -= Damage.spikeDamage;
+                if(entity.playerNumber != playerNumber) {
+                    entity.health -= Damage.spikeDamage;
+                }
             }
         }
     }

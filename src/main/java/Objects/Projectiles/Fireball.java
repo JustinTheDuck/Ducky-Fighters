@@ -51,10 +51,12 @@ public class Fireball extends Projectile {
                 spriteNumber = 1;
             }
         }
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox, playerNumber);
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
         if(!collidedEntities.isEmpty()) {
             for(Entity entity: collidedEntities) {
-                entity.health -= Damage.fireballDamage;
+                if(entity.playerNumber != playerNumber) {
+                    entity.health -= Damage.fireballDamage;
+                }
             }
             life = 0;
         }

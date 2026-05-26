@@ -1,10 +1,13 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
+import Entities.Entity;
+import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public class Slash extends Projectile{
     GamePanel gp;
@@ -48,9 +51,13 @@ public class Slash extends Projectile{
                 spriteNumber = 1;
             }
         }
-        if(PlayerUtil.collided(x, y, hitbox, user)) {
-            if(user.equals("player")) {gp.player2.health -= damage;}
-            else if(user.equals("player2")) {gp.player.health -= damage;}
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
+        if(!collidedEntities.isEmpty()) {
+            for(Entity entity: collidedEntities) {
+                if(entity.playerNumber != playerNumber) {
+                    entity.health -= damage;
+                }
+            }
             life = 0;
         }
     }

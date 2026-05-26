@@ -1,9 +1,12 @@
 package Objects.Projectiles;
 
+import Entities.Entity;
+import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Yummy extends Projectile{
@@ -13,10 +16,10 @@ public class Yummy extends Projectile{
     BufferedImage food;
     final int numberFood = 4;
 
-    public Yummy(int x, int y, String direction, String user, GamePanel gp) {
+    public Yummy(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = (int) (x + 100 * (0.5 - Math.random()));
         this.y = (int) (y - 100 * Math.random());
-        this.user = user;
+        this.playerNumber = playerNumber;
         this.gp = gp;
         life = 80;
         Random random = new Random();
@@ -25,19 +28,17 @@ public class Yummy extends Projectile{
     @Override
     public void update() {
         life--;
-        if(user.equals("player") && PlayerUtil.collided(x, y, hitbox, "player2")) {
-            gp.player.solidArea.width += 5;
-            gp.player.solidArea.height += 5;
-            gp.player.solidArea.y -= 5;
-            gp.player.y -= 5;
-            gp.player.inertia += 5;
-            life = 0;
-        } else if (user.equals("player2") && PlayerUtil.collided(x, y, hitbox, "player")) {
-            gp.player2.solidArea.width += 5;
-            gp.player2.solidArea.height += 5;
-            gp.player2.solidArea.y -= 5;
-            gp.player2.y -= 5;
-            gp.player2.inertia += 5;
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
+        if(!collidedEntities.isEmpty()) {
+            for(Entity entity: collidedEntities) {
+                if(entity.playerNumber == playerNumber) {
+                    entity.solidArea.width += 5;
+                    entity.solidArea.height += 5;
+                    entity.solidArea.y -= 5;
+                    entity.y -= 5;
+                    entity.inertia += 5;
+                }
+            }
             life = 0;
         }
     }
