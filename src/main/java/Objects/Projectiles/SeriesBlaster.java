@@ -1,10 +1,13 @@
 package Objects.Projectiles;
 
 import Constants.Damage;
+import Entities.Entity;
+import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public class SeriesBlaster extends Projectile{
     GamePanel gp;
@@ -23,11 +26,11 @@ public class SeriesBlaster extends Projectile{
     BufferedImage beamLeft = getImage("projectiles/series_blaster/Beam_Left");
     BufferedImage beamRight = getImage("projectiles/series_blaster/Beam_Right");
 
-    public SeriesBlaster(int x, int y, String direction, String user, GamePanel gp){
+    public SeriesBlaster(int x, int y, String direction, int playerNumber, GamePanel gp){
         this.x = x;
         this.y = y;
         this.direction = direction;
-        this.user = user;
+        this.playerNumber = playerNumber;
         maxLife = 100;
         life = maxLife;
         damage = Damage.beamDamage;
@@ -39,9 +42,13 @@ public class SeriesBlaster extends Projectile{
     @Override
     public void update(){
         life--;
-        if((PlayerUtil.collided(x - hitbox.width + gp.TileSize, y + gp.TileSize / 2, hitbox, user) && direction.equals("left")) || (PlayerUtil.collided(x + gp.TileSize, y + gp.TileSize / 2, hitbox, user) && direction.equals("right")) && spriteNumber == 5) {
-            if(user.equals("player")) {gp.player2.health -= damage;}
-            else if(user.equals("player2")) {gp.player.health -= damage;}
+        ArrayList<Entity> collidedEntities = EntityUtil.collided(x - hitbox.width + gp.TileSize, y + (double) gp.TileSize / 2, hitbox);
+        if(!collidedEntities.isEmpty() && spriteNumber == 5) {
+            for(Entity entity : collidedEntities) {
+                if(playerNumber != entity.playerNumber) {
+                    entity.health -= Damage.beamDamage;
+                }
+            }
         }
         spriteCounter++;
         if(spriteCounter > 9 && spriteNumber < 5) {
