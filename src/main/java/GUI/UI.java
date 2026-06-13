@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class UI {
-    public Controls controls;
     public Hitboxes hitboxes;
     public Settings settings;
 

@@ -13,11 +13,9 @@ import java.util.ArrayList;
 
 public class Jaydown extends Avatar{
     GamePanel gp;
-    KeyHandler keyH;
 
-    public Jaydown(GamePanel gp, KeyHandler keyH) {
+    public Jaydown(GamePanel gp) {
         this.gp = gp;
-        this.keyH = keyH;
     }
 
     @Override

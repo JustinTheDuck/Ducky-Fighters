@@ -1,10 +1,15 @@
 package Menu;
 
+import Avatar.Avatar;
 import Avatar.CharacterManager;
+import Entities.Entity;
+import Entities.EntityManager;
+import Entities.Player.Player;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public class CharacterSelection {
     GamePanel gp;
@@ -14,6 +19,8 @@ public class CharacterSelection {
 
     int[] triangleXPoints = new int[3];
     int[] triangleYPoints = new int[3];
+    public int totalPlayerNumber = 2;
+    ArrayList<Avatar> selectedAvatars = new ArrayList<>();
     final int triangleWidth = 48;
     final int triangleHeight = 48;
     final int nPoints = 3;
@@ -186,9 +193,9 @@ public class CharacterSelection {
             gradient = new GradientPaint(gp.ui.x - (float) textLength / 2, gp.ui.y + (float) textHeight / 2 - 5, new Color(255, 85, 7), gp.ui.x + (float) textLength / 2, gp.ui.y + (float) textHeight / 2 - 5, new Color(254, 254, 77));
             g2.setPaint(gradient);
             g2.drawString(text, gp.ui.x - textLength / 2, gp.ui.y + textHeight / 2 - 13 - 3 * borderSize / 4);
-            if(gp.mouseH.x > startHitbox[0] && gp.mouseH.x < startHitbox[1] && gp.mouseH.y > startHitbox[2] && gp.mouseH.y < startHitbox[3] && gp.mouseH.pressed) {gp.gameState = gp.playState; gp.player.Character = character1; gp.player2.Character = character2; startGame();}
-            if(gp.controllerH.controllerX > startHitbox[0]  / gp.ui.widthFactor && gp.controllerH.controllerX < startHitbox[1]  / gp.ui.widthFactor && gp.controllerH.controllerY > startHitbox[2]  / gp.ui.heightFactor && gp.controllerH.controllerY < startHitbox[3] / gp.ui.heightFactor && gp.keyH.basicPressed) {gp.gameState = gp.playState; gp.player.Character = character1; gp.player2.Character = character2; startGame();}
-            if(gp.controllerH.controllerX2 > startHitbox[0] / gp.ui.widthFactor && gp.controllerH.controllerX2 < startHitbox[1] / gp.ui.widthFactor && gp.controllerH.controllerY2 > startHitbox[2] / gp.ui.heightFactor && gp.controllerH.controllerY2 < startHitbox[3] / gp.ui.heightFactor && gp.keyH.basicPressed2) {gp.gameState = gp.playState; gp.player.Character = character1; gp.player2.Character = character2; startGame();}
+            if(gp.mouseH.x > startHitbox[0] && gp.mouseH.x < startHitbox[1] && gp.mouseH.y > startHitbox[2] && gp.mouseH.y < startHitbox[3] && gp.mouseH.pressed) {gp.gameState = gp.playState; selectedAvatars.set(0, CharacterManager.getCharacter(character1, gp)); selectedAvatars.set(0, CharacterManager.getCharacter(character2, gp)); startGame();}
+            if(gp.controllerH.controllerX > startHitbox[0]  / gp.ui.widthFactor && gp.controllerH.controllerX < startHitbox[1]  / gp.ui.widthFactor && gp.controllerH.controllerY > startHitbox[2]  / gp.ui.heightFactor && gp.controllerH.controllerY < startHitbox[3] / gp.ui.heightFactor && gp.keyH.basicPressed) {gp.gameState = gp.playState; selectedAvatars.set(0, CharacterManager.getCharacter(character1, gp)); selectedAvatars.set(0, CharacterManager.getCharacter(character2, gp)); startGame();}
+            if(gp.controllerH.controllerX2 > startHitbox[0] / gp.ui.widthFactor && gp.controllerH.controllerX2 < startHitbox[1] / gp.ui.widthFactor && gp.controllerH.controllerY2 > startHitbox[2] / gp.ui.heightFactor && gp.controllerH.controllerY2 < startHitbox[3] / gp.ui.heightFactor && gp.keyH.basicPressed2) {gp.gameState = gp.playState; selectedAvatars.set(0, CharacterManager.getCharacter(character1, gp)); selectedAvatars.set(0, CharacterManager.getCharacter(character2, gp)); startGame();}
         }
 
         g2.setColor(Color.BLACK);
@@ -313,9 +320,10 @@ public class CharacterSelection {
 
     private void startGame() {
         starting = true;
-        gp.player.startGame();
-        gp.player2.startGame();
         COUNTDOWN = 3;
+        for(int i = 0; i < selectedAvatars.size(); i++) {
+            EntityManager.Entities.add(new Player(gp, gp.keyH, selectedAvatars.get(i), i + 1, 100 + 100 * i, 150));
+        }
     }
 
     public void draw(Graphics2D g2) {

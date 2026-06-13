@@ -11,15 +11,15 @@ import Objects.Projectiles.SeriesBlaster;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
-public class MathUltimate extends Avatar {
+public class Math extends Avatar {
     GamePanel gp;
 
     int ultimateDecrement = 0;
     boolean ultimateActivated;
     ArrayList<LastPlayerData> lastPlayerData = new ArrayList<>();
 
-    public BufferedImage domain;
-    public MathUltimate(GamePanel gp) {
+    public static BufferedImage domain;
+    public Math(GamePanel gp) {
         this.gp = gp;
         domain = getImage("Math/ultimate/DomainExpansion");
     }

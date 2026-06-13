@@ -9,6 +9,7 @@ import java.io.InputStreamReader;
 import java.util.Objects;
 import javax.imageio.ImageIO;
 
+import Avatar.Math.Math;
 import Main.GamePanel;
 
 public class TileManager {
@@ -106,7 +107,7 @@ public class TileManager {
         int x = 0;
         int y = 0;
 
-        if(domainExpansion) {g2.drawImage(gp.ultimate.mathUltimate.domain, 0, 0, gp.TileSize * gp.maxScreenCol, gp.TileSize * gp.maxScreenRow, null);}
+        if(domainExpansion) {g2.drawImage(Math.domain, 0, 0, gp.TileSize * gp.maxScreenCol, gp.TileSize * gp.maxScreenRow, null);}
         while (col < gp.maxScreenCol && row < gp.maxScreenRow) {
 
             int tileNum = mapTileNum[col][row];

@@ -62,7 +62,6 @@ public class KeyHandler implements KeyListener {
                 gp.projectiles.reset();
                 gp.matchTimer.reset();
                 gp.title.characterSelection.reset();
-                gp.ultimate.reset();
             }
         }
         if(code == KeyEvent.VK_ENTER) {confirm = true;}

@@ -1,6 +1,8 @@
 package Avatar;
 
+import Avatar.Math.Math;
 import Constants.CharacterAttributes;
+import Main.GamePanel;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -22,19 +24,17 @@ public class CharacterManager {
         addCharacter("Math", CharacterAttributes.mathInertia, CharacterAttributes.mathSpeed, CharacterAttributes.mathHealth, CharacterAttributes.mathUltimateDelay, CharacterAttributes.mathBasicCooldown, CharacterAttributes.mathSpecialCOOLDOWN, 0, 0, 24, 12);
     }
 
-    public static Avatar getCharacter(String Character) {
+    public static Avatar getCharacter(String Character, GamePanel gp) {
         Avatar avatar = null;
-        for (Avatar value : characters) {
-            if (value.name.equals(Character)) {
-                avatar = value;
-                break;
-            }
-        }
-        if(avatar == null) {
-            avatar = characters.get(0);
-        }
+        if (Character.equals("Duck")) {avatar = new Duck(gp);}
+        else if (Character.equals("Rice")) {avatar = new Rice(gp);}
+        else if (Character.equals("Zombie")) {avatar = new Zombie(gp);}
+        else if (Character.equals("Guy")) {avatar = new Guy(gp);}
+        else if (Character.equals("Jaydown")) {avatar = new Jaydown(gp);}
+        else if (Character.equals("Math")) {avatar = new Math(gp);}
         return avatar;
     }
+
     public static BufferedImage[] getPlayerImages(String character){
         characterImages[0] = getImage(character + "/character_images/" + character + "_RightWalk1");
         characterImages[1] = getImage(character + "/character_images/" + character + "_RightWalk2");
