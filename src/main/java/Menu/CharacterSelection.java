@@ -19,7 +19,7 @@ public class CharacterSelection {
 
     int[] triangleXPoints = new int[3];
     int[] triangleYPoints = new int[3];
-    public int totalPlayerNumber = 2;
+    public static int totalPlayerNumber = 2;
     ArrayList<Avatar> selectedAvatars = new ArrayList<>();
     final int triangleWidth = 48;
     final int triangleHeight = 48;

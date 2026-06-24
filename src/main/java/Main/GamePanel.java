@@ -46,11 +46,8 @@ public class GamePanel extends JPanel implements Runnable {
     public EntityManager entityM = new EntityManager(this);
 
     //For UI use
-    public HealthBar healthBar = new HealthBar(this);
-    public UltimateBar ultimateBar = new UltimateBar(this);
-    public SpecialAttackBar specialAttackBar = new SpecialAttackBar(this);
-    public MatchTimer matchTimer = new MatchTimer(this);
     public UI ui = new UI(this, keyH);
+    public MatchTimer matchTimer = new MatchTimer(this);
 
     //For Menu
     public Sound sound = new Sound();
@@ -147,7 +144,6 @@ public class GamePanel extends JPanel implements Runnable {
             entityM.update();
 
             projectiles.update();
-            healthBar.checkDead();
         } else if (gameState == lossState && keyH.gameClosePressed) {closeWindow();}
     }
 
@@ -159,9 +155,6 @@ public class GamePanel extends JPanel implements Runnable {
 
             if(!cinematicMode) {
                 entityM.draw((Graphics2D) g2);
-                healthBar.draw((Graphics2D) g2);
-                ultimateBar.draw((Graphics2D) g2);
-                specialAttackBar.draw((Graphics2D) g2);
                 matchTimer.draw((Graphics2D) g2);
 
                 projectiles.draw((Graphics2D) g2);

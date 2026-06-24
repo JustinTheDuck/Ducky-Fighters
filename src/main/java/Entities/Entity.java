@@ -69,11 +69,4 @@ public class Entity {
     public Entity(GamePanel gp) {
         this.gp = gp;
     }
-
-    public BufferedImage getImage(String filePath) {
-        try {
-            image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(filePath + ".png")));
-        } catch (IOException e) {}
-        return image;
-    }
 }
