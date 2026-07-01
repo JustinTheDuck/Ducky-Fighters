@@ -48,13 +48,18 @@ public class Entity {
     //animations
     public int spriteCounter = 0;
     public int spriteNum = 1;
-    public int attacked = 0;
 
     //Projectile data
     public String name;
     public int life, maxLife;
     public int damage;
     public boolean alive;
+
+    //Image Flashing when hit
+    public int attackedCounter;
+    public int flashCounter;
+    public boolean attackedRecently;
+    public int lastHealth;
 
     //Momentum for Andy Vo
     public double xSpeed;

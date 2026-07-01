@@ -42,6 +42,8 @@ public class GamePanel extends JPanel implements Runnable {
     Thread gameThread;
     public CollisionChecker cChecker = new CollisionChecker(this);
 
+    public GUIManager guiManager = new GUIManager(this);
+
     public ProjectileManager projectiles = new ProjectileManager(this);
     public EntityManager entityM = new EntityManager(this);
 

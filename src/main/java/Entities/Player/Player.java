@@ -35,9 +35,10 @@ public class Player extends Entity {
     }
 
     public void setDefaultValues(){
-        //Get default starting values for character
         direction = "right";
         upDown = "null";
+        maxHealth = avatar.maxHealth;
+        health = maxHealth;
         touchingX = false;
         touchingY = false;
         ultimateCounting = true;
@@ -97,16 +98,24 @@ public class Player extends Entity {
         avatar.updateSpecial(this);
         avatar.updateUltimate(this);
         keyH.updateKeys(this);
+
+        //Image Flashing
+        if(lastHealth != health) {
+            attackedCounter = 0;
+            flashCounter = 0;
+            attackedRecently = true;
+        }
     }
 
    @Override
     public void draw(Graphics2D g2) {
         entityUtil.drawCharacter(this);
-        if(!gp.healthBar.hit) {
-            g2.drawImage(image, (int) Math.round(x), (int) Math.round(y) + solidArea.y, solidArea.width + 2 * solidArea.x, solidArea.width + 2 * solidArea.x, null);
-        } else {
-            attacked++;
-            if(attacked % 12 >= 6) {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y) + solidArea.y, solidArea.width + 2 * solidArea.x, solidArea.width + 2 * solidArea.x, null);}
+        gp.guiManager.drawGUI(this, g2);
+        if(attackedRecently) {
+            attackedCounter++;
+            if(attackedCounter < 3) {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y) + solidArea.y, solidArea.width + 2 * solidArea.x, solidArea.width + 2 * solidArea.x, null);}
+            if(attackedCounter >= 6) {attackedCounter = 0; flashCounter++;}
+            if(flashCounter > 3) {attackedRecently = false;}
         }
         avatar.draw(this, g2);
     }

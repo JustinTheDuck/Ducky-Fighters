@@ -22,11 +22,12 @@ public class GUIManager {
 
     GamePanel gp;
 
-    final int yPosition = gp.ScreenHeight - 2 * ySize;
+    int yPosition;
 
     public GUIManager(GamePanel gp) {
         this.gp = gp;
         images();
+        yPosition = gp.ScreenHeight - 2 * ySize;
     }
 
     public void images() {

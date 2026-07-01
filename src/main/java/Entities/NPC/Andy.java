@@ -1,15 +1,21 @@
 package Entities.NPC;
 
+import Avatar.CharacterManager;
 import Entities.Entity;
 import Main.GamePanel;
 import Objects.Projectiles.Fireball;
 import Objects.Projectiles.ProjectileManager;
 
+import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.util.Objects;
 
 public class Andy extends Entity {
     GamePanel gp;
+
+    BufferedImage image;
 
     boolean moveLeft, moveRight;
     boolean fall, attack;
@@ -140,5 +146,12 @@ public class Andy extends Entity {
                 break;
         }
         g2.drawImage(image, (int) Math.round(x), (int) Math.round(y), 2 * gp.TileSize, 2 * gp.TileSize, null);
+    }
+    public BufferedImage getImage(String filePath) {
+        try {image = ImageIO.read((CharacterManager.class.getClassLoader().getResourceAsStream(filePath + ".png")));}
+        catch (Exception e) {
+            try {image = ImageIO.read(Objects.requireNonNull(CharacterManager.class.getClassLoader().getResourceAsStream("menu/error/Missing_Tile.png"))); System.out.println("Error: " + filePath + " not found");} catch (
+                    IOException ex) {throw new RuntimeException(ex);}}
+        return image;
     }
 }
