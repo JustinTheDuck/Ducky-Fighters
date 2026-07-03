@@ -68,12 +68,7 @@ public class Settings {
         optionHitbox[2] = (int) ((gp.ScreenHeight - 2 * textHeight - gp.ui.yOffset + 10) * gp.ui.heightFactor);
         optionHitbox[3] = (int) ((gp.ScreenHeight - 2 * textHeight - gp.ui.yOffset + 10 + textHeight) * gp.ui.heightFactor);
 
-        COUNTER++;
-        if(COUNTER > 10 && gp.mouseH.pressed && gp.mouseH.x >= optionHitbox[0] && gp.mouseH.x <= optionHitbox[1] && gp.mouseH.y >= optionHitbox[2] && gp.mouseH.y <= optionHitbox[3]) {
-            COUNTER = 0;
-            if(fullScreen) {gp.restoreOriginalSize();}
-            else if(!fullScreen) {gp.setFullScreen();}
-        }
+        //TODO toggle full screen option
 
         if(fullScreen) {option = option_yes;}
         else if(!fullScreen) {option = option_no;}
@@ -87,11 +82,7 @@ public class Settings {
         optionHitbox[2] = (int) ((gp.ScreenHeight - 7 * textHeight / 2- gp.ui.yOffset + 10) * gp.ui.heightFactor);
         optionHitbox[3] = (int) ((gp.ScreenHeight - 7 * textHeight / 2 - gp.ui.yOffset + 10 + textHeight) * gp.ui.heightFactor);
         g2.drawImage(option2, gp.ui.x - textHeight / 2 - textLength / 2 - xOffset / 2, gp.ScreenHeight - 7 * textHeight / 2 - gp.ui.yOffset + 10, textHeight, textHeight, null);
-        if(COUNTER > 10 && gp.mouseH.pressed && gp.mouseH.x >= optionHitbox[0] && gp.mouseH.x <= optionHitbox[1] && gp.mouseH.y >= optionHitbox[2] && gp.mouseH.y <= optionHitbox[3]) {
-            COUNTER = 0;
-            if(hitboxes) {hitboxes = false;}
-            else {hitboxes = true;}
-        }
+        //TODO toggle hitboxes button
         text = "Hitboxes";
         textHeight = (int) g2.getFontMetrics().getStringBounds(text, g2).getHeight();
         textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();

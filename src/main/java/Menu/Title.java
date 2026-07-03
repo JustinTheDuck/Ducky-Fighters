@@ -89,10 +89,11 @@ public class Title {
 
         if (gp.mouseH.x > smashHitbox[0] && gp.mouseH.x < smashHitbox[1] && gp.mouseH.y > smashHitbox[2] && gp.mouseH.y < smashHitbox[3]) {
             currentSelection = 1;
-            if (gp.mouseH.pressed) {currentMenuState = mapState;}
+            if (gp.mouseH.clicked) {currentMenuState = mapState;}
+            //TODO more permanent solution
         } else if (gp.mouseH.x > creditsHitbox[0] && gp.mouseH.x < creditsHitbox[1] && gp.mouseH.y > creditsHitbox[2] && gp.mouseH.y < creditsHitbox[3]) {
             currentSelection = 2;
-            if (gp.mouseH.pressed) {currentMenuState = creditsState;}
+            if (gp.mouseH.clicked) {currentMenuState = creditsState;}
         } else if (keyH.controllerOneConnected && controllerH.controllerX > smashHitbox[0] / gp.ui.widthFactor && controllerH.controllerX < smashHitbox[1] / gp.ui.widthFactor && controllerH.controllerY > smashHitbox[2] / gp.ui.heightFactor && controllerH.controllerY < smashHitbox[3] / gp.ui.heightFactor) {
             currentSelection = 1;
             if (keyH.basicPressed) {currentMenuState = mapState;}
@@ -124,9 +125,7 @@ public class Title {
         returnHitbox[1] = (int) (gp.TileSize * gp.ui.widthFactor);
         returnHitbox[2] = 0;
         returnHitbox[3] = (int) (gp.TileSize * gp.ui.heightFactor);
-        if(gp.mouseH.x > returnHitbox[0] && gp.mouseH.x < returnHitbox[1] && gp.mouseH.y > returnHitbox[2] && gp.mouseH.y < returnHitbox[3]) {
-            if(gp.mouseH.pressed) {currentMenuState = titleState; currentSelection = 0;} g2.drawImage(return_arrowHover, 0,0, gp.TileSize, gp.TileSize, null);}
-        else {g2.drawImage(return_arrow, 0,0, gp.TileSize, gp.TileSize, null);}
+        //TODO return button
         if(keyH.spclPressed) {currentMenuState = titleState; currentSelection = 0;}
         g2.setColor(Color.WHITE);
         g2.setFont(gp.ui.TimesNewRoman);

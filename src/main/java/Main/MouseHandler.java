@@ -6,7 +6,7 @@ import java.awt.event.MouseMotionListener;
 
 public class MouseHandler implements MouseListener, MouseMotionListener {
     public int x, y;
-    public boolean pressed;
+    public boolean clicked;
     GamePanel gp;
 
     public MouseHandler(GamePanel gp) {
@@ -19,13 +19,11 @@ public class MouseHandler implements MouseListener, MouseMotionListener {
 
     @Override
     public void mousePressed(MouseEvent e) {
-        pressed = true;
+        clicked = true;
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-        pressed = false;
-        gp.ui.pressed = false;
     }
 
     @Override

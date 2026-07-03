@@ -84,35 +84,16 @@ public class UI {
             quitHitbox[1] = Math.toIntExact(Math.round((x + (double) textLength / 2) * widthFactor));
             quitHitbox[2] = Math.toIntExact(Math.round((gp.ScreenHeight - 2 * textHeight - yOffset) * heightFactor));
             quitHitbox[3] = Math.toIntExact(Math.round((gp.ScreenHeight - textHeight - yOffset) * heightFactor));
-            if(gp.mouseH.x > quitHitbox[0] && gp.mouseH.x < quitHitbox[1] && gp.mouseH.y > quitHitbox[2] && gp.mouseH.y < quitHitbox[3]) {
-                if (gp.mouseH.pressed) {gp.closeWindow();}
-                c = new Color(247, 215, 109); g2.setColor(c);
-            } else {g2.setColor(Color.WHITE);}
+            //TODO quit game button
             g2.drawString(text, x - textLength / 2, gp.ScreenHeight - textHeight - yOffset);
-
-//            text = "Controls";
-//            textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-//            optionHitbox[0] = Math.toIntExact(Math.round((x - textLength / 2) * widthFactor));
-//            optionHitbox[1] = Math.toIntExact(Math.round((x + textLength / 2) * widthFactor));
-//            optionHitbox[2] = Math.toIntExact(Math.round((gp.ScreenHeight - 3 * textHeight - yOffset) * heightFactor));
-//            optionHitbox[3] = Math.toIntExact(Math.round((gp.ScreenHeight - 2 * textHeight - yOffset) * heightFactor));
-//            if(gp.mouseH.x > optionHitbox[0] && gp.mouseH.x < optionHitbox[1] && gp.mouseH.y > optionHitbox[2] && gp.mouseH.y < optionHitbox[3]) {
-//                if(gp.mouseH.pressed) {currentPauseState = controlState;}
-//                c = new Color(247, 215, 109); g2.setColor(c);
-//            } else {g2.setColor(Color.WHITE);}
-//            g2.drawString(text, x - textLength / 2, gp.ScreenHeight - 2 * textHeight - yOffset);
-
             text = "Settings";
             textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
             settingsHitbox[0] = Math.toIntExact(Math.round((x - (double) textLength / 2) * widthFactor));
             settingsHitbox[1] = Math.toIntExact(Math.round((x + (double) textLength / 2) * widthFactor));
             settingsHitbox[2] = Math.toIntExact(Math.round((gp.ScreenHeight - 4 * textHeight - yOffset) * heightFactor));
             settingsHitbox[3] = Math.toIntExact(Math.round((gp.ScreenHeight - 3 * textHeight - yOffset) * heightFactor));
-            if(gp.mouseH.x > settingsHitbox[0] && gp.mouseH.x < settingsHitbox[1] && gp.mouseH.y > settingsHitbox[2] && gp.mouseH.y < settingsHitbox[3]) {
-                if(gp.mouseH.pressed) {currentPauseState = settingsState;}
-                c = new Color(247, 215, 109); g2.setColor(c);
-            } else {g2.setColor(Color.WHITE);}
             g2.drawString(text, x - textLength / 2, gp.ScreenHeight - 3 * textHeight - yOffset);
+            //TODO settings Button
         }
 //        if(gp.gameState == gp.pauseState && currentPauseState == controlState) {controls.draw(g2);}
         if(gp.gameState == gp.pauseState && currentPauseState == settingsState) {settings.draw(g2);}

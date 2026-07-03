@@ -2,7 +2,6 @@ package Menu;
 
 import Avatar.Avatar;
 import Avatar.CharacterManager;
-import Entities.Entity;
 import Entities.EntityManager;
 import Entities.Player.Player;
 import Main.GamePanel;
@@ -55,12 +54,14 @@ public class CharacterSelection {
     public CharacterSelection(GamePanel gp) {
         this.gp = gp;
         characterWidth = (gp.ScreenWidth - triangleWidth) / 2 - 3 * offset;
+        CharacterManager.init();
     }
 
     public void reset() {
         currentPlayerSelection = 1;
         player1Selected = false;
         player2Selected = false;
+        //67 for no particular reason (Andy Vo)
         xLocation1 = 0;
         xLocation2 = -67;
         yLocation1 = 0;
@@ -74,19 +75,6 @@ public class CharacterSelection {
         returnHitbox[1] = (int) (gp.TileSize * gp.ui.widthFactor);
         returnHitbox[2] = 0;
         returnHitbox[3] = (int) (gp.TileSize * gp.ui.heightFactor);
-        if(gp.mouseH.x > returnHitbox[0] && gp.mouseH.x < returnHitbox[1] && gp.mouseH.y > returnHitbox[2] && gp.mouseH.y < returnHitbox[3]) {
-            if(gp.mouseH.pressed && delay >= 10) {
-                delay = 0;
-                if(!player1Selected && !player2Selected) {gp.title.currentMenuState = gp.title.titleState;}
-                if(player1Selected && !player2Selected) {player1Selected = false; currentPlayerSelection = 1; xLocation1 = 0; yLocation1 = 0; player1Image = null;}
-                if(player1Selected) {player2Selected = false;  currentPlayerSelection = 2; xLocation2 = -67; yLocation2 = 67; player2Image = null;}
-            }
-            g2.drawImage(gp.title.return_arrowHover, 0,0, gp.TileSize, gp.TileSize, null);}
-        else {g2.drawImage(gp.title.return_arrow, 0,0, gp.TileSize, gp.TileSize, null);}
-        if(gp.keyH.controllerOneConnected && gp.keyH.spclPressed && player1Selected && delay >= 10) {delay = 0; player1Selected = false; xLocation1 = 0; yLocation1 = 0; player1Image = null;}
-        else if(gp.keyH.controllerOneConnected && gp.keyH.spclPressed && delay >= 10) {delay = 0; gp.title.currentMenuState = gp.title.titleState;}
-        if(gp.keyH.controllerTwoConnected && gp.keyH.spclPressed2 && player2Selected && delay >= 10) {delay = 0; player2Selected = false; xLocation2 = 0; yLocation2 = 0; player2Image = null;}
-        else if(gp.keyH.controllerTwoConnected && gp.keyH.spclPressed2 && delay >= 10) {delay = 0; gp.title.currentMenuState = gp.title.titleState;}
 
         c = new Color(179, 229, 252);
         g2.setColor(c);
@@ -122,46 +110,6 @@ public class CharacterSelection {
                 hitbox[1] = (int) (hitbox[0] + width * gp.ui.widthFactor);
                 hitbox[2] = (int) ((gp.TileSize + offset + (width + characterOffset) * a) * gp.ui.heightFactor);
                 hitbox[3] = (int) (hitbox[2] + 2 * height * gp.ui.heightFactor);
-                if(gp.mouseH.pressed && gp.mouseH.x > hitbox[0] && gp.mouseH.x < hitbox[1] && gp.mouseH.y > hitbox[2] && gp.mouseH.y < hitbox[3]) {
-                    if(currentPlayerSelection == 2 && delay >= 10) {
-                        player2Selected = true;
-                        xLocation2 = offset + (width + characterOffset) * b + textHeight / 2;
-                        yLocation2 = gp.TileSize + offset + (width + characterOffset) * a;
-                        currentPlayerSelection = 3; delay = 0;
-                        player2Image = CharacterManager.characters.get(index).characterSelection;
-                        character2 = CharacterManager.characters.get(index).name;
-                    }
-                    if(currentPlayerSelection == 1 && delay >= 10) {
-                        player1Selected = true;
-                        xLocation1 = offset + (width + characterOffset) * b + textHeight / 2;
-                        yLocation1 = gp.TileSize + offset + (width + characterOffset) * a;
-                        currentPlayerSelection = 2; delay = 0;
-                        player1Image = CharacterManager.characters.get(index).characterSelection;
-                        character1 = CharacterManager.characters.get(index).name;
-                    }
-                }
-                if(!player1Selected && gp.keyH.controllerOneConnected && gp.keyH.basicPressed && gp.controllerH.controllerX > hitbox[0] / gp.ui.widthFactor  && gp.controllerH.controllerX < hitbox[1] / gp.ui.widthFactor && gp.controllerH.controllerY > hitbox[2] / gp.ui.heightFactor && gp.controllerH.controllerY < hitbox[3] / gp.ui.heightFactor && delay >= 10) {
-                    player1Selected = true;
-                    delay = 0;
-                    xLocation1 = offset + (width + characterOffset) * b + textHeight / 2;
-                    yLocation1 = gp.TileSize + offset + (width + characterOffset) * a;
-                    currentPlayerSelection = 3; delay = 0;
-                    if(index < CharacterManager.characters.size()) {
-                        player1Image = CharacterManager.characters.get(index).characterSelection;
-                        character1 = CharacterManager.characters.get(index).name;
-                    }
-                }
-                if(!player2Selected && gp.keyH.controllerTwoConnected && gp.keyH.basicPressed2 && gp.controllerH.controllerX2 > hitbox[0]  / gp.ui.widthFactor && gp.controllerH.controllerX2 < hitbox[1]  / gp.ui.widthFactor && gp.controllerH.controllerY2 > hitbox[2] / gp.ui.heightFactor && gp.controllerH.controllerY2 < hitbox[3]/ gp.ui.heightFactor && delay >= 10) {
-                    player2Selected = true;
-                    delay = 0;
-                    xLocation2 = offset + (width + characterOffset) * b + textHeight / 2;
-                    yLocation2 = gp.TileSize + offset + (width + characterOffset) * a;
-                    currentPlayerSelection = 3; delay = 0;
-                    if(index < CharacterManager.characters.size()) {
-                        player2Image = CharacterManager.characters.get(index).characterSelection;
-                        character2 = CharacterManager.characters.get(index).name;
-                    }
-                }
             }
         }
 
@@ -193,9 +141,6 @@ public class CharacterSelection {
             gradient = new GradientPaint(gp.ui.x - (float) textLength / 2, gp.ui.y + (float) textHeight / 2 - 5, new Color(255, 85, 7), gp.ui.x + (float) textLength / 2, gp.ui.y + (float) textHeight / 2 - 5, new Color(254, 254, 77));
             g2.setPaint(gradient);
             g2.drawString(text, gp.ui.x - textLength / 2, gp.ui.y + textHeight / 2 - 13 - 3 * borderSize / 4);
-            if(gp.mouseH.x > startHitbox[0] && gp.mouseH.x < startHitbox[1] && gp.mouseH.y > startHitbox[2] && gp.mouseH.y < startHitbox[3] && gp.mouseH.pressed) {gp.gameState = gp.playState; selectedAvatars.set(0, CharacterManager.getCharacter(character1, gp)); selectedAvatars.set(0, CharacterManager.getCharacter(character2, gp)); startGame();}
-            if(gp.controllerH.controllerX > startHitbox[0]  / gp.ui.widthFactor && gp.controllerH.controllerX < startHitbox[1]  / gp.ui.widthFactor && gp.controllerH.controllerY > startHitbox[2]  / gp.ui.heightFactor && gp.controllerH.controllerY < startHitbox[3] / gp.ui.heightFactor && gp.keyH.basicPressed) {gp.gameState = gp.playState; selectedAvatars.set(0, CharacterManager.getCharacter(character1, gp)); selectedAvatars.set(0, CharacterManager.getCharacter(character2, gp)); startGame();}
-            if(gp.controllerH.controllerX2 > startHitbox[0] / gp.ui.widthFactor && gp.controllerH.controllerX2 < startHitbox[1] / gp.ui.widthFactor && gp.controllerH.controllerY2 > startHitbox[2] / gp.ui.heightFactor && gp.controllerH.controllerY2 < startHitbox[3] / gp.ui.heightFactor && gp.keyH.basicPressed2) {gp.gameState = gp.playState; selectedAvatars.set(0, CharacterManager.getCharacter(character1, gp)); selectedAvatars.set(0, CharacterManager.getCharacter(character2, gp)); startGame();}
         }
 
         g2.setColor(Color.BLACK);
@@ -324,6 +269,10 @@ public class CharacterSelection {
         for(int i = 0; i < selectedAvatars.size(); i++) {
             EntityManager.Entities.add(new Player(gp, gp.keyH, selectedAvatars.get(i), i + 1, 100 + 100 * i, 150));
         }
+    }
+
+    public void drawCharacterBoundingBox(int xLocation, int yLocation, Color borderColor, Color backgroundColor, Graphics2D g2) {
+
     }
 
     public void draw(Graphics2D g2) {

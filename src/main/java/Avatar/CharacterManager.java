@@ -25,14 +25,15 @@ public class CharacterManager {
     }
 
     public static Avatar getCharacter(String Character, GamePanel gp) {
-        Avatar avatar = null;
-        if (Character.equals("Duck")) {avatar = new Duck(gp);}
-        else if (Character.equals("Rice")) {avatar = new Rice(gp);}
-        else if (Character.equals("Zombie")) {avatar = new Zombie(gp);}
-        else if (Character.equals("Guy")) {avatar = new Guy(gp);}
-        else if (Character.equals("Jaydown")) {avatar = new Jaydown(gp);}
-        else if (Character.equals("Math")) {avatar = new Math(gp);}
-        return avatar;
+        return switch (Character) {
+            case "Duck" -> new Duck(gp);
+            case "Rice" -> new Rice(gp);
+            case "Zombie" -> new Zombie(gp);
+            case "Guy" -> new Guy(gp);
+            case "Jaydown" -> new Jaydown(gp);
+            case "Math" -> new Math(gp);
+            default -> null;
+        };
     }
 
     public static BufferedImage[] getPlayerImages(String character){

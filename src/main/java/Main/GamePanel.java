@@ -141,6 +141,7 @@ public class GamePanel extends JPanel implements Runnable {
     public void update() {
         controllerH.update();
         //if(sound.music != null) {if (gameState == titleState && !sound.music.isRunning()) {sound.playMusic();}}
+        if(mouseH.clicked) {mouseH.clicked = false;}
         if(gameState == playState && !title.characterSelection.starting) {
             //Update Character position
             entityM.update();
