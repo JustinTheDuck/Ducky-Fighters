@@ -81,7 +81,7 @@ public class GamePanel extends JPanel implements Runnable {
         ui.heightFactor = (double) ScreenHeight2 /ScreenHeight;
 
         //sound.playMusic();
-        setFullScreen();
+        //setFullScreen();
     }
 
     public void setFullScreen() {
@@ -141,7 +141,6 @@ public class GamePanel extends JPanel implements Runnable {
     public void update() {
         controllerH.update();
         //if(sound.music != null) {if (gameState == titleState && !sound.music.isRunning()) {sound.playMusic();}}
-        if(mouseH.clicked) {mouseH.clicked = false;}
         if(gameState == playState && !title.characterSelection.starting) {
             //Update Character position
             entityM.update();
