@@ -37,18 +37,18 @@ public class CharacterManager {
     }
 
     public static BufferedImage[] getPlayerImages(String character){
-        characterImages[0] = getImage(character + "/character_images/" + character + "_RightWalk1");
-        characterImages[1] = getImage(character + "/character_images/" + character + "_RightWalk2");
-        characterImages[2] = getImage(character + "/character_images/" + character + "_RightWalk3");
-        characterImages[3] = getImage(character + "/character_images/" + character + "_RightWalk4");
-        characterImages[4] = getImage(character + "/character_images/" + character + "_LeftWalk1");
-        characterImages[5] = getImage(character + "/character_images/" + character + "_LeftWalk2");
-        characterImages[6] = getImage(character + "/character_images/" + character + "_LeftWalk3");
-        characterImages[7] = getImage(character + "/character_images/" + character + "_LeftWalk4");
-        characterImages[8] = getImage(character + "/character_images/" + character + "_RightJump");
-        characterImages[9] = getImage(character + "/character_images/" + character + "_LeftJump");
-        characterImages[10] = getImage(character + "/character_images/" + character + "_RightDown");
-        characterImages[11] = getImage(character + "/character_images/" + character + "_LeftDown");
+        characterImages[0] = getImage("player/" + character + "/character_images/" + character + "_RightWalk1");
+        characterImages[1] = getImage("player/" + character + "/character_images/" + character + "_RightWalk2");
+        characterImages[2] = getImage("player/" + character + "/character_images/" + character + "_RightWalk3");
+        characterImages[3] = getImage("player/" + character + "/character_images/" + character + "_RightWalk4");
+        characterImages[4] = getImage("player/" + character + "/character_images/" + character + "_LeftWalk1");
+        characterImages[5] = getImage("player/" + character + "/character_images/" + character + "_LeftWalk2");
+        characterImages[6] = getImage("player/" + character + "/character_images/" + character + "_LeftWalk3");
+        characterImages[7] = getImage("player/" + character + "/character_images/" + character + "_LeftWalk4");
+        characterImages[8] = getImage("player/" + character + "/character_images/" + character + "_RightJump");
+        characterImages[9] = getImage("player/" + character + "/character_images/" + character + "_LeftJump");
+        characterImages[10] = getImage("player/" + character + "/character_images/" + character + "_RightDown");
+        characterImages[11] = getImage("player/" + character + "/character_images/" + character + "_LeftDown");
         return characterImages;
     }
 
@@ -67,7 +67,7 @@ public class CharacterManager {
     }
 
     public static BufferedImage getImage(String filePath) {
-        try {image = ImageIO.read((CharacterManager.class.getClassLoader().getResourceAsStream("player/" + filePath + ".png")));}
+        try {image = ImageIO.read((CharacterManager.class.getClassLoader().getResourceAsStream( filePath + ".png")));}
         catch (Exception e) {
             try {image = ImageIO.read(Objects.requireNonNull(CharacterManager.class.getClassLoader().getResourceAsStream("menu/error/Missing_Tile.png"))); System.out.println("Error: " + filePath + " not found");} catch (
                     IOException ex) {throw new RuntimeException(ex);}}

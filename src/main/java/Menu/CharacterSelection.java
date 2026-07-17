@@ -5,10 +5,13 @@ import Avatar.CharacterManager;
 import Entities.EntityManager;
 import Entities.Player.Player;
 import Main.GamePanel;
+import Main.MouseHandler;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
+
+import static Avatar.CharacterManager.getImage;
 
 public class CharacterSelection {
     GamePanel gp;
@@ -18,16 +21,17 @@ public class CharacterSelection {
 
     int[] triangleXPoints = new int[3];
     int[] triangleYPoints = new int[3];
-    public static int totalPlayerNumber = 2;
+    public static int totalPlayerNumber = 5;
     ArrayList<Avatar> selectedAvatars = new ArrayList<>();
     final int triangleWidth = 48;
     final int nPoints = 3;
-    final int offset = 20;
 
     int[] returnHitbox = new int[4];
     int[] startHitbox = new int[4];
 
     int characterWidth;
+
+    final int offset = 20;
 
     final int characterRows = 2;
     final int characterColumns = 8;
@@ -36,16 +40,25 @@ public class CharacterSelection {
     Color c;
     final Color skyBlue = new Color(179, 229, 252);
 
-    int selectionDisplayYLocation;
-    int selectionDisplayHeight;
-
-    final int radius = 50;
-    final int borderSize = 2;
-    final int selectionDisplayWidth = 150;
-
+    final int selectionDisplayYLocation;
+    final int selectionDisplayHeight;
+    final int selectionRadius = 50;
+    final int selectionDisplayWidth = 120;
     final int infoHeight = 20;
 
-    final Color[] playerColors = {new Color(20, 20, 255),};
+    final int minPlayers = 2;
+    final int maxPlayers = 6;
+
+    final int playerNumberEditorRadius = 30;
+    final int playerNumberEditorHeight = 25;
+    int[] addPlayerHitbox = new int[4];
+    int[] subtractPlayerHitbox = new int[4];
+    BufferedImage addPlayer, subtractPlayer;
+    static BufferedImage addPlayer_on, addPlayer_off, subtractPlayer_on, subtractPlayer_off;
+
+    final int borderSize = 2;
+
+    final Color[] playerColors = {new Color(255, 20, 20), new Color(20, 20, 255), new Color(255, 255, 20), new Color(20, 255, 20), new Color(255, 20, 255), new Color(20, 255, 255)};
 
     BufferedImage player1Image, player2Image;
 
@@ -63,8 +76,12 @@ public class CharacterSelection {
         this.gp = gp;
         characterWidth = (gp.ScreenWidth - triangleWidth) / 2 - 3 * offset;
         selectionDisplayYLocation = 5 * gp.ui.y / 4;
-        selectionDisplayHeight = gp.ScreenHeight - selectionDisplayYLocation  - offset - radius / 2;
+        selectionDisplayHeight = gp.ScreenHeight - selectionDisplayYLocation  - 2 * offset - selectionRadius / 2;
         CharacterManager.init();
+        addPlayer_off = getImage("menu/playerControl/Character_Selection_plus_off");
+        addPlayer_on = getImage("menu/playerControl/Character_Selection_plus_on");
+        subtractPlayer_off = getImage("menu/playerControl/Character_Selection_minus_off");
+        subtractPlayer_on = getImage("menu/playerControl/Character_Selection_minus_on");
     }
 
     public void reset() {
@@ -121,7 +138,12 @@ public class CharacterSelection {
                 hitbox[3] = (int) (hitbox[2] + 2 * height * gp.ui.heightFactor);
             }
         }
-        drawSelectionDisplay(60, selectionDisplayYLocation + offset, 1, g2);
+
+        int startXLocation = (gp.ScreenWidth - offset * (totalPlayerNumber - 1) - selectionDisplayWidth * totalPlayerNumber) / 2;
+        for(int playerNumber = 1; playerNumber <= totalPlayerNumber; playerNumber++) {
+            drawSelectionDisplay(startXLocation + (offset + selectionDisplayWidth) * (playerNumber - 1), selectionDisplayYLocation + offset, playerNumber, g2);
+        }
+        drawPlayerNumberEditor(gp.ScreenWidth - playerNumberEditorRadius, selectionDisplayYLocation + playerNumberEditorHeight + playerNumberEditorRadius / 2, g2);
     }
 
     private void drawRightTriangle(int x, int y, int width, int height, boolean flip, Graphics2D g2) {
@@ -181,12 +203,45 @@ public class CharacterSelection {
         }
     }
 
+    public void drawPlayerNumberEditor(int xLocation, int yLocation, Graphics2D g2) {
+        g2.setColor(Color.black);
+        g2.fillArc(xLocation, yLocation, playerNumberEditorRadius, playerNumberEditorRadius, 90, 90);
+        g2.fillRect(xLocation + playerNumberEditorRadius / 2, yLocation, playerNumberEditorRadius / 2, borderSize);
+        g2.fillRect(xLocation, yLocation + playerNumberEditorRadius / 2, borderSize, playerNumberEditorHeight * 2);
+        g2.fillArc(xLocation, yLocation + playerNumberEditorHeight * 2, playerNumberEditorRadius, playerNumberEditorRadius, 180, 90);
+        g2.fillRect(xLocation, yLocation + playerNumberEditorRadius / 2 + playerNumberEditorHeight - borderSize / 2, playerNumberEditorRadius, borderSize);
+        g2.fillRect(xLocation + playerNumberEditorRadius / 2, yLocation + playerNumberEditorHeight * 2 + playerNumberEditorRadius, playerNumberEditorRadius / 2, borderSize);
+
+        g2.setColor(skyBlue);
+        g2.fillArc(xLocation + borderSize, yLocation + borderSize, playerNumberEditorRadius - borderSize, playerNumberEditorRadius - borderSize, 90, 90);
+        g2.fillArc(xLocation + borderSize, yLocation + playerNumberEditorHeight * 2, playerNumberEditorRadius - borderSize, playerNumberEditorRadius - borderSize, 180, 90);
+
+        if(totalPlayerNumber == maxPlayers) {addPlayer = addPlayer_off;}
+        else {addPlayer = addPlayer_on;}
+        if(totalPlayerNumber == minPlayers) {subtractPlayer = subtractPlayer_off;}
+        else {subtractPlayer = subtractPlayer_on;}
+
+        g2.drawImage(subtractPlayer, xLocation, yLocation + playerNumberEditorRadius / 2 + playerNumberEditorHeight - borderSize / 2 + (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2, playerNumberEditorRadius, playerNumberEditorRadius, null);
+        subtractPlayerHitbox[0] = (int) (xLocation * gp.ui.widthFactor);
+        subtractPlayerHitbox[1] = (int) ((subtractPlayerHitbox[0] + playerNumberEditorRadius) * gp.ui.widthFactor);
+        subtractPlayerHitbox[2] = (int) ((yLocation + playerNumberEditorRadius / 2 + playerNumberEditorHeight - borderSize / 2 + (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2) * gp.ui.heightFactor);
+        subtractPlayerHitbox[3] = (int) ((subtractPlayerHitbox[2] + playerNumberEditorRadius) * gp.ui.heightFactor);
+        if(subtractPlayer == subtractPlayer_on && gp.mouseH.x > subtractPlayerHitbox[0] && gp.mouseH.x < subtractPlayerHitbox[1] && gp.mouseH.y > subtractPlayerHitbox[2] && gp.mouseH.y < subtractPlayerHitbox[3] && MouseHandler.clicked) {MouseHandler.clicked(); totalPlayerNumber--;}
+
+        g2.drawImage(addPlayer, xLocation, yLocation + (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2, playerNumberEditorRadius, playerNumberEditorRadius, null);
+        addPlayerHitbox[0] = (int) (xLocation * gp.ui.widthFactor);
+        addPlayerHitbox[1] = (int) ((addPlayerHitbox[0] + playerNumberEditorRadius) * gp.ui.widthFactor);
+        addPlayerHitbox[2] = (int) ((yLocation + (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2) * gp.ui.heightFactor);
+        addPlayerHitbox[3] = (int) ((addPlayerHitbox[2] + playerNumberEditorRadius) * gp.ui.heightFactor);
+        if(addPlayer == addPlayer_on && gp.mouseH.x > addPlayerHitbox[0] && gp.mouseH.x < addPlayerHitbox[1] && gp.mouseH.y > addPlayerHitbox[2] && gp.mouseH.y < addPlayerHitbox[3] && MouseHandler.clicked) {MouseHandler.clicked(); totalPlayerNumber++;}
+    }
+
     public void drawSelectionDisplay(int xLocation, int yLocation, int playerNumber, Graphics2D g2) {
         g2.setColor(Color.BLACK);
-        g2.fillArc(xLocation, yLocation, radius, radius, 90, 90);
-        g2.fillRect(xLocation, yLocation + radius / 2, borderSize, selectionDisplayHeight);
-        g2.fillRect(xLocation + radius / 2, yLocation, selectionDisplayWidth - radius / 2, borderSize);
-        g2.fillRect(xLocation + selectionDisplayWidth, yLocation, borderSize, selectionDisplayHeight + radius);
+        g2.fillArc(xLocation, yLocation, selectionRadius, selectionRadius, 90, 90);
+        g2.fillRect(xLocation, yLocation + selectionRadius / 2, borderSize, selectionDisplayHeight);
+        g2.fillRect(xLocation + selectionRadius / 2, yLocation, selectionDisplayWidth - selectionRadius / 2, borderSize);
+        g2.fillRect(xLocation + selectionDisplayWidth, yLocation, borderSize, selectionDisplayHeight + selectionRadius);
 
         g2.setColor(playerColors[playerNumber - 1]);
         g2.fillRect(xLocation, gp.ScreenHeight - infoHeight, selectionDisplayWidth + borderSize, infoHeight);
@@ -203,7 +258,7 @@ public class CharacterSelection {
         g2.drawString(text, xLocation + (selectionDisplayWidth / 2 - textLength) / 2, gp.ScreenHeight - infoHeight - (textHeight - infoHeight) / 2);
 
         g2.setColor(skyBlue);
-        g2.fillArc(xLocation + borderSize, yLocation + borderSize, radius - borderSize, radius - borderSize, 90, 90);
+        g2.fillArc(xLocation + borderSize, yLocation + borderSize, selectionRadius - borderSize, selectionRadius - borderSize, 90, 90);
     }
 
     public void draw(Graphics2D g2) {

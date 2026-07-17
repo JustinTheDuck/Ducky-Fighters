@@ -90,7 +90,7 @@ public class Title {
 
         if (gp.mouseH.x > smashHitbox[0] && gp.mouseH.x < smashHitbox[1] && gp.mouseH.y > smashHitbox[2] && gp.mouseH.y < smashHitbox[3]) {
             currentSelection = 1;
-            if (gp.mouseH.clicked) {currentMenuState = mapState; MouseHandler.clicked();}
+            if (MouseHandler.clicked) {currentMenuState = mapState; MouseHandler.clicked();}
             //TODO more permanent solution
         } else if (gp.mouseH.x > creditsHitbox[0] && gp.mouseH.x < creditsHitbox[1] && gp.mouseH.y > creditsHitbox[2] && gp.mouseH.y < creditsHitbox[3]) {
             currentSelection = 2;

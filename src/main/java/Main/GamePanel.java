@@ -33,7 +33,9 @@ public class GamePanel extends JPanel implements Runnable {
     BufferedImage tempScreen;
     Graphics g2;
 
-    int FPS = 60;
+    final int FPS = 60;
+
+    int mouseClickTracker;
 
     public TileManager tileM = new TileManager(this);
     public KeyHandler keyH = new KeyHandler(this);
@@ -150,6 +152,13 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     public void drawToTempScreen() {
+        if(MouseHandler.clicked) {
+            mouseClickTracker++;
+            if(mouseClickTracker > 1) {
+                MouseHandler.clicked();
+            }
+        } else {mouseClickTracker = 0;}
+
         if(gameState == titleState) {
             title.draw((Graphics2D) g2);
         } else {
