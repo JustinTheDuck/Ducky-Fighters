@@ -37,6 +37,7 @@ public class Zombie extends Avatar {
 
     public Zombie(GamePanel gp) {
         this.gp = gp;
+        this.name = "Zombie";
         getImages();
         PoisonDAMAGE = 0;
     }

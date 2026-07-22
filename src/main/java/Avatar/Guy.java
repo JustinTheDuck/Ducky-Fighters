@@ -25,6 +25,7 @@ public class Guy extends Avatar {
 
     public Guy(GamePanel gp) {
         this.gp = gp;
+        this.name = "Guy";
     }
 
     @Override

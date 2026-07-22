@@ -23,6 +23,7 @@ public class Rice extends Avatar {
 
     public Rice(GamePanel gp) {
         this.gp = gp;
+        this.name = "Rice";
         getImages();
     }
 

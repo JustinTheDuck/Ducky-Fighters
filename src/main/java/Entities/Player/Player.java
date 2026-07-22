@@ -32,6 +32,7 @@ public class Player extends Entity {
         ultimateProgress = 0;
 
         setDefaultValues();
+        getPlayerImages();
     }
 
     public void setDefaultValues(){
@@ -53,7 +54,7 @@ public class Player extends Entity {
     }
 
     public void getPlayerImages() {
-        characterImages = CharacterManager.getPlayerImages(Character);
+        characterImages = CharacterManager.getPlayerImages(avatar.name);
         right1 = characterImages[0];
         right2 = characterImages[1];
         right3 = characterImages[2];
@@ -116,7 +117,7 @@ public class Player extends Entity {
             if(attackedCounter < 3) {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y) + solidArea.y, solidArea.width + 2 * solidArea.x, solidArea.width + 2 * solidArea.x, null);}
             if(attackedCounter >= 6) {attackedCounter = 0; flashCounter++;}
             if(flashCounter > 3) {attackedRecently = false;}
-        }
+        } else {g2.drawImage(image, (int) Math.round(x), (int) Math.round(y) + solidArea.y, solidArea.width + 2 * solidArea.x, solidArea.width + 2 * solidArea.x, null);}
         avatar.draw(this, g2);
     }
 }

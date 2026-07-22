@@ -56,7 +56,7 @@ public class Entity {
     public boolean alive;
 
     //Image Flashing when hit
-    public int attackedCounter;
+    public int attackedCounter = 0;
     public int flashCounter;
     public boolean attackedRecently;
     public int lastHealth;

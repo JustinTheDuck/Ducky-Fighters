@@ -33,6 +33,7 @@ public class Duck extends Avatar {
 
     public Duck(GamePanel gp) {
         this.gp = gp;
+        this.name = "Duck";
         getImages();
     }
 

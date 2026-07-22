@@ -16,6 +16,7 @@ public class Jaydown extends Avatar{
 
     public Jaydown(GamePanel gp) {
         this.gp = gp;
+        this.name = "Jaydown";
     }
 
     @Override
