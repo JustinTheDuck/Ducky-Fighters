@@ -4,7 +4,7 @@ import Avatar.Avatar;
 import Avatar.CharacterManager;
 import Entities.Player.Player;
 import Main.GamePanel;
-import Menu.CharacterSelection;
+import Menu.CharacterSelection.CharacterSelection;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

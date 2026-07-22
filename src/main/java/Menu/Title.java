@@ -5,6 +5,7 @@ import Main.ControllerHandler;
 import Main.GamePanel;
 import Main.KeyHandler;
 import Main.MouseHandler;
+import Menu.CharacterSelection.CharacterSelection;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
