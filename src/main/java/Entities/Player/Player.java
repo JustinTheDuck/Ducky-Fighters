@@ -21,6 +21,8 @@ public class Player extends Entity {
         this.x = x;
         this.y = y;
         this.avatar = avatar;
+        specialCOOLDOWN = avatar.specialCOOLDOWN;
+        ultimateDELAY = avatar.ultimateDELAY;
 
         //Hitbox Data
         solidArea = new Rectangle();
@@ -101,11 +103,12 @@ public class Player extends Entity {
         keyH.updateKeys(this);
 
         //Image Flashing
-        if(lastHealth != health) {
+        if(lastHealth != health && !attackedRecently) {
             attackedCounter = 0;
             flashCounter = 0;
             attackedRecently = true;
         }
+        lastHealth = health;
     }
 
    @Override

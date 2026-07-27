@@ -1,5 +1,6 @@
 package Avatar;
 
+import Constants.CharacterAttributes;
 import Entities.Player.Player;
 import Main.GamePanel;
 import Objects.Projectiles.*;
@@ -26,6 +27,8 @@ public class Guy extends Avatar {
     public Guy(GamePanel gp) {
         this.gp = gp;
         this.name = "Guy";
+        specialCOOLDOWN = CharacterAttributes.guySpecialCOOLDOWN;
+        ultimateDELAY = CharacterAttributes.guyUltimateDelay;
     }
 
     @Override

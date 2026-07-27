@@ -21,11 +21,11 @@ public class Slash extends Projectile{
     BufferedImage right_3 = getImage("projectiles/slash/Slash_Right3");
     BufferedImage right_4 = getImage("projectiles/slash/Slash_Right4");
 
-    public Slash(int x, int y, String direction, String user, GamePanel gp) {
+    public Slash(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;
         this.y = y;
         this.direction = direction;
-        this.user = user;
+        this.playerNumber = playerNumber;
         xSpeed = 15;
         maxLife = 30;
         life = maxLife;
@@ -56,9 +56,10 @@ public class Slash extends Projectile{
             for(Entity entity: collidedEntities) {
                 if(entity.playerNumber != playerNumber) {
                     entity.health -= damage;
+                    life = 0;
+                    break;
                 }
             }
-            life = 0;
         }
     }
 

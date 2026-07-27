@@ -1,5 +1,6 @@
 package Avatar;
 
+import Constants.CharacterAttributes;
 import Entities.Entity;
 import Entities.EntityUtil;
 import Entities.Player.Player;
@@ -17,6 +18,8 @@ public class Jaydown extends Avatar{
     public Jaydown(GamePanel gp) {
         this.gp = gp;
         this.name = "Jaydown";
+        specialCOOLDOWN = CharacterAttributes.jaydownSpecialCooldown;
+        ultimateDELAY = CharacterAttributes.jaydownUltimateDelay;
     }
 
     @Override

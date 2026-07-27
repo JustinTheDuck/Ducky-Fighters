@@ -37,9 +37,10 @@ public class Yummy extends Projectile{
                     entity.solidArea.y -= 5;
                     entity.y -= 5;
                     entity.inertia += 5;
+                    life = 0;
+                    break;
                 }
             }
-            life = 0;
         }
     }
 

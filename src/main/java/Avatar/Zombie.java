@@ -1,5 +1,6 @@
 package Avatar;
 
+import Constants.CharacterAttributes;
 import Constants.Damage;
 import Entities.Entity;
 import Entities.EntityManager;
@@ -38,6 +39,8 @@ public class Zombie extends Avatar {
     public Zombie(GamePanel gp) {
         this.gp = gp;
         this.name = "Zombie";
+        specialCOOLDOWN = CharacterAttributes.zombieSpecialCOOLDOWN;
+        ultimateDELAY = CharacterAttributes.zombieUltimateDelay;
         getImages();
         PoisonDAMAGE = 0;
     }
@@ -103,16 +106,19 @@ public class Zombie extends Avatar {
     public void updateUltimate(Player player) {
         updateHitbox();
         if(player.ultimateProgress == 100 && player.ultimatePressed & !ultActivated) {
-            ultX = (int) player.x; ultY = 0; player.ultimateProgress = 0;
+            ultX = (int) player.x; ultY = 0; player.ultimateProgress = 0; ultActivated = true;
         }
         if(ultActivated) {
             ultY += ySpeed;
             tileNum1 = gp.tileM.mapTileNum[leftColumn][bottomRow]; tileNum2 = gp.tileM.mapTileNum[rightColumn][bottomRow];
             if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
                 for(Entity entity : EntityManager.Entities) {
-                    entity.health -= calculateDamage(entity, player);
+                    if(entity.playerNumber != player.playerNumber) {
+                        entity.health -= calculateDamage(entity, player);
+                    }
                 }
                 PoisonDAMAGE += Damage.poisonDamage;
+                ultActivated = false;
             }
         }
 
@@ -120,7 +126,9 @@ public class Zombie extends Avatar {
         if(poisonCounter >= 10) {
             poisonCounter = 0;
             for(Entity entity : EntityManager.Entities) {
-                entity.health -= PoisonDAMAGE;
+                if(entity.playerNumber != player.playerNumber) {
+                    entity.health -= PoisonDAMAGE;
+                }
             }
         }
     }

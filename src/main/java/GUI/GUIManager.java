@@ -63,19 +63,20 @@ public class GUIManager {
 
     public void drawHealthBar(int xPosition, int yPosition, Player player, Graphics2D g2) {
         //Health Indicator Layer first
-        g2.drawImage(healthIndicatorRight, xPosition + xOffset, yPosition + yOffset, healthSize, 7, null);
+        g2.drawImage(healthIndicatorRight, xPosition + xOffset / 2, yPosition + yOffset / 2, healthSize, 7, null);
         //Covers or adds to health size
-        if(player.health > player.maxHealth/2) {g2.drawImage(healthFull, xPosition + xOffset + (healthSize * player.health/player.maxHealth) - healthSize / 2, yPosition + yOffset, healthSize / 2, 7, null);}
-        if(player.health <= player.maxHealth/2 && player.health >= 0) {g2.drawImage(healthEmpty, xPosition + xOffset + (healthSize * player.health/player.maxHealth), yPosition + yOffset, healthSize / 2, 7, null);}
-        if(player.health < 0) {g2.drawImage(healthEmpty, xPosition + xOffset, yPosition + yOffset, healthSize / 2, 7, null);}
+        if(player.health > player.maxHealth/2) {g2.drawImage(healthFull, xPosition + xOffset / 2 + (healthSize * player.health/player.maxHealth) - healthSize / 2, yPosition + yOffset / 2, healthSize / 2, 7, null);}
+        if(player.health <= player.maxHealth/2 && player.health >= 0) {g2.drawImage(healthEmpty, xPosition + xOffset / 2 + (healthSize * player.health/player.maxHealth), yPosition + yOffset / 2, healthSize / 2, 7, null);}
+        if(player.health < 0) {g2.drawImage(healthEmpty, xPosition + xOffset / 2, yPosition + yOffset, healthSize / 2, 7, null);}
         //Health bar overlay
-        g2.drawImage(healthBarRight, xPosition, yPosition, xSize, ySize / 2, null);
+        g2.drawImage(healthBarRight, xPosition, yPosition, xSize / 2, ySize / 2, null);
     }
     
     public void drawSpecialBar(int xPosition, int yPosition, Player player, Graphics2D g2) {
         final int yLocal = yPosition + 3 * ySize / 2;
         double percent = (double) player.specialCOUNTER / player.specialCOOLDOWN * 100;
-        if(percent >= 75) {g2.drawImage(spclBarRight_3, xPosition, yLocal, xSize / 2, ySize / 2, null);}
+        if(percent == 100) {g2.drawImage(spclBarRight_4, xPosition, yLocal, xSize / 2, ySize / 2, null);}
+        else if(percent >= 75) {g2.drawImage(spclBarRight_3, xPosition, yLocal, xSize / 2, ySize / 2, null);}
         else if(percent >= 50) {g2.drawImage(spclBarRight_2, xPosition, yLocal, xSize / 2, ySize / 2, null);}
         else if(percent >= 25) {g2.drawImage(spclBarRight_1, xPosition, yLocal, xSize / 2, ySize / 2, null);}
         else {g2.drawImage(spclBarRight_0, xPosition, yLocal, xSize / 2, ySize / 2, null);}

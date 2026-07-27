@@ -10,14 +10,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class Fireball extends Projectile {
-    BufferedImage left_1 = getImage("projectiles/fireball/Fireball_Left1");
-    BufferedImage left_2 = getImage("projectiles/fireball/Fireball_Left2");
-    BufferedImage left_3 = getImage("projectiles/fireball/Fireball_Left3");
-    BufferedImage left_4 = getImage("projectiles/fireball/Fireball_Left4");
-    BufferedImage right_1 = getImage("projectiles/fireball/Fireball_Right1");
-    BufferedImage right_2 = getImage("projectiles/fireball/Fireball_Right2");
-    BufferedImage right_3 = getImage("projectiles/fireball/Fireball_Right3");
-    BufferedImage right_4 = getImage("projectiles/fireball/Fireball_Right4");
+    BufferedImage left_1, left_2, left_3, left_4, right_1, right_2, right_3, right_4;
 
     GamePanel gp;
 
@@ -34,6 +27,14 @@ public class Fireball extends Projectile {
         damage = Damage.fireballDamage;
         hitbox = new Rectangle(0,0, gp.TileSize, gp.TileSize);
         this.gp = gp;
+        left_1 = getImage("projectiles/fireball/Fireball_Left1");
+        left_2 = getImage("projectiles/fireball/Fireball_Left2");
+        left_3 = getImage("projectiles/fireball/Fireball_Left3");
+        left_4 = getImage("projectiles/fireball/Fireball_Left4");
+        right_1 = getImage("projectiles/fireball/Fireball_Right1");
+        right_2 = getImage("projectiles/fireball/Fireball_Right2");
+        right_3 = getImage("projectiles/fireball/Fireball_Right3");
+        right_4 = getImage("projectiles/fireball/Fireball_Right4");
     }
 
     @Override
@@ -47,6 +48,7 @@ public class Fireball extends Projectile {
         spriteCounter++;
         if(spriteCounter >= spriteFrequency) {
             spriteNumber++;
+            spriteCounter = 0;
             if(spriteNumber > 4) {
                 spriteNumber = 1;
             }
@@ -56,9 +58,10 @@ public class Fireball extends Projectile {
             for(Entity entity: collidedEntities) {
                 if(entity.playerNumber != playerNumber) {
                     entity.health -= Damage.fireballDamage;
+                    life = 0;
+                    break;
                 }
             }
-            life = 0;
         }
     }
 

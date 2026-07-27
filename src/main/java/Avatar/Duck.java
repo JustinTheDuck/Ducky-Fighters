@@ -1,5 +1,6 @@
 package Avatar;
 
+import Constants.CharacterAttributes;
 import Constants.Damage;
 import Entities.Entity;
 import Entities.EntityManager;
@@ -34,6 +35,9 @@ public class Duck extends Avatar {
     public Duck(GamePanel gp) {
         this.gp = gp;
         this.name = "Duck";
+        specialCOOLDOWN = CharacterAttributes.duckSpecialCOOLDOWN;
+        ultimateDELAY = CharacterAttributes.duckUltimateDelay;
+
         getImages();
     }
 

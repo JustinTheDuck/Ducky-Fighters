@@ -24,6 +24,9 @@ public class Rice extends Avatar {
     public Rice(GamePanel gp) {
         this.gp = gp;
         this.name = "Rice";
+        specialCOOLDOWN = CharacterAttributes.riceSpecialCOOLDOWN;
+        ultimateDELAY = CharacterAttributes.riceUltimateDelay;
+
         getImages();
     }
 
@@ -34,7 +37,7 @@ public class Rice extends Avatar {
 
     @Override
     public void updateSpecial(Player player) {
-        if (player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+        if (player.specialPressed && !ultimateActivated && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
             ProjectileManager.attacks.add(new RiceBag((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
             gp.sound.playSFX("rice_bag");
             player.specialCOUNTER = 0;
@@ -48,6 +51,7 @@ public class Rice extends Avatar {
             ultimateActivated = true;
             player.ultimateCounting = false;
             player.specialCOOLDOWN = CharacterAttributes.riceSlashCOOLDOWN;
+            player.specialCOUNTER = 0;
         }
 
         if(ultimateActivated) {
@@ -59,9 +63,10 @@ public class Rice extends Avatar {
                     player.ultimateCounting = true;
                     ultimateActivated = false;
                     player.specialCOOLDOWN = CharacterAttributes.riceSpecialCOOLDOWN;
+                    player.specialCOUNTER = 0;
                 }
-                if(player.specialPressed && !player.alive) {
-                  ProjectileManager.attacks.add(new Slash((int) player.x, (int) player.y, player.direction, player.user, gp));
+                if(player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+                  ProjectileManager.attacks.add(new Slash((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
                 }
             }
         }

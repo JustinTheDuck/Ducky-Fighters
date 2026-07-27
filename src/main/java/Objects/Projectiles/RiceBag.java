@@ -64,9 +64,10 @@ public class RiceBag extends Projectile{
             for(Entity entity: collidedEntities) {
                 if(entity.playerNumber != playerNumber) {
                     entity.health -= damage;
+                    life = 0;
+                    break;
                 }
             }
-            life = 0;
         }
     }
 

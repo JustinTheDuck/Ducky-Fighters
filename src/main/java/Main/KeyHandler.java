@@ -98,12 +98,14 @@ public class KeyHandler implements KeyListener {
             player.specialPressed = spclPressed;
             player.leftPressed = leftPressed;
             player.rightPressed = rightPressed;
+            player.ultimatePressed = ultimatePressed;
         } else if (player.playerNumber == 2) {
             player.basicPressed = basicPressed2;
             player.upPressed = upPressed2;
             player.specialPressed = spclPressed2;
             player.leftPressed = leftPressed2;
             player.rightPressed = rightPressed2;
+            player.ultimatePressed = ultimatePressed2;
         }
     }
 }
