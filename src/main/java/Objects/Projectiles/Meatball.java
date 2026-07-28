@@ -21,6 +21,7 @@ public class Meatball extends Projectile {
         this.x = x;
         this.y = y;
         this.playerNumber = playerNumber;
+        this.hitOnce = true;
         ySpeed = 5;
         g = 0.5;
         maxLife = 80;
@@ -46,15 +47,12 @@ public class Meatball extends Projectile {
                 spriteNumber = 1;
             }
         }
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
-        if(!collidedEntities.isEmpty()) {
-            for(Entity entity : collidedEntities) {
-                if(entity.playerNumber != playerNumber) {
-                    entity.health -= Damage.meatballDamage;
-                    life = 0;
-                    break;
-                }
-            }
+    }
+
+    @Override
+    public void onHit(Entity entity) {
+        if(entity.playerNumber != playerNumber) {
+            entity.health -= Damage.meatballDamage;
         }
     }
 

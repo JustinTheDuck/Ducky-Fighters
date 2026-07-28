@@ -35,6 +35,7 @@ public class Duck extends Avatar {
     public Duck(GamePanel gp) {
         this.gp = gp;
         this.name = "Duck";
+        basicCOOLDOWN = CharacterAttributes.duckBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.duckSpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.duckUltimateDelay;
 
@@ -67,18 +68,19 @@ public class Duck extends Avatar {
     @Override
     public void updateBasic(Player player) {
         updateHitbox(player);
-        if(player.basicCOUNTER >= player.basicCOOLDOWN && player.basicPressed) {basicActivated = true; basicHit = false;}
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x + xOffset, player.y, basicHitbox);
+        if(player.basicCOUNTER >= player.basicCOOLDOWN && player.basicPressed) {basicActivated = true; player.basicCOUNTER = 0; basicHit = false;}
         if(basicActivated) {
+            ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x + xOffset, player.y, basicHitbox);
             basicCounter++;
             if (life <= basicCounter) {player.basicCOUNTER = 0; basicActivated = false; basicCounter = 0; basicHit = false;}
             if(!collidedEntities.isEmpty() && !basicHit) {
                 for(Entity entity : collidedEntities) {
                     if(entity.playerNumber != player.playerNumber) {
                         entity.health -= Damage.duckPunchDamage;
+                        basicHit = true;
+                        break;
                     }
                 }
-                basicHit = true;
             }
         }
     }

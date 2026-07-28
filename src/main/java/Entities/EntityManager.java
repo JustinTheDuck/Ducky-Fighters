@@ -18,8 +18,14 @@ public class EntityManager {
 
     public void update() {
         for (int i = Entities.size() - 1; i >= 0; i--) {
-            Entities.get(i).update();
-            if(Entities.get(i).health <= 0) {
+            Entity entity = Entities.get(i);
+            entity.update();
+            if(entity.health <= 0) {
+                if(entity instanceof Player) {
+                    if(((Player) entity).avatar instanceof Avatar.Math.Math) {
+                        if(((Avatar.Math.Math) ((Player) entity).avatar).ultimateActivated) {gp.tileM.domainExpansion = false;}
+                    }
+                }
                 Entities.remove(i);
             }
         }

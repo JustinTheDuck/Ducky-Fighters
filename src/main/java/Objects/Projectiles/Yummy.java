@@ -21,6 +21,7 @@ public class Yummy extends Projectile{
         this.y = (int) (y - 100 * Math.random());
         this.playerNumber = playerNumber;
         this.gp = gp;
+        this.hitOnce = true;
         life = 80;
         Random random = new Random();
         food = getImage("projectiles/yummy/food_" + random.nextInt(numberFood));
@@ -28,19 +29,17 @@ public class Yummy extends Projectile{
     @Override
     public void update() {
         life--;
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
-        if(!collidedEntities.isEmpty()) {
-            for(Entity entity: collidedEntities) {
-                if(entity.playerNumber == playerNumber) {
-                    entity.solidArea.width += 5;
-                    entity.solidArea.height += 5;
-                    entity.solidArea.y -= 5;
-                    entity.y -= 5;
-                    entity.inertia += 5;
-                    life = 0;
-                    break;
-                }
-            }
+    }
+
+    @Override
+    public void onHit(Entity entity) {
+        if(entity.playerNumber == playerNumber) {
+            entity.solidArea.width += 5;
+            entity.solidArea.height += 5;
+            entity.solidArea.y -= 5;
+            entity.y -= 5;
+            entity.inertia += 5;
+            life = 0;
         }
     }
 

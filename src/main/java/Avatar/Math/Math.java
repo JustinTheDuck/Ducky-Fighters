@@ -1,6 +1,7 @@
 package Avatar.Math;
 
 import Avatar.Avatar;
+import Constants.CharacterAttributes;
 import Entities.Entity;
 import Entities.EntityManager;
 import Entities.Player.Player;
@@ -15,12 +16,14 @@ public class Math extends Avatar {
     GamePanel gp;
 
     int ultimateDecrement = 0;
-    boolean ultimateActivated;
+    public boolean ultimateActivated;
     ArrayList<LastPlayerData> lastPlayerData = new ArrayList<>();
 
     public static BufferedImage domain;
     public Math(GamePanel gp) {
         this.gp = gp;
+        specialCOOLDOWN = CharacterAttributes.mathSpecialCOOLDOWN;
+        ultimateDELAY = CharacterAttributes.mathUltimateDelay;
         domain = getImage("Math/ultimate/DomainExpansion");
     }
 
@@ -28,16 +31,19 @@ public class Math extends Avatar {
     public void updateUltimate(Player player) {
         if(!ultimateActivated && player.ultimatePressed && player.ultimateProgress == 100) {
             ultimateActivated = true;
+            gp.tileM.domainExpansion = true;
             player.ultimateCounting = false;
             lastPlayerData.clear();
             for(Entity entity : EntityManager.Entities) {
-                LastPlayerData playerData = new LastPlayerData();
-                playerData.x = entity.x;
-                playerData.y = entity.y;
-                playerData.specialProgress = entity.specialCOUNTER - 1;
-                playerData.ultimateProgress = entity.ultimateProgress - 1;
-                playerData.entity = entity;
-                lastPlayerData.add(playerData);
+                if(entity.playerNumber != player.playerNumber) {
+                    LastPlayerData playerData = new LastPlayerData();
+                    playerData.x = entity.x;
+                    playerData.y = entity.y;
+                    playerData.specialProgress = entity.specialCOUNTER - 1;
+                    playerData.ultimateProgress = entity.ultimateProgress - 1;
+                    playerData.entity = entity;
+                    lastPlayerData.add(playerData);
+                }
             }
         }
 

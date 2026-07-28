@@ -16,6 +16,7 @@ public class Fart extends Projectile{
         this.y = y;
         this.direction = direction;
         this.playerNumber = playerNumber;
+        this.hitOnce = false;
         xSpeed = 5;
         maxLife = 120;
         life = maxLife;
@@ -32,13 +33,12 @@ public class Fart extends Projectile{
         } else if (direction.equals("left")) {
             x -= xSpeed;
         }
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
-        if(!collidedEntities.isEmpty()) {
-            for(Entity entity: collidedEntities) {
-                if(entity.playerNumber != playerNumber) {
-                    entity.health -= Damage.fartDamage;
-                }
-            }
+    }
+
+    @Override
+    public void onHit(Entity entity) {
+        if(entity.playerNumber != playerNumber) {
+            entity.health -= Damage.fartDamage;
         }
     }
 

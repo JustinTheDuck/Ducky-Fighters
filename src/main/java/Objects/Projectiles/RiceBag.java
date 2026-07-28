@@ -27,6 +27,7 @@ public class RiceBag extends Projectile{
         this.y = y;
         this.direction = direction;
         this.playerNumber = playerNumber;
+        this.hitOnce = true;
         xSpeed = 10;
         ySpeed = 0;
         g = 0.5;
@@ -59,15 +60,12 @@ public class RiceBag extends Projectile{
         }
 
         damage = (int) ySpeed * Damage.riceBagDamageMultiplier;
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
-        if(!collidedEntities.isEmpty()) {
-            for(Entity entity: collidedEntities) {
-                if(entity.playerNumber != playerNumber) {
-                    entity.health -= damage;
-                    life = 0;
-                    break;
-                }
-            }
+    }
+
+    @Override
+    public void onHit(Entity entity) {
+        if(entity.playerNumber != playerNumber) {
+            entity.health -= damage;
         }
     }
 

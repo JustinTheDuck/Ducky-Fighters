@@ -2,15 +2,15 @@ package Objects.Projectiles;
 
 import Constants.Damage;
 import Entities.Entity;
-import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 
 public class SeriesBlaster extends Projectile{
     GamePanel gp;
+
+    boolean hittable;
 
     BufferedImage left_1 = getImage("projectiles/series_blaster/BlasterLeft_1");
     BufferedImage left_2 = getImage("projectiles/series_blaster/BlasterLeft_2");
@@ -22,7 +22,6 @@ public class SeriesBlaster extends Projectile{
     BufferedImage right_3 = getImage("projectiles/series_blaster/BlasterRight_3");
     BufferedImage right_4 = getImage("projectiles/series_blaster/BlasterRight_4");
     BufferedImage right_5 = getImage("projectiles/series_blaster/BlasterRight_5");
-    BufferedImage beam;
     BufferedImage beamLeft = getImage("projectiles/series_blaster/Beam_Left");
     BufferedImage beamRight = getImage("projectiles/series_blaster/Beam_Right");
 
@@ -31,29 +30,30 @@ public class SeriesBlaster extends Projectile{
         this.y = y;
         this.direction = direction;
         this.playerNumber = playerNumber;
+        this.hitOnce = false;
         maxLife = 100;
+        hittable = false;
         life = maxLife;
         damage = Damage.beamDamage;
         spriteNumber = 1;
         hitbox = new Rectangle(0,0, 7 * gp.TileSize, gp.TileSize);
         this.gp = gp;
+        if(direction.equals("left")) {hitbox.x = -7* gp.TileSize;}
     }
 
     @Override
     public void update(){
         life--;
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x - hitbox.width + gp.TileSize, y + (double) gp.TileSize / 2, hitbox);
-        if(!collidedEntities.isEmpty() && spriteNumber == 5) {
-            for(Entity entity : collidedEntities) {
-                if(playerNumber != entity.playerNumber) {
-                    entity.health -= Damage.beamDamage;
-                }
-            }
-        }
         spriteCounter++;
         if(spriteCounter > 9 && spriteNumber < 5) {
             spriteNumber++;
             spriteCounter = 0;
+        }
+    }
+
+    public void onHit(Entity entity) {
+        if(entity.playerNumber != playerNumber && hittable) {
+            entity.health -= Damage.beamDamage;
         }
     }
 
@@ -67,6 +67,7 @@ public class SeriesBlaster extends Projectile{
                 if(spriteNumber == 4) {image = left_4;}
                 if(spriteNumber == 5) {
                     image = left_5;
+                    hittable = true;
                     g2.drawImage(beamLeft, x - hitbox.width + gp.TileSize, y + gp.TileSize / 2, hitbox.width, hitbox.height, null);
                 }
                 break;
@@ -77,6 +78,7 @@ public class SeriesBlaster extends Projectile{
                 if(spriteNumber == 4) {image = right_4;}
                 if(spriteNumber == 5) {
                     image = right_5;
+                    hittable = true;
                     g2.drawImage(beamRight, x + gp.TileSize, y + gp.TileSize / 2, hitbox.width, hitbox.height, null);
                 }
                 break;

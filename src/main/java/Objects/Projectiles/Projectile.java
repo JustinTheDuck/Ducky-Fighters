@@ -1,5 +1,7 @@
 package Objects.Projectiles;
 
+import Entities.Entity;
+
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -11,6 +13,7 @@ public abstract class Projectile {
     protected BufferedImage image;
     public int x = 0;
     public int y = 0;
+    public boolean hitOnce = false;
     protected int xSpeed = 0;
     protected double ySpeed = 0;
     protected double g = 0.0;
@@ -25,6 +28,7 @@ public abstract class Projectile {
 
     public abstract void update();
     public abstract void draw(Graphics2D g2);
+    public abstract void onHit(Entity entity);
     public BufferedImage getImage(String filePath) {
         try {
             image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(filePath + ".png")));

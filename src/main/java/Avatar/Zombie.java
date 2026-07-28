@@ -39,6 +39,7 @@ public class Zombie extends Avatar {
     public Zombie(GamePanel gp) {
         this.gp = gp;
         this.name = "Zombie";
+        basicCOOLDOWN = CharacterAttributes.zombieBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.zombieSpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.zombieUltimateDelay;
         getImages();
@@ -75,18 +76,19 @@ public class Zombie extends Avatar {
     
     @Override
     public void updateBasic(Player player) {
-        if(player.basicCOUNTER >= player.basicCOOLDOWN && player.basicPressed) {basicActivated = true; basicHit = false;}
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x, player.y, BasicHitbox);
+        if(player.basicCOUNTER >= player.basicCOOLDOWN && player.basicPressed) {basicActivated = true; player.basicCOUNTER = 0; basicHit = false;}
         if(basicActivated) {
+            ArrayList<Entity> collidedEntities = EntityUtil.collided(player.x, player.y, BasicHitbox);
             basicCounter++;
             if (life <= basicCounter) {player.basicCOUNTER = 0; basicActivated = false; basicCounter = 0; basicHit = false;}
             if(!collidedEntities.isEmpty() && !basicHit) {
                 for(Entity entity : collidedEntities) {
                     if(entity.playerNumber != player.playerNumber) {
+                        basicHit = true;
                         entity.health -= Damage.zombiePunchDamage;
+                        break;
                     }
                 }
-                basicHit = true;
             }
         }
     }

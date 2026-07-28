@@ -22,6 +22,7 @@ public class Player extends Entity {
         this.y = y;
         this.avatar = avatar;
         specialCOOLDOWN = avatar.specialCOOLDOWN;
+        basicCOOLDOWN = avatar.basicCOOLDOWN;
         ultimateDELAY = avatar.ultimateDELAY;
 
         //Hitbox Data
@@ -96,6 +97,8 @@ public class Player extends Entity {
         }
         if(specialCOUNTER < specialCOOLDOWN) {specialCOUNTER++;}
         else if(specialCOUNTER == specialCOOLDOWN) {alive = false;}
+
+        if(basicCOUNTER < basicCOOLDOWN) {basicCOUNTER++;}
 
         avatar.updateBasic(this);
         avatar.updateSpecial(this);

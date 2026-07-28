@@ -26,6 +26,7 @@ public class Slash extends Projectile{
         this.y = y;
         this.direction = direction;
         this.playerNumber = playerNumber;
+        this.hitOnce = true;
         xSpeed = 15;
         maxLife = 30;
         life = maxLife;
@@ -47,19 +48,16 @@ public class Slash extends Projectile{
         spriteCounter++;
         if(spriteCounter >= spriteFrequency) {
             spriteNumber++;
-            if(spriteNumber > 4) {
+            if (spriteNumber > 4) {
                 spriteNumber = 1;
             }
         }
-        ArrayList<Entity> collidedEntities = EntityUtil.collided(x, y, hitbox);
-        if(!collidedEntities.isEmpty()) {
-            for(Entity entity: collidedEntities) {
-                if(entity.playerNumber != playerNumber) {
-                    entity.health -= damage;
-                    life = 0;
-                    break;
-                }
-            }
+    }
+
+    @Override
+    public void onHit(Entity entity) {
+        if(entity.playerNumber != playerNumber) {
+            entity.health -= damage;
         }
     }
 
