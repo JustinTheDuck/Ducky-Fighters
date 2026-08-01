@@ -27,6 +27,8 @@ public class Guy extends Avatar {
     public Guy(GamePanel gp) {
         this.gp = gp;
         this.name = "Guy";
+        this.inertia = CharacterAttributes.guyInertia;
+        this.basicCOOLDOWN = CharacterAttributes.guyBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.guySpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.guyUltimateDelay;
     }

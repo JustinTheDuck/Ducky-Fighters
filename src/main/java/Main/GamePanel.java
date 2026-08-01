@@ -1,5 +1,7 @@
 package Main;
 
+import Controls.ControllerHandler;
+import Controls.KeyHandler;
 import Entities.EntityManager;
 import GUI.*;
 import Objects.Projectiles.ProjectileManager;
@@ -148,7 +150,7 @@ public class GamePanel extends JPanel implements Runnable {
             entityM.update();
 
             projectiles.update();
-        } else if (gameState == lossState && keyH.gameClosePressed) {closeWindow();}
+        }
     }
 
     public void drawToTempScreen() {

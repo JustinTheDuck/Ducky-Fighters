@@ -4,7 +4,7 @@ import java.awt.*;
 
 import Entities.Entity;
 import Main.GamePanel;
-import Main.KeyHandler;
+import Controls.KeyHandler;
 import Avatar.Avatar;
 import Avatar.CharacterManager;
 
@@ -41,6 +41,7 @@ public class Player extends Entity {
     public void setDefaultValues(){
         direction = "right";
         upDown = "null";
+        inertia = avatar.inertia;
         maxHealth = avatar.maxHealth;
         health = maxHealth;
         touchingX = false;

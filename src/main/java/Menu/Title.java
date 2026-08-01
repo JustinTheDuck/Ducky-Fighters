@@ -1,9 +1,9 @@
 package Menu;
 
 import Avatar.CharacterManager;
-import Main.ControllerHandler;
+import Controls.ControllerHandler;
 import Main.GamePanel;
-import Main.KeyHandler;
+import Controls.KeyHandler;
 import Main.MouseHandler;
 import Menu.CharacterSelection.CharacterSelection;
 
@@ -92,16 +92,12 @@ public class Title {
         if (gp.mouseH.x > smashHitbox[0] && gp.mouseH.x < smashHitbox[1] && gp.mouseH.y > smashHitbox[2] && gp.mouseH.y < smashHitbox[3]) {
             currentSelection = 1;
             if (MouseHandler.clicked) {currentMenuState = mapState; MouseHandler.clicked();}
-            //TODO more permanent solution
         } else if (gp.mouseH.x > creditsHitbox[0] && gp.mouseH.x < creditsHitbox[1] && gp.mouseH.y > creditsHitbox[2] && gp.mouseH.y < creditsHitbox[3]) {
             currentSelection = 2;
-            if (gp.mouseH.clicked) {currentMenuState = creditsState; MouseHandler.clicked();}
-        } else if (keyH.controllerOneConnected && controllerH.controllerX > smashHitbox[0] / gp.ui.widthFactor && controllerH.controllerX < smashHitbox[1] / gp.ui.widthFactor && controllerH.controllerY > smashHitbox[2] / gp.ui.heightFactor && controllerH.controllerY < smashHitbox[3] / gp.ui.heightFactor) {
-            currentSelection = 1;
-            if (keyH.basicPressed) {currentMenuState = mapState;}
-        } else if (controllerH.controllerX > creditsHitbox[0] / gp.ui.widthFactor && controllerH.controllerX < creditsHitbox[1] / gp.ui.widthFactor && controllerH.controllerY > creditsHitbox[2] / gp.ui.heightFactor && controllerH.controllerY < creditsHitbox[3] / gp.ui.heightFactor) {
-            currentSelection = 2;
-            if (keyH.basicPressed) {currentMenuState = creditsState;}
+            if (MouseHandler.clicked) {
+                currentMenuState = creditsState;
+                MouseHandler.clicked();
+            }
         } else {currentSelection = 0;}
         if(currentSelection == 1) {g2.setColor(selectedColor);}
         else{g2.setColor(Color.WHITE);}
@@ -117,9 +113,6 @@ public class Title {
         if(currentSelection == 2) {g2.setColor(selectedColor);}
         else{g2.setColor(Color.WHITE);}
         g2.drawString(text, gp.ui.x - textLength/2, gp.ui.y + 3 * textHeight/2);
-        if(keyH.controllerOneConnected) {
-            g2.drawImage(cursor1, controllerH.controllerX, controllerH.controllerY, gp.TileSize, gp.TileSize, null);
-        }
     }
 
     public void drawCredits(Graphics2D g2) {
@@ -128,7 +121,6 @@ public class Title {
         returnHitbox[2] = 0;
         returnHitbox[3] = (int) (gp.TileSize * gp.ui.heightFactor);
         //TODO return button
-        if(keyH.spclPressed) {currentMenuState = titleState; currentSelection = 0;}
         g2.setColor(Color.WHITE);
         g2.setFont(gp.ui.TimesNewRoman);
         g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 50F));

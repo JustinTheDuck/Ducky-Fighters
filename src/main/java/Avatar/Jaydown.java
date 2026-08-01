@@ -5,7 +5,6 @@ import Entities.Entity;
 import Entities.EntityUtil;
 import Entities.Player.Player;
 import Main.GamePanel;
-import Main.KeyHandler;
 import Objects.Projectiles.ProjectileManager;
 import Objects.Projectiles.Yummy;
 
@@ -18,6 +17,9 @@ public class Jaydown extends Avatar{
     public Jaydown(GamePanel gp) {
         this.gp = gp;
         this.name = "Jaydown";
+        this.inertia = CharacterAttributes.jaydownInertia;
+        this.maxHealth = CharacterAttributes.jaydownHeath;
+        this.basicCOOLDOWN = CharacterAttributes.jaydownBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.jaydownSpecialCooldown;
         ultimateDELAY = CharacterAttributes.jaydownUltimateDelay;
     }

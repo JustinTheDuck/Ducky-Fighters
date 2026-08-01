@@ -2,6 +2,7 @@ package Menu.CharacterSelection;
 
 import Avatar.Avatar;
 import Avatar.CharacterManager;
+import Controls.ControllerHandler;
 import Entities.EntityManager;
 import Entities.Player.Player;
 import Main.GamePanel;
@@ -56,10 +57,10 @@ public class CharacterSelection {
     BufferedImage addPlayer, subtractPlayer;
     static BufferedImage addPlayer_on, addPlayer_off, subtractPlayer_on, subtractPlayer_off;
 
-    final int minPlayers = 2;
-    final int maxPlayers = 6;
+    public static final int minPlayers = 2;
+    public static final int maxPlayers = 6;
 
-    CurrentSelection[] currentCharacterSelections = new CurrentSelection[maxPlayers];
+    public static CurrentSelection[] currentCharacterSelections = new CurrentSelection[maxPlayers];
 
     final int borderSize = 2;
 
@@ -78,6 +79,14 @@ public class CharacterSelection {
     int COUNTDOWN;
     public boolean starting = false;
 
+    final BufferedImage controller = getImage("menu/controls/Controller");
+    final BufferedImage keyboard = getImage("menu/controls/Keyboard");
+
+    final BufferedImage playerOneCursor = getImage("menu/cursor/player_1_cursor");
+    final BufferedImage playerTwoCursor = getImage("menu/cursor/player_2_cursor");
+
+    final int cursorSize = 50;
+
     public CharacterSelection(GamePanel gp) {
         this.gp = gp;
         characterWidth = (gp.ScreenWidth - triangleWidth) / 2 - 3 * offset;
@@ -91,6 +100,7 @@ public class CharacterSelection {
         subtractPlayer_on = getImage("menu/playerControl/Character_Selection_minus_on");
         for(int i = 0; i < currentCharacterSelections.length; i++) {
             currentCharacterSelections[i] = new CurrentSelection();
+            currentCharacterSelections[i].playerNumber = i + 1;
         }
     }
 
@@ -147,11 +157,23 @@ public class CharacterSelection {
                 hitbox[3] = (int) (hitbox[2] + 2 * height * gp.ui.heightFactor);
                 if(gp.mouseH.x > hitbox[0] && gp.mouseH.x < hitbox[1] && gp.mouseH.y > hitbox[2] && gp.mouseH.y < hitbox[3] && MouseHandler.clicked) {
                     MouseHandler.clicked();
-                    currentCharacterSelections[currentPlayerSelection - 1].characterImage = CharacterManager.characters.get(index).characterSelection;
-                    currentCharacterSelections[currentPlayerSelection - 1].selectedAvatar = CharacterManager.getCharacter(CharacterManager.characters.get(index).name, gp);
-                    currentCharacterSelections[currentPlayerSelection - 1].selected = true;
-                    currentPlayerSelection++;
-                    currentPlayerSelection = Math.min(currentPlayerSelection, maxPlayers);
+                    pickedCharacter(index, currentPlayerSelection);
+                }
+
+                for(var cs : currentCharacterSelections) {
+                    if(cs.controllerPlayer && !cs.selected) {
+                        if(cs.x > hitbox[0] && cs.x < hitbox[1] && cs.y > hitbox[2] && cs.y < hitbox[3] && cs.clicked) {
+                            cs.clicked = false;
+                            pickedCharacter(index, cs.playerNumber);
+                        }
+                    }
+                    if(cs.backPressed) {
+                        cs.backPressed = false;
+                        if(cs.selected) {
+                            cs.characterImage = null;
+                            cs.selected = false;
+                        } else {gp.gameState = gp.titleState;}
+                    }
                 }
             }
 
@@ -169,6 +191,14 @@ public class CharacterSelection {
             drawSelectionDisplay(startXLocation + (offset + selectionDisplayWidth) * (playerNumber - 1), selectionDisplayYLocation + offset, playerNumber, g2);
         }
         drawPlayerNumberEditor(gp.ScreenWidth - playerNumberEditorRadius, selectionDisplayYLocation + playerNumberEditorHeight + playerNumberEditorRadius / 2, g2);
+
+        drawCursors(g2);
+    }
+
+    public void pickedCharacter(int index, int playerNumber) {
+        currentCharacterSelections[playerNumber - 1].characterImage = CharacterManager.characters.get(index).characterSelection;
+        currentCharacterSelections[playerNumber - 1].selectedAvatar = CharacterManager.getCharacter(CharacterManager.characters.get(index).name, gp);
+        currentCharacterSelections[playerNumber - 1].selected = true;
     }
 
     private void drawRightTriangle(int x, int y, int width, int height, boolean flip, Graphics2D g2) {
@@ -187,9 +217,18 @@ public class CharacterSelection {
     }
 
     private void startGame() {
+        //Deciding which player should have which controller/keyboard
+        int keyboardPriority = 1;
+        for(CurrentSelection cs : currentCharacterSelections) {
+            if(!cs.controllerPlayer){
+                cs.keyboardPlayerNumber = keyboardPriority;
+                keyboardPriority++;
+            }
+        }
         for(int i = 0; i < totalPlayerNumber; i++) {
             EntityManager.Entities.add(new Player(gp, gp.keyH, currentCharacterSelections[i].selectedAvatar, i + 1, 200, 100));
         }
+        gp.gameState = gp.playState;
         starting = true;
         COUNTDOWN = 3;
         for(int i = 0; i < selectedAvatars.size(); i++) {
@@ -219,9 +258,16 @@ public class CharacterSelection {
             g2.setPaint(gradient);
             g2.drawString(text, gp.ui.x - textLength / 2, gp.ui.y + textHeight / 2 - 13 - 3 * borderSize / 4);
             if(gp.mouseH.x > startHitbox[0] && gp.mouseH.x < startHitbox[1] && gp.mouseH.y > startHitbox[2] && gp.mouseH.y < startHitbox[3] && MouseHandler.clicked) {
-                gp.gameState = gp.playState;
                 MouseHandler.clicked();
                 startGame();
+            }
+            for(var cs : currentCharacterSelections) {
+                if(cs.controllerPlayer) {
+                    if(cs.x > startHitbox[0] && cs.x < startHitbox[1] && cs.y > startHitbox[2] && cs.y < startHitbox[3] && cs.clicked) {
+                        cs.clicked = false;
+                        startGame();
+                    }
+                }
             }
     }
 
@@ -251,6 +297,7 @@ public class CharacterSelection {
         if(subtractPlayer == subtractPlayer_on && gp.mouseH.x > subtractPlayerHitbox[0] && gp.mouseH.x < subtractPlayerHitbox[1] && gp.mouseH.y > subtractPlayerHitbox[2] && gp.mouseH.y < subtractPlayerHitbox[3] && MouseHandler.clicked) {
             totalPlayerNumber--;
             currentCharacterSelections[totalPlayerNumber].selectedAvatar = null;
+            currentCharacterSelections[totalPlayerNumber].controllerPlayerNumber = 0;
             currentCharacterSelections[totalPlayerNumber].controllerPlayer = false;
             currentCharacterSelections[totalPlayerNumber].selected = false;
             currentCharacterSelections[totalPlayerNumber].characterImage = null;
@@ -291,6 +338,44 @@ public class CharacterSelection {
         textHeight = (int) g2.getFontMetrics().getStringBounds(text, g2).getHeight();
         textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         g2.drawString(text, xLocation + (selectionDisplayWidth / 2 - textLength) / 2, gp.ScreenHeight - infoHeight - (textHeight - infoHeight) / 2);
+
+        BufferedImage image;
+        if(currentCharacterSelections[playerNumber - 1].controllerPlayer) {image = controller;}
+        else {image = keyboard;}
+        g2.drawImage(image, xLocation + selectionDisplayWidth - infoHeight, gp.ScreenHeight - infoHeight, infoHeight, infoHeight, null);
+
+        int[] hitbox = new int[4];
+        hitbox[0] = (int) ((xLocation + selectionDisplayWidth - infoHeight) * gp.ui.widthFactor);
+        hitbox[1] = (int) ((hitbox[0] + infoHeight) * gp.ui.widthFactor);
+        hitbox[2] = (int) ((gp.ScreenHeight - infoHeight) * gp.ui.heightFactor);
+        hitbox[3] = (int) ((hitbox[2] + infoHeight) * gp.ui.heightFactor);
+
+        if(gp.mouseH.x > hitbox[0] && gp.mouseH.x < hitbox[1] && gp.mouseH.y > hitbox[2] && gp.mouseH.y < hitbox[3] && MouseHandler.clicked) {
+            MouseHandler.clicked();
+            currentCharacterSelections[playerNumber - 1].controllerPlayer = !currentCharacterSelections[playerNumber - 1].controllerPlayer;
+            if(currentCharacterSelections[playerNumber - 1].controllerPlayer) {
+                //Whether controller is already assigned to a player
+                for(int i = 0; i < ControllerHandler.controllerNumber.length; i++) {
+                    if(!ControllerHandler.controllerNumber[i]) {ControllerHandler.controllerNumber[i] = true; currentCharacterSelections[playerNumber - 1].controllerPlayerNumber = i; break;}
+                }
+            } else {
+                ControllerHandler.controllerNumber[currentCharacterSelections[playerNumber - 1].controllerPlayerNumber] = false;
+            }
+        }
+    }
+
+    public void drawCursors(Graphics2D g2) {
+        for(var cs : currentCharacterSelections) {
+            if(cs.controllerPlayer) {
+                BufferedImage image = null;
+                if(cs.playerNumber == 1) {
+                    image = playerOneCursor;
+                } else if (cs.playerNumber == 2) {
+                    image = playerTwoCursor;
+                }
+                g2.drawImage(image, cs.x, cs.y, cursorSize, cursorSize, null);
+            }
+        }
     }
 
     public void draw(Graphics2D g2) {

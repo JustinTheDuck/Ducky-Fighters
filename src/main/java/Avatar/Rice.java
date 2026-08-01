@@ -3,7 +3,6 @@ package Avatar;
 import Constants.CharacterAttributes;
 import Entities.Player.Player;
 import Main.GamePanel;
-import Main.KeyHandler;
 import Objects.Projectiles.ProjectileManager;
 import Objects.Projectiles.RiceBag;
 import Objects.Projectiles.Slash;
@@ -24,6 +23,9 @@ public class Rice extends Avatar {
     public Rice(GamePanel gp) {
         this.gp = gp;
         this.name = "Rice";
+        this.inertia = CharacterAttributes.riceInertia;
+        this.maxHealth = CharacterAttributes.riceHealth;
+        this.basicCOOLDOWN = CharacterAttributes.riceBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.riceSpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.riceUltimateDelay;
 
@@ -66,7 +68,8 @@ public class Rice extends Avatar {
                     player.specialCOUNTER = 0;
                 }
                 if(player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
-                  ProjectileManager.attacks.add(new Slash((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
+                    player.specialCOUNTER = 0;
+                    ProjectileManager.attacks.add(new Slash((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
                 }
             }
         }

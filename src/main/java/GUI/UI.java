@@ -2,7 +2,7 @@ package GUI;
 
 import Entities.Player.Hitboxes;
 import Main.GamePanel;
-import Main.KeyHandler;
+import Controls.KeyHandler;
 
 import java.awt.*;
 import java.io.IOException;
