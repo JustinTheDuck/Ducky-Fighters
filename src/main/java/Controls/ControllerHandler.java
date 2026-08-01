@@ -59,15 +59,24 @@ public class ControllerHandler {
                             controls.rightPressed = controllerIndex.getAxisState(ControllerAxis.LEFTX) > 0.2;
                             controls.scrollUp = controllerIndex.getAxisState(ControllerAxis.LEFTY) > 0.2;
                             controls.scrollDown = controllerIndex.getAxisState(ControllerAxis.LEFTY) < -0.2;
+
                             var cs = CharacterSelection.currentCharacterSelections[playerNumber[controllerIndex.getIndex()]];
-                            if(controls.basicPressed && !cs.clicked) {cs.clicked = true; cs.counter = 0;}
-                            if(controls.specialPressed && !cs.backPressed) {cs.backPressed = true; cs.backCounter = 0;}
-                            if(cs.backPressed && cs.backLetGo) {cs.backCounter++; cs.backLetGo = false;}
-                            if(!cs.backPressed) {cs.backLetGo = true;}
-                            if(cs.backCounter > 2) {cs.backPressed = false;}
-                            if(cs.clicked && cs.letGo) {cs.counter++; cs.letGo = false;}
-                            if(!cs.clicked) {cs.letGo = true;}
-                            if(cs.counter > 2) {cs.clicked = false;}
+                            cs.clicked = false;
+                            if (controls.basicPressed && cs.letGo) {
+                                cs.clicked = true;
+                                cs.letGo = false;
+                            }
+                            if (!controls.basicPressed) {
+                                cs.letGo = true;
+                            }
+                            cs.backPressed = false;
+                            if(controls.specialPressed && cs.backLetGo) {
+                                cs.backPressed = true;
+                                cs.backLetGo = false;
+                            }
+                            if(!controls.specialPressed) {
+                                cs.backLetGo = true;
+                            }
                             if (controls.scrollUp) {cs.y -= cursorSpeed;}
                             if (controls.scrollDown) {cs.y += cursorSpeed;}
                             if (controls.leftPressed) {cs.x -= cursorSpeed;}

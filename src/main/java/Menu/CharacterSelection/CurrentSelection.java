@@ -18,7 +18,7 @@ public class CurrentSelection {
     public int x;
     public int y;
     BufferedImage characterImage;
-    Avatar selectedAvatar;
+    String selectedAvatar;
     public boolean controllerPlayer;
     public int controllerPlayerNumber;
     public int keyboardPlayerNumber;

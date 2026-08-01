@@ -18,13 +18,8 @@ import java.util.ArrayList;
 public class Zombie extends Avatar {
     GamePanel gp;
 
-    final BufferedImage basicLeft = getImage("Zombie/basic_attack/Zombie_PunchLeft");
-    final BufferedImage basicLeftDown = getImage("Zombie/basic_attack/Zombie_PunchLeftDown");
-    final BufferedImage basicLeftJump = getImage("Zombie/basic_attack/Zombie_PunchLeftJump");
-    final BufferedImage basicRight = getImage("Zombie/basic_attack/Zombie_PunchRight");
-    final BufferedImage basicRightDown = getImage("Zombie/basic_attack/Zombie_PunchRightDown");
-    final BufferedImage basicRightJump = getImage("Zombie/basic_attack/Zombie_PunchRightJump");
-    final BufferedImage ultimate = getImage("Zombie/ultimate/Apple");
+    public static BufferedImage basicLeft, basicRight, basicLeftJump, basicLeftDown, basicRightJump, basicRightDown;
+    public static BufferedImage ultimate;
 
     boolean basicActivated;
     boolean basicHit = false;
@@ -50,6 +45,7 @@ public class Zombie extends Avatar {
         specialCOOLDOWN = CharacterAttributes.zombieSpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.zombieUltimateDelay;
         PoisonDAMAGE = 0;
+        getImages();
     }
 
     public void updateHitbox() {
@@ -57,6 +53,16 @@ public class Zombie extends Avatar {
         leftColumn = ultX/gp.TileSize;
         rightColumn = (ultX + AppleHitbox.width)/gp.TileSize;
         bottomRow = (ultY + ySpeed)/gp.TileSize;
+    }
+
+    public static void getImages() {
+        basicLeft = getImage("Zombie/basic_attack/Zombie_PunchLeft");
+        basicLeftDown = getImage("Zombie/basic_attack/Zombie_PunchLeftDown");
+        basicLeftJump = getImage("Zombie/basic_attack/Zombie_PunchLeftJump");
+        basicRight = getImage("Zombie/basic_attack/Zombie_PunchRight");
+        basicRightDown = getImage("Zombie/basic_attack/Zombie_PunchRightDown");
+        basicRightJump = getImage("Zombie/basic_attack/Zombie_PunchRightJump");
+        ultimate = getImage("Zombie/ultimate/Apple");
     }
 
     public int calculateDamage(Entity entity, Player player) {

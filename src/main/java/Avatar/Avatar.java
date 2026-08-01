@@ -25,10 +25,10 @@ public class Avatar {
     public void updateUltimate(Player player) {}
     public void draw(Player player, Graphics2D g2) {}
 
-    public BufferedImage getImage(String filePath) {
+    public static BufferedImage getImage(String filePath) {
         BufferedImage image = null;
         try {
-            image = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("player/" + filePath + ".png")));
+            image = ImageIO.read((Objects.requireNonNull(CharacterManager.class.getClassLoader().getResourceAsStream("player/" + filePath + ".png"))));
         } catch (IOException e) {
             e.printStackTrace();
         }

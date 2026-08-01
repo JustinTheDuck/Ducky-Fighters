@@ -11,6 +11,7 @@ import Main.MouseHandler;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
+import java.util.Objects;
 
 import static Avatar.CharacterManager.getImage;
 
@@ -197,7 +198,7 @@ public class CharacterSelection {
 
     public void pickedCharacter(int index, int playerNumber) {
         currentCharacterSelections[playerNumber - 1].characterImage = CharacterManager.characters.get(index).characterSelection;
-        currentCharacterSelections[playerNumber - 1].selectedAvatar = CharacterManager.getCharacter(CharacterManager.characters.get(index).name, gp);
+        currentCharacterSelections[playerNumber - 1].selectedAvatar = CharacterManager.characters.get(index).name;
         currentCharacterSelections[playerNumber - 1].selected = true;
     }
 
@@ -226,7 +227,7 @@ public class CharacterSelection {
             }
         }
         for(int i = 0; i < totalPlayerNumber; i++) {
-            EntityManager.Entities.add(new Player(gp, gp.keyH, currentCharacterSelections[i].selectedAvatar, i + 1, 200, 100));
+            EntityManager.Entities.add(new Player(gp, gp.keyH, Objects.requireNonNull(CharacterManager.getCharacter(currentCharacterSelections[i].selectedAvatar, gp)), i + 1, 200, 100));
         }
         gp.gameState = gp.playState;
         starting = true;
