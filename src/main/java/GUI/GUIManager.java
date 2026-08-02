@@ -47,14 +47,10 @@ public class GUIManager {
     }
 
     public void drawGUI(Player player, Graphics2D g2) {
-        int xPos = 0;
-        if(CharacterSelection.totalPlayerNumber % 2 == 0) {
-            xPos = (gp.ScreenWidth - GUIxOffset * (player.playerNumber - CharacterSelection.totalPlayerNumber) - xSize * (player.playerNumber - CharacterSelection.totalPlayerNumber)) / 2;
-        } else {
-            xPos = (gp.ScreenWidth - xSize - GUIxOffset * (player.playerNumber - CharacterSelection.totalPlayerNumber) - xSize * (player.playerNumber - CharacterSelection.totalPlayerNumber)) / 2;
-        }
+        int xPos = gp.ScreenWidth / 2 - ((xSize / 2 + characterSize / 2) * CharacterSelection.totalPlayerNumber + GUIxOffset * (CharacterSelection.totalPlayerNumber - 1)) / 2;
+        xPos += (xSize / 2 + GUIxOffset + characterSize / 2) * (player.playerNumber - 1);
         for (Avatar avatar : CharacterManager.characters) {
-            if(avatar.name.equals(player.avatar.name)) {g2.drawImage(avatar.characterSelection, xPos, yPosition + characterSize / 2, characterSize / 2, characterSize / 2, null); break;}
+            if(avatar.name.equals(player.avatar.name)) {g2.drawImage(avatar.characterSelection, xPos - characterSize / 2, yPosition + ySize / 2, characterSize, characterSize / 2, null); break;}
         }
         drawHealthBar(xPos, yPosition, player, g2);
         drawSpecialBar(xPos, yPosition, player, g2);
@@ -73,7 +69,7 @@ public class GUIManager {
     }
     
     public void drawSpecialBar(int xPosition, int yPosition, Player player, Graphics2D g2) {
-        final int yLocal = yPosition + 3 * ySize / 2;
+        final int yLocal = yPosition + ySize;
         double percent = (double) player.specialCOUNTER / player.specialCOOLDOWN * 100;
         if(percent == 100) {g2.drawImage(spclBarRight_4, xPosition, yLocal, xSize / 2, ySize / 2, null);}
         else if(percent >= 75) {g2.drawImage(spclBarRight_3, xPosition, yLocal, xSize / 2, ySize / 2, null);}
@@ -84,7 +80,7 @@ public class GUIManager {
     }
     
     public void drawUltimateBar(int xPosition, int yPosition, Player player, Graphics2D g2) {
-        final int yLocal = yPosition + ySize;
+        final int yLocal = yPosition + ySize / 2;
         g2.drawImage(ultIndicatorRight, xPosition + xOffset/2, yLocal + yOffset/2, healthSize, 7, null);
         //Covers or adds to Ult size
         if(player.ultimateProgress > 50) {g2.drawImage(ultFull, xPosition + xOffset/2 + (healthSize * player.ultimateProgress/100) - healthSize/2, yLocal + yOffset/2, 50, 7, null);}
