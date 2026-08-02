@@ -29,6 +29,10 @@ public class CharacterSelection {
     final int nPoints = 3;
 
     int[] returnHitbox = new int[4];
+
+    final BufferedImage returnHover = getImage("menu/return/Return_ArrowHover");
+    final BufferedImage returnNormal = getImage("menu/return/Return_Arrow");
+
     int[] startHitbox = new int[4];
 
     int characterWidth;
@@ -123,6 +127,24 @@ public class CharacterSelection {
         returnHitbox[1] = (int) (gp.TileSize * gp.ui.widthFactor);
         returnHitbox[2] = 0;
         returnHitbox[3] = (int) (gp.TileSize * gp.ui.heightFactor);
+        if(gp.mouseH.x > returnHitbox[0] && gp.mouseH.x < returnHitbox[1] && gp.mouseH.y > returnHitbox[2] && gp.mouseH.y < returnHitbox[3]) {
+            if(MouseHandler.clicked) {
+                if(currentPlayerSelection > 0) {
+                    for (int i = totalPlayerNumber - 1; i >= 0; i--) {
+                        if (!currentCharacterSelections[i].controllerPlayer && currentCharacterSelections[i].selected) {
+                            currentPlayerSelection = i;
+                            currentCharacterSelections[i].selected = false;
+                            currentCharacterSelections[i].characterImage = null;
+                            break;
+                        }
+                    }
+                } else {gp.title.currentMenuState = gp.title.titleState; currentPlayerSelection = 1;}
+                MouseHandler.clicked();
+            }
+            g2.drawImage(returnHover, 0, 0, gp.TileSize, gp.TileSize, null);
+        } else {
+            g2.drawImage(returnNormal, 0, 0, gp.TileSize, gp.TileSize, null);
+        }
 
         g2.setColor(skyBlue);
         g2.fillRect(0, 5 * gp.ui.y / 4, gp.ScreenWidth, gp.ScreenHeight);
@@ -159,6 +181,7 @@ public class CharacterSelection {
                 if(gp.mouseH.x > hitbox[0] && gp.mouseH.x < hitbox[1] && gp.mouseH.y > hitbox[2] && gp.mouseH.y < hitbox[3] && MouseHandler.clicked) {
                     MouseHandler.clicked();
                     pickedCharacter(index, currentPlayerSelection);
+                    incrementPlayerSelection();
                 }
 
                 for(var cs : currentCharacterSelections) {
@@ -173,7 +196,7 @@ public class CharacterSelection {
                         if(cs.selected) {
                             cs.characterImage = null;
                             cs.selected = false;
-                        } else {gp.gameState = gp.titleState;}
+                        } else {gp.title.currentMenuState = gp.title.characterState;}
                     }
                 }
             }
@@ -211,10 +234,6 @@ public class CharacterSelection {
         triangleYPoints[1] = triangleYPoints[0] - height;
         triangleYPoints[2] = triangleYPoints[0];
         g2.fillPolygon(triangleXPoints, triangleYPoints, nPoints);
-    }
-
-    private void drawSelection(int xLocation, int yLocation, int playerNumber, Graphics2D g2) {
-        g2.drawOval(xLocation, yLocation, boxWidth - 2 * characterOffset, boxWidth - 2 * characterOffset);
     }
 
     private void startGame() {
@@ -302,7 +321,7 @@ public class CharacterSelection {
             currentCharacterSelections[totalPlayerNumber].controllerPlayer = false;
             currentCharacterSelections[totalPlayerNumber].selected = false;
             currentCharacterSelections[totalPlayerNumber].characterImage = null;
-            currentPlayerSelection = Math.min(currentPlayerSelection, totalPlayerNumber);
+            currentPlayerSelection = Math.min(currentPlayerSelection, totalPlayerNumber + 1);
             MouseHandler.clicked();
         }
 
@@ -377,6 +396,14 @@ public class CharacterSelection {
                 g2.drawImage(image, cs.x, cs.y, cursorSize, cursorSize, null);
             }
         }
+    }
+
+    private void incrementPlayerSelection() {
+        currentPlayerSelection++;
+        for(;currentPlayerSelection < maxPlayers; currentPlayerSelection++) {
+            if(!currentCharacterSelections[currentPlayerSelection - 1].controllerPlayer && !currentCharacterSelections[currentPlayerSelection - 1].selected) {break;}
+        }
+        currentPlayerSelection = Math.min(currentPlayerSelection, totalPlayerNumber + 1);
     }
 
     public void draw(Graphics2D g2) {

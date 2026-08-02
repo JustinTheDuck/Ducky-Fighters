@@ -9,11 +9,9 @@ public class CurrentSelection {
 
     public boolean backPressed = false;
     public boolean backLetGo;
-    public int backCounter;
 
     public boolean clicked;
     public boolean letGo;
-    public int counter;
 
     public int x;
     public int y;

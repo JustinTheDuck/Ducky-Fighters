@@ -36,10 +36,10 @@ public class Title {
 
     int[] returnHitbox = new int[4];
 
-    int currentMenuState = 1;
-    final int titleState = 1;
+    public int currentMenuState = 1;
+    public final int titleState = 1;
     final int mapState = 2;
-    final int characterState = 3;
+    public final int characterState = 3;
     final int creditsState = 4;
 
     BufferedImage image;
