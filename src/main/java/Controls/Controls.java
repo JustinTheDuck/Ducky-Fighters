@@ -6,6 +6,7 @@ public class Controls {
     public boolean scrollUp = false;
     public boolean scrollDown = false;
     public boolean upPressed = false;
+    public boolean dashPressed = false;
     public boolean downPressed = false;
     public boolean leftPressed = false;
     public boolean rightPressed = false;

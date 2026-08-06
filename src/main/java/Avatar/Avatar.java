@@ -17,6 +17,7 @@ public class Avatar {
     public int basicCOOLDOWN = -1;
     public int specialCOOLDOWN = -1;
     public int inertia = 1;
+    public int maxSpeed;
     public BufferedImage[] characterImages = new BufferedImage[12];
     public BufferedImage characterSelection;
 

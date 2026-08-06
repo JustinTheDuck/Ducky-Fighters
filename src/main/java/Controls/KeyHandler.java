@@ -9,7 +9,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 public class KeyHandler implements KeyListener {
-
     Controls keyboardPlayerOne = new Controls();
     Controls keyboardPlayerTwo = new Controls();
     Controls controllerOne = new Controls();
@@ -70,10 +69,21 @@ public class KeyHandler implements KeyListener {
     public void updateKeys(Player player) {
         Controls controls = new Controls();
         int keyboardPriorityNumber = CharacterSelection.currentCharacterSelections[player.playerNumber - 1].keyboardPlayerNumber;
-        if(keyboardPriorityNumber == 1) {
-            controls = keyboardPlayerOne;
-        } else if (keyboardPriorityNumber == 2) {
-            controls = keyboardPlayerTwo;
+        if(keyboardPriorityNumber == 1) {controls = keyboardPlayerOne;}
+        else if (keyboardPriorityNumber == 2) {controls = keyboardPlayerTwo;}
+
+        if(keyboardPriorityNumber == 1 || keyboardPriorityNumber == 2) {
+            controls.dashPressed = false;
+            if(player.rightLetGo && controls.rightPressed) {player.directionCounterRight++; player.rightLetGo = false;}
+            if(!controls.rightPressed) {player.rightLetGo = true;}
+
+            if(player.leftLetGo && controls.leftPressed) {player.directionCounterLeft++; player.leftLetGo = false;}
+            if(!controls.leftPressed) {player.leftLetGo = true;}
+
+            if(player.directionCounterLeft >= 1 || player.directionCounterRight >= 1) {player.expirationCounter++;}
+            if(player.expirationCounter > 20) {player.directionCounterRight = 0; player.directionCounterLeft = 0; player.expirationCounter = 0;}
+
+            if(player.directionCounterRight > 1 || player.directionCounterLeft > 1) {controls.dashPressed = true; controls.leftPressed = false; controls.rightPressed = false; player.directionCounterRight = 0; player.directionCounterLeft = 0; player.expirationCounter = 0;}
         }
 
         var cs = CharacterSelection.currentCharacterSelections[player.playerNumber - 1];
@@ -87,6 +97,7 @@ public class KeyHandler implements KeyListener {
         }
 
         assert controls != null;
+        player.dashPressed = controls.dashPressed;
         player.upPressed = controls.upPressed;
         player.leftPressed = controls.leftPressed;
         player.rightPressed = controls.rightPressed;

@@ -39,6 +39,7 @@ public class Zombie extends Avatar {
     public Zombie(GamePanel gp) {
         this.gp = gp;
         this.name = "Zombie";
+        this.maxSpeed = CharacterAttributes.zombieSpeed;
         this.inertia = CharacterAttributes.zombieInertia;
         this.maxHealth = CharacterAttributes.zombieHealth;
         basicCOOLDOWN = CharacterAttributes.zombieBasicCooldown;

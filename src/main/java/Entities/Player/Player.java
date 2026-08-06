@@ -11,7 +11,17 @@ import Avatar.CharacterManager;
 public class Player extends Entity {
     KeyHandler keyH;
     public Avatar avatar;
-    public boolean upPressed, leftPressed, rightPressed, basicPressed, specialPressed, ultimatePressed;
+    public boolean upPressed, leftPressed, rightPressed, basicPressed, specialPressed, ultimatePressed, dashPressed;
+
+    //Wave Dashing Logic
+    final int dashCOOLDOWN = 120;
+    int dashCounter = 0;
+
+    public boolean rightLetGo, leftLetGo;
+    public int directionCounterRight, directionCounterLeft;
+    public int expirationCounter;
+
+    final int dashSpeed = 20;
 
     public Player(GamePanel gp, KeyHandler keyH, Avatar avatar, int playerNumber, int x, int y) {
         super(gp);
@@ -75,6 +85,18 @@ public class Player extends Entity {
 
     @Override
     public void update(){
+        dashCounter++;
+        if(dashPressed && dashCounter > dashCOOLDOWN) {
+            maxSpeed = dashSpeed;
+            if(direction.equals("left")) {
+                xSpeed = -dashSpeed;
+            } if(direction.equals("right")) {
+                xSpeed = dashSpeed;
+            }
+            dashCounter = 0;
+            dashing = true;
+        } else {dashing = false; maxSpeed = avatar.maxSpeed;}
+
         gp.cChecker.checkTile(this);
         entityUtil.updatePhysics(this);
         if(upPressed && ySpeed <= 0) {

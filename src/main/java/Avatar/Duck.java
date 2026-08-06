@@ -36,6 +36,7 @@ public class Duck extends Avatar {
         this.gp = gp;
         this.name = "Duck";
         this.inertia = CharacterAttributes.duckInertia;
+        this.maxSpeed = CharacterAttributes.duckSpeed;
         basicCOOLDOWN = CharacterAttributes.duckBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.duckSpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.duckUltimateDelay;

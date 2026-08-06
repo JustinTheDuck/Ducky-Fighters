@@ -20,6 +20,7 @@ public class Jaydown extends Avatar{
         this.inertia = CharacterAttributes.jaydownInertia;
         this.maxHealth = CharacterAttributes.jaydownHeath;
         this.basicCOOLDOWN = CharacterAttributes.jaydownBasicCooldown;
+        this.maxSpeed = CharacterAttributes.jaydownSpeed;
         specialCOOLDOWN = CharacterAttributes.jaydownSpecialCooldown;
         ultimateDELAY = CharacterAttributes.jaydownUltimateDelay;
     }

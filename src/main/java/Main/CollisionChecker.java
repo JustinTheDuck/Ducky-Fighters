@@ -26,11 +26,7 @@ public class CollisionChecker {
                     entityLeftCol = (int) ((entityLeftX - entity.xSpeed) / gp.TileSize);
                     tileNum1 = gp.tileM.mapTileNum[entityLeftCol][entityTopRow];
                     tileNum2 = gp.tileM.mapTileNum[entityLeftCol][entityBottomRow];
-                    if (gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
-                        entity.touchingX = true;
-                    } else {
-                        entity.touchingX = false;
-                    }
+                    entity.touchingX = gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision;
                     break;
                 case "right":
                     entityRightCol = (int) ((entityRightX + entity.xSpeed) / gp.TileSize);

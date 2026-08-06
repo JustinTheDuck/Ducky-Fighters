@@ -28,6 +28,7 @@ public class Guy extends Avatar {
         this.gp = gp;
         this.name = "Guy";
         this.inertia = CharacterAttributes.guyInertia;
+        this.maxSpeed = CharacterAttributes.guySpeed;
         this.basicCOOLDOWN = CharacterAttributes.guyBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.guySpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.guyUltimateDelay;

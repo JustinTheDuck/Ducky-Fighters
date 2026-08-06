@@ -59,6 +59,7 @@ public class ControllerHandler {
                             controls.rightPressed = controllerIndex.getAxisState(ControllerAxis.LEFTX) > 0.2;
                             controls.scrollUp = controllerIndex.getAxisState(ControllerAxis.LEFTY) > 0.2;
                             controls.scrollDown = controllerIndex.getAxisState(ControllerAxis.LEFTY) < -0.2;
+                            controls.dashPressed = controllerIndex.isButtonPressed(ControllerButton.RIGHTBUMPER);
 
                             var cs = CharacterSelection.currentCharacterSelections[playerNumber[controllerIndex.getIndex()]];
                             cs.clicked = false;

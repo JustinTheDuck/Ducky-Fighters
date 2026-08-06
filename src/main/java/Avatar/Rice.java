@@ -23,6 +23,7 @@ public class Rice extends Avatar {
     public Rice(GamePanel gp) {
         this.gp = gp;
         this.name = "Rice";
+        this.maxSpeed = CharacterAttributes.riceSpeed;
         this.inertia = CharacterAttributes.riceInertia;
         this.maxHealth = CharacterAttributes.riceHealth;
         this.basicCOOLDOWN = CharacterAttributes.riceBasicCooldown;

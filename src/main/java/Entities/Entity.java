@@ -26,6 +26,7 @@ public class Entity {
     public String Character;
     public int inertia;
     public String user;
+    public boolean dashing;
     protected BufferedImage[] characterImages = new BufferedImage[12];
 
     //Ultimate data
