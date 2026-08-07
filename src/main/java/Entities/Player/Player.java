@@ -95,7 +95,16 @@ public class Player extends Entity {
             }
             dashCounter = 0;
             dashing = true;
-        } else {dashing = false; maxSpeed = avatar.maxSpeed;}
+        }
+
+        if(dashing) {
+            leftPressed = false;
+            rightPressed = false;
+            if (Math.abs(xSpeed) <= 5) {
+                dashing = false;
+                maxSpeed = avatar.maxSpeed;
+            }
+        }
 
         gp.cChecker.checkTile(this);
         entityUtil.updatePhysics(this);
