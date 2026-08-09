@@ -22,6 +22,8 @@ public class Math extends Avatar {
     public static BufferedImage domain;
     public Math(GamePanel gp) {
         this.gp = gp;
+        this.maxHealth = CharacterAttributes.mathHealth;
+        this.maxSpeed = CharacterAttributes.mathSpeed;
         basicCOOLDOWN = CharacterAttributes.mathBasicCooldown;
         inertia = CharacterAttributes.mathInertia;
         specialCOOLDOWN = CharacterAttributes.mathSpecialCOOLDOWN;

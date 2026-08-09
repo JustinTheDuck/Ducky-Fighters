@@ -89,9 +89,9 @@ public class Player extends Entity {
         if(dashPressed && dashCounter > dashCOOLDOWN) {
             maxSpeed = dashSpeed;
             if(direction.equals("left")) {
-                xSpeed = -dashSpeed;
+                xSpeed = (double) -dashSpeed / avatar.inertia;
             } if(direction.equals("right")) {
-                xSpeed = dashSpeed;
+                xSpeed = (double) dashSpeed / avatar.inertia;
             }
             dashCounter = 0;
             dashing = true;

@@ -138,6 +138,7 @@ public class CharacterSelection {
                             break;
                         }
                     }
+                    currentPlayerSelection = Math.max(currentPlayerSelection, 1);
                 } else {gp.title.currentMenuState = gp.title.titleState; currentPlayerSelection = 1;}
                 MouseHandler.clicked();
             }
@@ -220,9 +221,11 @@ public class CharacterSelection {
     }
 
     public void pickedCharacter(int index, int playerNumber) {
-        currentCharacterSelections[playerNumber - 1].characterImage = CharacterManager.characters.get(index).characterSelection;
-        currentCharacterSelections[playerNumber - 1].selectedAvatar = CharacterManager.characters.get(index).name;
-        currentCharacterSelections[playerNumber - 1].selected = true;
+        if(playerNumber >= 1) {
+            currentCharacterSelections[playerNumber - 1].characterImage = CharacterManager.characters.get(index).characterSelection;
+            currentCharacterSelections[playerNumber - 1].selectedAvatar = CharacterManager.characters.get(index).name;
+            currentCharacterSelections[playerNumber - 1].selected = true;
+        }
     }
 
     private void drawRightTriangle(int x, int y, int width, int height, boolean flip, Graphics2D g2) {

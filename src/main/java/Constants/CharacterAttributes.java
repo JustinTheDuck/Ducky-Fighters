@@ -49,4 +49,8 @@ public final class CharacterAttributes {
     public final static int mathInertia = 1;
     public final static int mathBasicCooldown = 60;
     public final static int mathSpecialCOOLDOWN = 240;
+
+    //Lee
+    public final static int leeHealth = 1000;
+    public final static int leeSpeed = 5;
 }

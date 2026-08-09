@@ -35,6 +35,7 @@ public class Duck extends Avatar {
     public Duck(GamePanel gp) {
         this.gp = gp;
         this.name = "Duck";
+        this.maxHealth = CharacterAttributes.duckHealth;
         this.inertia = CharacterAttributes.duckInertia;
         this.maxSpeed = CharacterAttributes.duckSpeed;
         basicCOOLDOWN = CharacterAttributes.duckBasicCooldown;

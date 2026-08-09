@@ -16,12 +16,13 @@ public class CharacterManager {
     static BufferedImage image;
 
     public static void init() {
-        addCharacter("Duck", CharacterAttributes.duckInertia, CharacterAttributes.duckSpeed, CharacterAttributes.duckHealth, CharacterAttributes.duckUltimateDelay, CharacterAttributes.duckBasicCooldown, CharacterAttributes.duckSpecialCOOLDOWN, 0, 0, 24, 12);
-        addCharacter("Rice", CharacterAttributes.riceInertia, CharacterAttributes.riceSpeed, CharacterAttributes.riceHealth, CharacterAttributes.riceUltimateDelay, CharacterAttributes.riceBasicCooldown, CharacterAttributes.riceSpecialCOOLDOWN, 12, 0, 24, 12);
-        addCharacter("Zombie", CharacterAttributes.zombieInertia, CharacterAttributes.zombieSpeed, CharacterAttributes.zombieHealth, CharacterAttributes.zombieUltimateDelay, CharacterAttributes.zombieBasicCooldown, CharacterAttributes.zombieSpecialCOOLDOWN, 12, 0, 24, 12);
-        addCharacter("Guy", CharacterAttributes.guyInertia, CharacterAttributes.guySpeed, CharacterAttributes.guyHealth, CharacterAttributes.guyUltimateDelay, CharacterAttributes.guyBasicCooldown, CharacterAttributes.guySpecialCOOLDOWN, 0, 0, 24, 12);
-        addCharacter("Jaydown", CharacterAttributes.jaydownInertia, CharacterAttributes.jaydownSpeed, CharacterAttributes.jaydownHeath, CharacterAttributes.jaydownUltimateDelay, CharacterAttributes.jaydownBasicCooldown, CharacterAttributes.jaydownSpecialCooldown, 0, 100, 500, 250);
-        addCharacter("Math", CharacterAttributes.mathInertia, CharacterAttributes.mathSpeed, CharacterAttributes.mathHealth, CharacterAttributes.mathUltimateDelay, CharacterAttributes.mathBasicCooldown, CharacterAttributes.mathSpecialCOOLDOWN, 0, 0, 24, 12);
+        addCharacter("Duck", 0, 0, 24, 12);
+        addCharacter("Rice", 12, 0, 24, 12);
+        addCharacter("Zombie", 12, 0, 24, 12);
+        addCharacter("Guy", 0, 0, 24, 12);
+        addCharacter("Jaydown", 0, 100, 500, 250);
+        addCharacter("Math", 0, 0, 24, 12);
+        addCharacter("Lee", 32, 0, 64, 48);
     }
 
     public static Avatar getCharacter(String Character, GamePanel gp) {
@@ -32,6 +33,7 @@ public class CharacterManager {
             case "Guy" -> new Guy(gp);
             case "Jaydown" -> new Jaydown(gp);
             case "Math" -> new Math(gp);
+            case "Lee" -> new Lee(gp);
             default -> null;
         };
     }
@@ -52,16 +54,10 @@ public class CharacterManager {
         return characterImages;
     }
 
-    public static void addCharacter(String name, int inertia, int xSpeed, int maxHealth, int ultimateDelay, int basicCooldown, int specialCooldown, int x, int y, int width, int height) {
+    public static void addCharacter(String name, int x, int y, int width, int height) {
         Avatar character = new Avatar();
         character.name = name;
         character.characterImages = getPlayerImages(name);
-        character.inertia = inertia;
-        character.xSpeed = xSpeed;
-        character.maxHealth = maxHealth;
-        character.ultimateDELAY = ultimateDelay;
-        character.basicCOOLDOWN = basicCooldown;
-        character.specialCOOLDOWN = specialCooldown;
         character.characterSelection = character.characterImages[0].getSubimage(x, y, width, height);
         characters.add(character);
     }
