@@ -1,8 +1,10 @@
 package Entities;
 
+import Avatar.Characters.Calculus;
 import Entities.NPC.Andy;
 import Entities.Player.Player;
 import Main.GamePanel;
+import Tile.TileManager;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -22,8 +24,9 @@ public class EntityManager {
             entity.update();
             if(entity.health <= 0) {
                 if(entity instanceof Player) {
-                    if(((Player) entity).avatar instanceof Avatar.Math.Math) {
-                        if(((Avatar.Math.Math) ((Player) entity).avatar).ultimateActivated) {gp.tileM.domainExpansion = false;}
+                    if(((Player) entity).avatar instanceof Calculus) {
+                        if(((Calculus) ((Player) entity).avatar).ultimateActivated) {
+                            TileManager.domainExpansion = false;}
                     }
                 }
                 Entities.remove(i);

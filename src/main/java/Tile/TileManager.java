@@ -9,8 +9,8 @@ import java.io.InputStreamReader;
 import java.util.Objects;
 import javax.imageio.ImageIO;
 
-import Avatar.Math.Math;
 import Main.GamePanel;
+import Tile.Domains.DomainExpansion;
 
 public class TileManager {
 
@@ -18,7 +18,8 @@ public class TileManager {
     public Tile[] tile;
     public int[][] mapTileNum;
 
-    public boolean domainExpansion = false;
+    public BufferedImage domainExpansionImage;
+    public static boolean domainExpansion = false;
 
     BufferedImage image;
 
@@ -29,9 +30,11 @@ public class TileManager {
         tile = new Tile[10];
         mapTileNum = new int[gp.maxScreenCol][gp.maxScreenRow];
 
+        DomainExpansion.initDomains();
         getTileImage();
         loadMap("maps/SmallArena.txt");
     }
+
     public void getTileImage() {
         try {
             //Creates Tile Images
@@ -106,8 +109,8 @@ public class TileManager {
         int row = 0;
         int x = 0;
         int y = 0;
-
-        if(domainExpansion) {g2.drawImage(Math.domain, 0, 0, gp.TileSize * gp.maxScreenCol, gp.TileSize * gp.maxScreenRow, null);}
+        System.out.println(domainExpansion);
+        if(domainExpansion) {g2.drawImage(domainExpansionImage, 0, 0, gp.TileSize * gp.maxScreenCol, gp.TileSize * gp.maxScreenRow, null);}
         while (col < gp.maxScreenCol && row < gp.maxScreenRow) {
 
             int tileNum = mapTileNum[col][row];

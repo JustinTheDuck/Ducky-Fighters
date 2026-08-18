@@ -1,5 +1,6 @@
-package Avatar;
+package Avatar.Characters;
 
+import Avatar.Avatar;
 import Constants.CharacterAttributes;
 import Entities.Entity;
 import Entities.EntityUtil;
@@ -11,7 +12,7 @@ import Objects.Projectiles.Yummy;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class Jaydown extends Avatar{
+public class Jaydown extends Avatar {
     GamePanel gp;
 
     public Jaydown(GamePanel gp) {

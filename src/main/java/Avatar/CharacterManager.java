@@ -1,7 +1,7 @@
 package Avatar;
 
-import Avatar.Math.Math;
-import Constants.CharacterAttributes;
+import Avatar.Characters.*;
+import Avatar.Characters.Calculus;
 import Main.GamePanel;
 
 import javax.imageio.ImageIO;
@@ -32,7 +32,7 @@ public class CharacterManager {
             case "Zombie" -> new Zombie(gp);
             case "Guy" -> new Guy(gp);
             case "Jaydown" -> new Jaydown(gp);
-            case "Math" -> new Math(gp);
+            case "Math" -> new Calculus(gp);
             case "Lee" -> new Lee(gp);
             default -> null;
         };

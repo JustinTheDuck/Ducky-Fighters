@@ -1,5 +1,6 @@
-package Avatar;
+package Avatar.Characters;
 
+import Avatar.Avatar;
 import Constants.CharacterAttributes;
 import Entities.Player.Player;
 import Main.GamePanel;

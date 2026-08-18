@@ -1,5 +1,6 @@
-package Avatar;
+package Avatar.Characters;
 
+import Avatar.Avatar;
 import Constants.CharacterAttributes;
 import Constants.Damage;
 import Entities.Entity;
