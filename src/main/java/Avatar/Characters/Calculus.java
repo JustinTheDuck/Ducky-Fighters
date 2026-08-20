@@ -6,10 +6,8 @@ import Entities.Player.Player;
 import Main.GamePanel;
 import Objects.Projectiles.ProjectileManager;
 import Objects.Projectiles.SeriesBlaster;
+import Tile.Domains.CalculusDomain;
 import Tile.Domains.DomainExpansion;
-import Tile.TileManager;
-
-import java.awt.image.BufferedImage;
 
 public class Calculus extends Avatar {
     GamePanel gp;
@@ -17,7 +15,6 @@ public class Calculus extends Avatar {
     int ultimateDecrement = 0;
     public boolean ultimateActivated;
 
-    public static BufferedImage domain;
     public Calculus(GamePanel gp) {
         this.name = "Math";
         this.gp = gp;
@@ -38,13 +35,14 @@ public class Calculus extends Avatar {
         }
 
         if(ultimateActivated) {
+            CalculusDomain.suspend();
             DomainExpansion.domainState();
             ultimateDecrement++;
             if(ultimateDecrement >= 5) {
                 player.ultimateProgress--;
                 ultimateDecrement = 0;
                 if (player.ultimateProgress == 0) {
-                    DomainExpansion.endDomain(player);
+                    DomainExpansion.endDomain();
                     player.ultimateCounting = true;
                     ultimateActivated = false;
                 }

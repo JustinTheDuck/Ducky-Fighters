@@ -6,13 +6,16 @@ import java.io.IOException;
 import java.util.Objects;
 import javax.imageio.ImageIO;
 
+import Avatar.Avatar;
 import Main.GamePanel;
 
 public class Entity {
     public GamePanel gp;
     public EntityUtil entityUtil = new EntityUtil();
     //Entity Data
+    public Avatar avatar;
     public double x, y;
+    public int jumpSpeed = 10;
     public double ySpeed;
     public BufferedImage right1, right2, right3, right4, left1, left2, left3, left4, upRight, upLeft, downRight, downLeft, image;
     public String direction;
@@ -68,7 +71,7 @@ public class Entity {
     public double maxSpeed = 5.0;
     public double xAccelerationDecay = -0.25;
     public double xAccelerationIncrease = 0.25;
-    public final double baseAcceleration = 0.25;
+    public double baseAcceleration = 0.25;
 
     public void update() {}
     public void draw(Graphics2D g2) {}

@@ -8,7 +8,7 @@ public class EntityUtil {
     public void jump(Entity entity) {
         if (entity.jump <= 2) {
             entity.jump++;
-            entity.ySpeed = 10;
+            entity.ySpeed = entity.jumpSpeed;
         }
     }
 

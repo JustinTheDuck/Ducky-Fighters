@@ -109,7 +109,6 @@ public class TileManager {
         int row = 0;
         int x = 0;
         int y = 0;
-        System.out.println(domainExpansion);
         if(domainExpansion) {g2.drawImage(domainExpansionImage, 0, 0, gp.TileSize * gp.maxScreenCol, gp.TileSize * gp.maxScreenRow, null);}
         while (col < gp.maxScreenCol && row < gp.maxScreenRow) {
 

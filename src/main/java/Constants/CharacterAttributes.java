@@ -45,7 +45,7 @@ public final class CharacterAttributes {
     //Math
     public final static int mathHealth = 1000;
     public final static int mathSpeed = 5;
-    public final static int mathUltimateDelay = 5;
+    public final static int mathUltimateDelay = 10;
     public final static int mathInertia = 1;
     public final static int mathBasicCooldown = 60;
     public final static int mathSpecialCOOLDOWN = 240;
@@ -53,4 +53,5 @@ public final class CharacterAttributes {
     //Lee
     public final static int leeHealth = 1000;
     public final static int leeSpeed = 5;
+    public final static int leeUltimateDelay = 10;
 }

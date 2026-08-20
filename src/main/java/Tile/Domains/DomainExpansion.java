@@ -1,6 +1,5 @@
 package Tile.Domains;
 
-import Avatar.Characters.Calculus;
 import Avatar.Data.LastPlayerData;
 import Entities.Entity;
 import Entities.EntityManager;
@@ -8,6 +7,7 @@ import Entities.Player.Player;
 import Tile.TileManager;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 import static Avatar.Avatar.getImage;
 
@@ -21,7 +21,7 @@ public class DomainExpansion {
         dE[0].image = getImage("Math/ultimate/DomainExpansion");
         dE[1] = new Domain();
         dE[1].avatar = "Lee";
-        dE[1].image = null;
+        dE[1].image = getImage("Lee/ultimate/DomainExpansion");
     }
 
     public static void expandDomain(Player player) {
@@ -32,8 +32,8 @@ public class DomainExpansion {
                 break;
             }
         }
-        for(Entity entity : EntityManager.Entities) {
-            if(entity.playerNumber != player.playerNumber) {
+        for (Entity entity : EntityManager.Entities) {
+            if (entity.playerNumber != player.playerNumber) {
                 LastPlayerData playerData = new LastPlayerData();
                 playerData.x = entity.x;
                 playerData.y = entity.y;
@@ -47,16 +47,12 @@ public class DomainExpansion {
 
     public static void domainState() {
         for(LastPlayerData playerData : lastPlayerData) {
-            playerData.entity.x = playerData.x;
-            playerData.entity.y = playerData.y;
             playerData.entity.specialCOUNTER = playerData.specialProgress;
             playerData.entity.ultimateProgress = playerData.ultimateProgress;
-            playerData.entity.xSpeed = 0;
-            playerData.entity.ySpeed = 0;
         }
     }
 
-    public static void endDomain(Player player) {
+    public static void endDomain() {
         if(TileManager.domainExpansion) {
             lastPlayerData.clear();
             TileManager.domainExpansion = false;

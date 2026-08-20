@@ -10,7 +10,6 @@ import Avatar.CharacterManager;
 
 public class Player extends Entity {
     KeyHandler keyH;
-    public Avatar avatar;
     public boolean upPressed, leftPressed, rightPressed, basicPressed, specialPressed, ultimatePressed, dashPressed;
 
     //Wave Dashing Logic
