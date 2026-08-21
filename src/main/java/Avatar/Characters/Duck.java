@@ -8,6 +8,7 @@ import Entities.EntityManager;
 import Entities.EntityUtil;
 import Entities.Player.Player;
 import Main.GamePanel;
+import Objects.AssetLoader;
 import Objects.Projectiles.Fireball;
 import Objects.Projectiles.ProjectileManager;
 
@@ -42,7 +43,7 @@ public class Duck extends Avatar {
         basicCOOLDOWN = CharacterAttributes.duckBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.duckSpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.duckUltimateDelay;
-
+        AssetLoader.loadFireballImages();
         getImages();
     }
 

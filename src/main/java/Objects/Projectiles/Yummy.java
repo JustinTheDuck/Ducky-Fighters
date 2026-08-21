@@ -10,11 +10,9 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class Yummy extends Projectile{
-
-    GamePanel gp;
-
     BufferedImage food;
     final int numberFood = 4;
+    public static BufferedImage food_1, food_2, food_3, food_4;
 
     public Yummy(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = (int) (x + 100 * (0.5 - Math.random()));
@@ -24,7 +22,11 @@ public class Yummy extends Projectile{
         this.hitOnce = true;
         life = 80;
         Random random = new Random();
-        food = getImage("projectiles/yummy/food_" + random.nextInt(numberFood));
+        int z = random.nextInt(numberFood);
+        if(z == 0) {food = food_1;}
+        else if (z == 1) {food = food_2;}
+        else if (z == 2) {food = food_3;}
+        else {food = food_4;}
     }
     @Override
     public void update() {

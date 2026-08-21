@@ -10,12 +10,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class Meatball extends Projectile {
-    BufferedImage ball_1 = getImage("projectiles/meatball/Meatball_1");
-    BufferedImage ball_2 = getImage("projectiles/meatball/Meatball_2");
-    BufferedImage ball_3 = getImage("projectiles/meatball/Meatball_3");
-    BufferedImage ball_4 = getImage("projectiles/meatball/Meatball_4");
-
-    GamePanel gp;
+    public static BufferedImage ball_1, ball_2, ball_3, ball_4;
 
     public Meatball(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;

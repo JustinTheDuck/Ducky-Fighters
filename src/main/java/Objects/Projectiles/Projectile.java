@@ -1,6 +1,7 @@
 package Objects.Projectiles;
 
 import Entities.Entity;
+import Main.GamePanel;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -9,8 +10,9 @@ import java.io.IOException;
 import java.util.Objects;
 
 public abstract class Projectile {
+    protected GamePanel gp;
     protected String name = "";
-    protected BufferedImage image;
+    public static BufferedImage image;
     public int x = 0;
     public int y = 0;
     public boolean hitOnce = false;

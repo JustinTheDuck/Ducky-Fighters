@@ -10,17 +10,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class RiceBag extends Projectile{
-
-    GamePanel gp;
-
-    BufferedImage bag_1 = getImage("projectiles/rice_bag/RiceBag_1");
-    BufferedImage bag_2 = getImage("projectiles/rice_bag/RiceBag_2");
-    BufferedImage bag_3 = getImage("projectiles/rice_bag/RiceBag_3");
-    BufferedImage bag_4 = getImage("projectiles/rice_bag/RiceBag_4");
-    BufferedImage bag_5 = getImage("projectiles/rice_bag/RiceBag_5");
-    BufferedImage bag_6 = getImage("projectiles/rice_bag/RiceBag_6");
-    BufferedImage bag_7 = getImage("projectiles/rice_bag/RiceBag_7");
-    BufferedImage bag_8 = getImage("projectiles/rice_bag/RiceBag_8");
+    public static BufferedImage bag_1, bag_2, bag_3, bag_4, bag_5, bag_6, bag_7, bag_8;
 
     public RiceBag(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;

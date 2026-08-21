@@ -10,9 +10,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class Fireball extends Projectile {
-    BufferedImage left_1, left_2, left_3, left_4, right_1, right_2, right_3, right_4;
-
-    GamePanel gp;
+    public static BufferedImage left_1, left_2, left_3, left_4, right_1, right_2, right_3, right_4;
 
     public Fireball(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;
@@ -28,14 +26,6 @@ public class Fireball extends Projectile {
         damage = Damage.fireballDamage;
         hitbox = new Rectangle(0,0, gp.TileSize, gp.TileSize);
         this.gp = gp;
-        left_1 = getImage("projectiles/fireball/Fireball_Left1");
-        left_2 = getImage("projectiles/fireball/Fireball_Left2");
-        left_3 = getImage("projectiles/fireball/Fireball_Left3");
-        left_4 = getImage("projectiles/fireball/Fireball_Left4");
-        right_1 = getImage("projectiles/fireball/Fireball_Right1");
-        right_2 = getImage("projectiles/fireball/Fireball_Right2");
-        right_3 = getImage("projectiles/fireball/Fireball_Right3");
-        right_4 = getImage("projectiles/fireball/Fireball_Right4");
     }
 
     @Override

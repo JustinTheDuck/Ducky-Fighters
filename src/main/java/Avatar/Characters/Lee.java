@@ -14,6 +14,12 @@ public class Lee extends Avatar {
     boolean ultimateActivated;
     int ultimateDecrement;
 
+    //About 1%
+    final int healAmount = 100;
+
+    //10% extra damage?
+    final double buff = 1.1;
+
     public Lee(GamePanel gp) {
         this.gp = gp;
         this.name = "Lee";
@@ -34,6 +40,7 @@ public class Lee extends Avatar {
             ultimateActivated = true;
             DomainExpansion.expandDomain(player);
             LeeDomain.randomPhysics();
+            player.health += healAmount;
             player.ultimateCounting = false;
         }
 

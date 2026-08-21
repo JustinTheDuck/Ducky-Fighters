@@ -4,6 +4,7 @@ import Avatar.Avatar;
 import Constants.CharacterAttributes;
 import Entities.Player.Player;
 import Main.GamePanel;
+import Objects.AssetLoader;
 import Objects.Projectiles.ProjectileManager;
 import Objects.Projectiles.SeriesBlaster;
 import Tile.Domains.CalculusDomain;
@@ -24,6 +25,7 @@ public class Calculus extends Avatar {
         inertia = CharacterAttributes.mathInertia;
         specialCOOLDOWN = CharacterAttributes.mathSpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.mathUltimateDelay;
+        AssetLoader.loadSeriesBlasterImages();
     }
 
     @Override

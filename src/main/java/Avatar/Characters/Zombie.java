@@ -8,6 +8,7 @@ import Entities.EntityManager;
 import Entities.EntityUtil;
 import Entities.Player.Player;
 import Main.GamePanel;
+import Objects.AssetLoader;
 import Objects.Projectiles.Fart;
 import Objects.Projectiles.ProjectileManager;
 
@@ -48,6 +49,7 @@ public class Zombie extends Avatar {
         ultimateDELAY = CharacterAttributes.zombieUltimateDelay;
         PoisonDAMAGE = 0;
         getImages();
+        AssetLoader.loadFartImages();
     }
 
     public void updateHitbox() {

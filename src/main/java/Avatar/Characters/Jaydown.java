@@ -6,6 +6,7 @@ import Entities.Entity;
 import Entities.EntityUtil;
 import Entities.Player.Player;
 import Main.GamePanel;
+import Objects.AssetLoader;
 import Objects.Projectiles.ProjectileManager;
 import Objects.Projectiles.Yummy;
 
@@ -24,6 +25,7 @@ public class Jaydown extends Avatar {
         this.maxSpeed = CharacterAttributes.jaydownSpeed;
         specialCOOLDOWN = CharacterAttributes.jaydownSpecialCooldown;
         ultimateDELAY = CharacterAttributes.jaydownUltimateDelay;
+        AssetLoader.loadYummyImages();
     }
 
     @Override

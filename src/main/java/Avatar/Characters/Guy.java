@@ -4,6 +4,7 @@ import Avatar.Avatar;
 import Constants.CharacterAttributes;
 import Entities.Player.Player;
 import Main.GamePanel;
+import Objects.AssetLoader;
 import Objects.Projectiles.*;
 
 import java.awt.image.BufferedImage;
@@ -34,6 +35,7 @@ public class Guy extends Avatar {
         this.basicCOOLDOWN = CharacterAttributes.guyBasicCooldown;
         specialCOOLDOWN = CharacterAttributes.guySpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.guyUltimateDelay;
+        AssetLoader.loadSpikeImages();
     }
 
     @Override

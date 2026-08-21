@@ -10,16 +10,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class Slash extends Projectile{
-    GamePanel gp;
-
-    BufferedImage left_1 = getImage("projectiles/slash/Slash_Left1");
-    BufferedImage left_2 = getImage("projectiles/slash/Slash_Left2");
-    BufferedImage left_3 = getImage("projectiles/slash/Slash_Left3");
-    BufferedImage left_4 = getImage("projectiles/slash/Slash_Left4");
-    BufferedImage right_1 = getImage("projectiles/slash/Slash_Right1");
-    BufferedImage right_2 = getImage("projectiles/slash/Slash_Right2");
-    BufferedImage right_3 = getImage("projectiles/slash/Slash_Right3");
-    BufferedImage right_4 = getImage("projectiles/slash/Slash_Right4");
+    public static BufferedImage left_1, left_2, left_3, left_4, right_1, right_2, right_3, right_4;
 
     public Slash(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;

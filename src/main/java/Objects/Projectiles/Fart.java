@@ -2,15 +2,11 @@ package Objects.Projectiles;
 
 import Constants.Damage;
 import Entities.Entity;
-import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
-import java.util.ArrayList;
 
 public class Fart extends Projectile{
-    GamePanel gp;
-
     public Fart(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;
         this.y = y;
@@ -22,7 +18,6 @@ public class Fart extends Projectile{
         life = maxLife;
         hitbox = new Rectangle(0,0, 3 * gp.TileSize, 3 * gp.TileSize);
         this.gp = gp;
-        image = getImage("projectiles/fart/Fart");
     }
 
     @Override

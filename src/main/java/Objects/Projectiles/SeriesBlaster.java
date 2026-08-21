@@ -8,22 +8,9 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 
 public class SeriesBlaster extends Projectile{
-    GamePanel gp;
-
     boolean hittable;
 
-    BufferedImage left_1 = getImage("projectiles/series_blaster/BlasterLeft_1");
-    BufferedImage left_2 = getImage("projectiles/series_blaster/BlasterLeft_2");
-    BufferedImage left_3 = getImage("projectiles/series_blaster/BlasterLeft_3");
-    BufferedImage left_4 = getImage("projectiles/series_blaster/BlasterLeft_4");
-    BufferedImage left_5 = getImage("projectiles/series_blaster/BlasterLeft_5");
-    BufferedImage right_1 = getImage("projectiles/series_blaster/BlasterRight_1");
-    BufferedImage right_2 = getImage("projectiles/series_blaster/BlasterRight_2");
-    BufferedImage right_3 = getImage("projectiles/series_blaster/BlasterRight_3");
-    BufferedImage right_4 = getImage("projectiles/series_blaster/BlasterRight_4");
-    BufferedImage right_5 = getImage("projectiles/series_blaster/BlasterRight_5");
-    BufferedImage beamLeft = getImage("projectiles/series_blaster/Beam_Left");
-    BufferedImage beamRight = getImage("projectiles/series_blaster/Beam_Right");
+    public static BufferedImage left_1, left_2, left_3, left_4, left_5, right_1, right_2, right_3, right_4, right_5, beamLeft, beamRight;
 
     public SeriesBlaster(int x, int y, String direction, int playerNumber, GamePanel gp){
         this.x = x;

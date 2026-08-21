@@ -9,9 +9,6 @@ import java.awt.*;
 import java.util.ArrayList;
 
 public class Spike extends Projectile {
-
-    GamePanel gp;
-
     public Spike(int x, int y, String direction, int playerNumber, GamePanel gp) {
         this.x = x;
         this.y = y;
@@ -20,7 +17,6 @@ public class Spike extends Projectile {
         life = maxLife;
         damage = Damage.spikeDamage;
         hitbox = new Rectangle(0,0, gp.TileSize, gp.TileSize);
-        image = getImage("projectiles/spike/Meth");
         this.gp = gp;
     }
 
