@@ -69,4 +69,9 @@ public class AssetLoader {
         Yummy.food_3 = getImage("projectiles/yummy/food_3");
         Yummy.food_4 = getImage("projectiles/yummy/food_4");
     }
+    public static void loadHongaTongaImages() {
+        HongaTonga.volcano_1 = getImage("projectiles/honga_tonga/Volcano_1");
+        HongaTonga.volcano_2 = getImage("projectiles/honga_tonga/Volcano_2");
+        HongaTonga.volcano_3 = getImage("projectiles/honga_tonga/Volcano_3");
+    }
 }

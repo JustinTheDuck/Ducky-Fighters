@@ -4,6 +4,10 @@ import Avatar.Avatar;
 import Constants.CharacterAttributes;
 import Entities.Player.Player;
 import Main.GamePanel;
+import Objects.AssetLoader;
+import Objects.Projectiles.Fireball;
+import Objects.Projectiles.HongaTonga;
+import Objects.Projectiles.ProjectileManager;
 import Tile.Domains.CalculusDomain;
 import Tile.Domains.DomainExpansion;
 import Tile.Domains.LeeDomain;
@@ -14,22 +18,29 @@ public class Lee extends Avatar {
     boolean ultimateActivated;
     int ultimateDecrement;
 
-    //About 1%
+    //Buffs
     final int healAmount = 100;
-
-    //10% extra damage?
-    final double buff = 1.1;
+    final int newMaxSpeed = 7;
+    final double newAcceleration = 0.3;
 
     public Lee(GamePanel gp) {
+        AssetLoader.loadHongaTongaImages();
         this.gp = gp;
         this.name = "Lee";
+        this.specialCOOLDOWN = CharacterAttributes.leeSpecialCOOLDOWN;
         this.maxHealth = CharacterAttributes.leeHealth;
         this.maxSpeed = CharacterAttributes.leeSpeed;
         this.ultimateDELAY = CharacterAttributes.leeUltimateDelay;
     }
 
     @Override
-    public void updateSpecial(Player player) {}
+    public void updateSpecial(Player player) {
+        if(player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+            ProjectileManager.attacks.add(new HongaTonga((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
+            player.specialCOUNTER = 0;
+            player.alive = true;
+        }
+    }
 
     @Override
     public void updateBasic(Player player) {}
@@ -40,7 +51,9 @@ public class Lee extends Avatar {
             ultimateActivated = true;
             DomainExpansion.expandDomain(player);
             LeeDomain.randomPhysics();
+            player.maxSpeed = newMaxSpeed;
             player.health += healAmount;
+            player.baseAcceleration = newAcceleration;
             player.ultimateCounting = false;
         }
 
@@ -54,6 +67,8 @@ public class Lee extends Avatar {
                     LeeDomain.resetPhysics();
                     DomainExpansion.endDomain();
                     player.ultimateCounting = true;
+                    player.maxSpeed = player.avatar.maxSpeed;
+                    player.baseAcceleration = CharacterAttributes.baseAcceleration;
                     ultimateActivated = false;
                 }
             }

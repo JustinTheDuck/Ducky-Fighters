@@ -7,6 +7,7 @@ import java.util.Objects;
 import javax.imageio.ImageIO;
 
 import Avatar.Avatar;
+import Constants.CharacterAttributes;
 import Main.GamePanel;
 
 public class Entity {
@@ -46,8 +47,7 @@ public class Entity {
     public int specialCOOLDOWN;
     public int specialCOUNTER;
 
-    //Constants
-    public final double gravity = 0.5;
+    public double gravity = 0.5;
 
     //animations
     public int spriteCounter = 0;
@@ -71,7 +71,7 @@ public class Entity {
     public double maxSpeed = 5.0;
     public double xAccelerationDecay = -0.25;
     public double xAccelerationIncrease = 0.25;
-    public double baseAcceleration = 0.25;
+    public double baseAcceleration = CharacterAttributes.baseAcceleration;
 
     public void update() {}
     public void draw(Graphics2D g2) {}

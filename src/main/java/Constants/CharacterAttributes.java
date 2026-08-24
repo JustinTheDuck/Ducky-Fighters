@@ -1,6 +1,10 @@
 package Constants;
 
 public final class CharacterAttributes {
+    public final static double baseAcceleration = 0.25;
+    public final static int jumpSpeed = 10;
+    public final static double gravity = 0.5;
+
     //Duck
     public final static int duckHealth = 1000;
     public final static int duckSpeed = 5;
@@ -54,4 +58,5 @@ public final class CharacterAttributes {
     public final static int leeHealth = 1000;
     public final static int leeSpeed = 5;
     public final static int leeUltimateDelay = 10;
+    public final static int leeSpecialCOOLDOWN = 240;
 }
