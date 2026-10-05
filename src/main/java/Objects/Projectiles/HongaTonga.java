@@ -12,10 +12,11 @@ public class HongaTonga extends Projectile{
     public static BufferedImage volcano_1, volcano_2, volcano_3;
     int imageSize;
     public HongaTonga(int x, int y, String direction, int playerNumber, GamePanel gp) {
+        super(gp);
         imageSize = 2 * gp.TileSize;
         this.x = x;
         for(y -= gp.TileSize; y > gp.ScreenHeight; y++) {
-            int tileNum1 = gp.tileM.mapTileNum[this.x][y + 7 * gp.TileSize / 8]; int tileNum2 = gp.tileM.mapTileNum[this.x + imageSize][y + 7 * gp.TileSize / 8];
+            int tileNum1 = gp.tileM.mapTileNum[(int) this.x][y + 7 * gp.TileSize / 8]; int tileNum2 = gp.tileM.mapTileNum[(int) this.x + imageSize][y + 7 * gp.TileSize / 8];
             if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {break;}
         }
         this.y = y + gp.TileSize / 4;
@@ -48,11 +49,11 @@ public class HongaTonga extends Projectile{
     @Override
     public void draw(Graphics2D g2) {
         if(spriteNumber == 1) {
-            g2.drawImage(volcano_1, x, y, imageSize, imageSize, null);
+            g2.drawImage(volcano_1, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)), imageSize, imageSize, null);
         } else if (spriteNumber == 2) {
-            g2.drawImage(volcano_2, x, y, imageSize, imageSize, null);
+            g2.drawImage(volcano_2, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)), imageSize, imageSize, null);
         } else if (spriteNumber == 3) {
-            g2.drawImage(volcano_3, x, y - imageSize, imageSize, imageSize * 2, null);
+            g2.drawImage(volcano_3, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y - imageSize)), imageSize, imageSize * 2, null);
         }
     }
 

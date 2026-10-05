@@ -10,6 +10,7 @@ import java.util.ArrayList;
 
 public class Spike extends Projectile {
     public Spike(int x, int y, String direction, int playerNumber, GamePanel gp) {
+        super(gp);
         this.x = x;
         this.y = y;
         this.playerNumber = playerNumber;
@@ -41,6 +42,6 @@ public class Spike extends Projectile {
 
     @Override
     public void draw(Graphics2D g2) {
-        g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
+        g2.drawImage(image, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)), (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
     }
 }

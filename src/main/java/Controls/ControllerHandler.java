@@ -52,13 +52,14 @@ public class ControllerHandler {
                         try {
                             //Update Controller inputs
                             controls.upPressed = controllerIndex.isButtonPressed(ControllerButton.Y);
-                            controls.specialPressed = controllerIndex.isButtonPressed(ControllerButton.B);
+                            controls.attackPressed = controllerIndex.isButtonPressed(ControllerButton.B);
                             controls.basicPressed = controllerIndex.isButtonPressed(ControllerButton.A);
                             controls.ultimatePressed = controllerIndex.isButtonPressed(ControllerButton.X);
                             controls.leftPressed = controllerIndex.getAxisState(ControllerAxis.LEFTX) < -0.2;
                             controls.rightPressed = controllerIndex.getAxisState(ControllerAxis.LEFTX) > 0.2;
                             controls.scrollUp = controllerIndex.getAxisState(ControllerAxis.LEFTY) > 0.2;
                             controls.scrollDown = controllerIndex.getAxisState(ControllerAxis.LEFTY) < -0.2;
+                            controls.downPressed = controls.scrollDown;
                             controls.dashPressed = controllerIndex.isButtonPressed(ControllerButton.RIGHTBUMPER);
 
                             var cs = CharacterSelection.currentCharacterSelections[playerNumber[controllerIndex.getIndex()]];
@@ -71,11 +72,11 @@ public class ControllerHandler {
                                 cs.letGo = true;
                             }
                             cs.backPressed = false;
-                            if(controls.specialPressed && cs.backLetGo) {
+                            if(controls.attackPressed && cs.backLetGo) {
                                 cs.backPressed = true;
                                 cs.backLetGo = false;
                             }
-                            if(!controls.specialPressed) {
+                            if(!controls.attackPressed) {
                                 cs.backLetGo = true;
                             }
                             if (controls.scrollUp) {cs.y -= cursorSpeed;}

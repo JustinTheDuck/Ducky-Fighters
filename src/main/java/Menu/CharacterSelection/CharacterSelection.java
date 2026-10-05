@@ -129,7 +129,7 @@ public class CharacterSelection {
         returnHitbox[3] = (int) (gp.TileSize * gp.ui.heightFactor);
         if(gp.mouseH.x > returnHitbox[0] && gp.mouseH.x < returnHitbox[1] && gp.mouseH.y > returnHitbox[2] && gp.mouseH.y < returnHitbox[3]) {
             if(MouseHandler.clicked) {
-                if(currentPlayerSelection > 0) {
+                if(currentPlayerSelection > 0 && currentCharacterSelections[0].selected) {
                     for (int i = totalPlayerNumber - 1; i >= 0; i--) {
                         if (!currentCharacterSelections[i].controllerPlayer && currentCharacterSelections[i].selected) {
                             currentPlayerSelection = i;
@@ -163,7 +163,7 @@ public class CharacterSelection {
                 if(CharacterManager.characters.size() > index) {
                     text = CharacterManager.characters.get(index).name;
                 } else {
-                    text = "Andy's fault";
+                    text = "No longer Andy's fault";
                 }
                 c = new Color(36, 52, 71);
                 g2.setColor(c);
@@ -181,8 +181,10 @@ public class CharacterSelection {
                 hitbox[3] = (int) (hitbox[2] + 2 * height * gp.ui.heightFactor);
                 if(gp.mouseH.x > hitbox[0] && gp.mouseH.x < hitbox[1] && gp.mouseH.y > hitbox[2] && gp.mouseH.y < hitbox[3] && MouseHandler.clicked) {
                     MouseHandler.clicked();
-                    pickedCharacter(index, currentPlayerSelection);
-                    incrementPlayerSelection();
+                    if(CharacterManager.characters.size() > index) {
+                        pickedCharacter(index, currentPlayerSelection);
+                        incrementPlayerSelection();
+                    }
                 }
 
                 for(var cs : currentCharacterSelections) {
@@ -314,9 +316,9 @@ public class CharacterSelection {
 
         g2.drawImage(subtractPlayer, xLocation, yLocation + playerNumberEditorRadius / 2 + playerNumberEditorHeight - borderSize / 2 + (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2, playerNumberEditorRadius, playerNumberEditorRadius, null);
         subtractPlayerHitbox[0] = (int) (xLocation * gp.ui.widthFactor);
-        subtractPlayerHitbox[1] = (int) ((subtractPlayerHitbox[0] + playerNumberEditorRadius) * gp.ui.widthFactor);
-        subtractPlayerHitbox[2] = (int) ((yLocation + playerNumberEditorRadius / 2 + playerNumberEditorHeight - borderSize / 2 + (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2) * gp.ui.heightFactor);
-        subtractPlayerHitbox[3] = (int) ((subtractPlayerHitbox[2] + playerNumberEditorRadius) * gp.ui.heightFactor);
+        subtractPlayerHitbox[1] = (int) ((subtractPlayerHitbox[0] / gp.ui.widthFactor + playerNumberEditorRadius) * gp.ui.widthFactor);
+        subtractPlayerHitbox[2] = (int) ((yLocation + (double) playerNumberEditorRadius / 2 + playerNumberEditorHeight - (double) borderSize / 2 + (double) (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2) * gp.ui.heightFactor);
+        subtractPlayerHitbox[3] = (int) ((subtractPlayerHitbox[2] / gp.ui.heightFactor + playerNumberEditorRadius) * gp.ui.heightFactor);
         if(subtractPlayer == subtractPlayer_on && gp.mouseH.x > subtractPlayerHitbox[0] && gp.mouseH.x < subtractPlayerHitbox[1] && gp.mouseH.y > subtractPlayerHitbox[2] && gp.mouseH.y < subtractPlayerHitbox[3] && MouseHandler.clicked) {
             totalPlayerNumber--;
             currentCharacterSelections[totalPlayerNumber].selectedAvatar = null;
@@ -330,9 +332,9 @@ public class CharacterSelection {
 
         g2.drawImage(addPlayer, xLocation, yLocation + (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2, playerNumberEditorRadius, playerNumberEditorRadius, null);
         addPlayerHitbox[0] = (int) (xLocation * gp.ui.widthFactor);
-        addPlayerHitbox[1] = (int) ((addPlayerHitbox[0] + playerNumberEditorRadius) * gp.ui.widthFactor);
-        addPlayerHitbox[2] = (int) ((yLocation + (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2) * gp.ui.heightFactor);
-        addPlayerHitbox[3] = (int) ((addPlayerHitbox[2] + playerNumberEditorRadius) * gp.ui.heightFactor);
+        addPlayerHitbox[1] = (int) ((addPlayerHitbox[0] / gp.ui.widthFactor + playerNumberEditorRadius) * gp.ui.widthFactor);
+        addPlayerHitbox[2] = (int) ((yLocation + (double) (borderSize + playerNumberEditorHeight - playerNumberEditorRadius / 2) / 2) * gp.ui.heightFactor);
+        addPlayerHitbox[3] = (int) ((addPlayerHitbox[2] / gp.ui.heightFactor + playerNumberEditorRadius) * gp.ui.heightFactor);
         if(addPlayer == addPlayer_on && gp.mouseH.x > addPlayerHitbox[0] && gp.mouseH.x < addPlayerHitbox[1] && gp.mouseH.y > addPlayerHitbox[2] && gp.mouseH.y < addPlayerHitbox[3] && MouseHandler.clicked) {MouseHandler.clicked(); totalPlayerNumber++;}
     }
 
@@ -369,9 +371,9 @@ public class CharacterSelection {
 
         int[] hitbox = new int[4];
         hitbox[0] = (int) ((xLocation + selectionDisplayWidth - infoHeight) * gp.ui.widthFactor);
-        hitbox[1] = (int) ((hitbox[0] + infoHeight) * gp.ui.widthFactor);
+        hitbox[1] = (int) ((hitbox[0] / gp.ui.widthFactor + infoHeight) * gp.ui.widthFactor);
         hitbox[2] = (int) ((gp.ScreenHeight - infoHeight) * gp.ui.heightFactor);
-        hitbox[3] = (int) ((hitbox[2] + infoHeight) * gp.ui.heightFactor);
+        hitbox[3] = (int) ((hitbox[2] / gp.ui.heightFactor + infoHeight) * gp.ui.heightFactor);
 
         if(gp.mouseH.x > hitbox[0] && gp.mouseH.x < hitbox[1] && gp.mouseH.y > hitbox[2] && gp.mouseH.y < hitbox[3] && MouseHandler.clicked) {
             MouseHandler.clicked();

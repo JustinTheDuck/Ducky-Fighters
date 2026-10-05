@@ -40,7 +40,7 @@ public class Guy extends Avatar {
 
     @Override
     public void updateSpecial (Player player) {
-        if (player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+        if (player.attackOnePressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
             ProjectileManager.attacks.add(new Spike((int) player.x, (int) (player.y - 50), player.direction, player.playerNumber, gp));
             gp.sound.playSFX("meth");
             player.specialCOUNTER = 0;

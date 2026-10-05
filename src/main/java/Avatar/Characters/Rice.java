@@ -42,7 +42,7 @@ public class Rice extends Avatar {
 
     @Override
     public void updateSpecial(Player player) {
-        if (player.specialPressed && !ultimateActivated && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+        if (player.attackOnePressed && !ultimateActivated && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
             ProjectileManager.attacks.add(new RiceBag((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
             gp.sound.playSFX("rice_bag");
             player.specialCOUNTER = 0;
@@ -70,7 +70,7 @@ public class Rice extends Avatar {
                     player.specialCOOLDOWN = CharacterAttributes.riceSpecialCOOLDOWN;
                     player.specialCOUNTER = 0;
                 }
-                if(player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+                if(player.attackOnePressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
                     player.specialCOUNTER = 0;
                     ProjectileManager.attacks.add(new Slash((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
                 }

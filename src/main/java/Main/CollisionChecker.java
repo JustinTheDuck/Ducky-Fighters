@@ -30,8 +30,12 @@ public class CollisionChecker {
                     break;
                 case "right":
                     entityRightCol = (int) ((entityRightX + entity.xSpeed) / gp.TileSize);
-                    tileNum1 = gp.tileM.mapTileNum[entityRightCol][entityTopRow];
-                    tileNum2 = gp.tileM.mapTileNum[entityRightCol][entityBottomRow];
+                    tileNum1 = 0;
+                    tileNum2 = 0;
+                    if(entityRightCol < gp.maxScreenCol) {
+                        tileNum1 = gp.tileM.mapTileNum[entityRightCol][entityTopRow];
+                        tileNum2 = gp.tileM.mapTileNum[entityRightCol][entityBottomRow];
+                    }
                     if (gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
                         entity.touchingX = true;
                     } else {
@@ -51,7 +55,7 @@ public class CollisionChecker {
                     break;
                 case "down", "null":
                     entityBottomRow = (entityBottomY + 36) / gp.TileSize;
-                    if (entityBottomRow < 12) {
+                    if (entityBottomRow < gp.maxScreenRow) {
                         tileNum1 = gp.tileM.mapTileNum[entityLeftCol][entityBottomRow];
                         tileNum2 = gp.tileM.mapTileNum[entityRightCol][entityBottomRow];
                         if (gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {

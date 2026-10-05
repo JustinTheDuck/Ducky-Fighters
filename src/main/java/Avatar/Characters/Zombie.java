@@ -101,7 +101,7 @@ public class Zombie extends Avatar {
 
     @Override
     public void updateSpecial(Player player) {
-        if (player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+        if (player.attackOnePressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
             if(player.direction.equals("right")) {ProjectileManager.attacks.add(new Fart((int) player.x, (int) (player.y - 50), player.direction, player.playerNumber, gp));}
             if(player.direction.equals("left")) {ProjectileManager.attacks.add(new Fart((int) (player.x - 60), (int) (player.y - 50), player.direction, player.playerNumber, gp));}
             gp.sound.playSFX("fart");

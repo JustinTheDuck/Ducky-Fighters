@@ -131,7 +131,7 @@ public class Title {
         int spacing = textHeight;
 
         g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 30F));
-        text = "Master Procrastinator:";
+        text = "Takes One week to draw Stuff:";
         textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         textHeight = (int) g2.getFontMetrics().getStringBounds(text, g2).getHeight();
         g2.drawString(text,gp.ui.x - textLength / 2, spacing + 5 + textHeight);
@@ -144,13 +144,13 @@ public class Title {
         text = "Yibo Peng";
         textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         g2.drawString(text,gp.ui.x - textLength / 2, creditSpacing + spacing + 5 + 4 * textHeight);
-        text = "Self Proclaimed #1 Ducky Fighters Player:";
+        text = "Self Proclaimed #1 Ducky Fighters Player and King of AIDS:";
         textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         g2.drawString(text,gp.ui.x - textLength / 2, 2 * creditSpacing + spacing + 5 + 5 * textHeight);
         text = "Aidan Lee";
         textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         g2.drawString(text,gp.ui.x - textLength / 2, 2 * creditSpacing + spacing + 5 + 6 * textHeight);
-        text = "Self Proclaimed #1 Kirby Player:";
+        text = "Also Self Proclaimed #1 Ducky Fighters Player:";
         textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         g2.drawString(text,gp.ui.x - textLength / 2, 3 * creditSpacing + spacing + 5 + 7 * textHeight);
         text = "The Big Q";

@@ -13,6 +13,7 @@ public class Meatball extends Projectile {
     public static BufferedImage ball_1, ball_2, ball_3, ball_4;
 
     public Meatball(int x, int y, String direction, int playerNumber, GamePanel gp) {
+        super(gp);
         this.x = x;
         this.y = y;
         this.playerNumber = playerNumber;
@@ -57,6 +58,6 @@ public class Meatball extends Projectile {
         if(spriteNumber == 2) {image = ball_2;}
         if(spriteNumber == 3) {image = ball_3;}
         if(spriteNumber == 4) {image = ball_4;}
-        g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
+        g2.drawImage(image, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)), (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
     }
 }

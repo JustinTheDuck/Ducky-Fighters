@@ -62,7 +62,7 @@ public class Duck extends Avatar {
     }
 
     public void updateSpecial(Player player) {
-        if(player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+        if(player.attackOnePressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
             ProjectileManager.attacks.add(new Fireball((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
             player.specialCOUNTER = 0;
             player.alive = true;

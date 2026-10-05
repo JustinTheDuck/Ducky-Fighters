@@ -55,8 +55,6 @@ public class Entity {
 
     //Projectile data
     public String name;
-    public int life, maxLife;
-    public int damage;
     public boolean alive;
 
     //Image Flashing when hit

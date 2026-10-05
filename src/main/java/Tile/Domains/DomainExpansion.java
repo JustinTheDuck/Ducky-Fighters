@@ -33,7 +33,7 @@ public class DomainExpansion {
             }
         }
         for (Entity entity : EntityManager.Entities) {
-            if (entity.playerNumber != player.playerNumber) {
+            if (entity.playerNumber != player.playerNumber && player.playerNumber > 1) {
                 LastPlayerData playerData = new LastPlayerData();
                 playerData.x = entity.x;
                 playerData.y = entity.y;

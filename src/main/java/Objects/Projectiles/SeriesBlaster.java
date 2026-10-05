@@ -13,6 +13,7 @@ public class SeriesBlaster extends Projectile{
     public static BufferedImage left_1, left_2, left_3, left_4, left_5, right_1, right_2, right_3, right_4, right_5, beamLeft, beamRight;
 
     public SeriesBlaster(int x, int y, String direction, int playerNumber, GamePanel gp){
+        super(gp);
         this.x = x;
         this.y = y;
         this.direction = direction;
@@ -55,7 +56,7 @@ public class SeriesBlaster extends Projectile{
                 if(spriteNumber == 5) {
                     image = left_5;
                     hittable = true;
-                    g2.drawImage(beamLeft, x - hitbox.width + gp.TileSize, y + gp.TileSize / 2, hitbox.width, hitbox.height, null);
+                    g2.drawImage(beamLeft, Math.toIntExact(Math.round(x - hitbox.width + gp.TileSize)), Math.toIntExact(Math.round(y + gp.TileSize / 2)), hitbox.width, hitbox.height, null);
                 }
                 break;
             case "right":
@@ -66,10 +67,10 @@ public class SeriesBlaster extends Projectile{
                 if(spriteNumber == 5) {
                     image = right_5;
                     hittable = true;
-                    g2.drawImage(beamRight, x + gp.TileSize, y + gp.TileSize / 2, hitbox.width, hitbox.height, null);
+                    g2.drawImage(beamRight, Math.toIntExact(Math.round(x + gp.TileSize)), Math.toIntExact(Math.round(y + gp.TileSize / 2)), hitbox.width, hitbox.height, null);
                 }
                 break;
         }
-        g2.drawImage(image, x, y, 2 * gp.TileSize, 2 * gp.TileSize, null);
+        g2.drawImage(image, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)), 2 * gp.TileSize, 2 * gp.TileSize, null);
     }
 }

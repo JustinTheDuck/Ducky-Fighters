@@ -54,7 +54,7 @@ public class Calculus extends Avatar {
 
     @Override
     public void updateSpecial(Player player) {
-        if (player.specialPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+        if (player.attackOnePressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
             ProjectileManager.attacks.add(new SeriesBlaster((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
             gp.sound.playSFX("gasterBlaster");
             player.specialCOUNTER = 0;

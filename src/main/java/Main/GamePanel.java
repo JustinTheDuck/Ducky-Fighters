@@ -99,8 +99,8 @@ public class GamePanel extends JPanel implements Runnable {
         ScreenHeight2 = Main.window.getHeight();
         ScreenWidth2 = Main.window.getWidth();
 
-        ui.widthFactor = (double) Main.window.getWidth() /ScreenWidth;
-        ui.heightFactor = (double) Main.window.getHeight() /ScreenHeight;
+        ui.widthFactor = (double) Main.window.getWidth() / ScreenWidth;
+        ui.heightFactor = (double) Main.window.getHeight() / ScreenHeight;
     }
 
     public void restoreOriginalSize() {

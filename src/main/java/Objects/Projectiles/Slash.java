@@ -13,6 +13,7 @@ public class Slash extends Projectile{
     public static BufferedImage left_1, left_2, left_3, left_4, right_1, right_2, right_3, right_4;
 
     public Slash(int x, int y, String direction, int playerNumber, GamePanel gp) {
+        super(gp);
         this.x = x;
         this.y = y;
         this.direction = direction;
@@ -68,6 +69,6 @@ public class Slash extends Projectile{
                 if(spriteNumber == 4) {image = right_4;}
                 break;
         }
-        g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
+        g2.drawImage(image, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)), (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
     }
 }

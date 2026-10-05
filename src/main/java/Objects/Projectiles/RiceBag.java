@@ -13,6 +13,7 @@ public class RiceBag extends Projectile{
     public static BufferedImage bag_1, bag_2, bag_3, bag_4, bag_5, bag_6, bag_7, bag_8;
 
     public RiceBag(int x, int y, String direction, int playerNumber, GamePanel gp) {
+        super(gp);
         this.x = x;
         this.y = y;
         this.direction = direction;
@@ -69,6 +70,6 @@ public class RiceBag extends Projectile{
         if(spriteNumber == 6) {image = bag_6;}
         if(spriteNumber == 7) {image = bag_7;}
         if(spriteNumber == 8) {image = bag_8;}
-        g2.drawImage(image, x, y, (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
+        g2.drawImage(image, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)), (int) hitbox.getWidth(), (int) hitbox.getHeight(), null);
     }
 }

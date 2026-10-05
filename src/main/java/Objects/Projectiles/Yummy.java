@@ -15,6 +15,7 @@ public class Yummy extends Projectile{
     public static BufferedImage food_1, food_2, food_3, food_4;
 
     public Yummy(int x, int y, String direction, int playerNumber, GamePanel gp) {
+        super(gp);
         this.x = (int) (x + 100 * (0.5 - Math.random()));
         this.y = (int) (y - 100 * Math.random());
         this.playerNumber = playerNumber;
@@ -47,6 +48,6 @@ public class Yummy extends Projectile{
 
     @Override
     public void draw(Graphics2D g2) {
-        g2.drawImage(food, x, y, gp.TileSize, gp.TileSize, null);
+        g2.drawImage(food, Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)), gp.TileSize, gp.TileSize, null);
     }
 }
