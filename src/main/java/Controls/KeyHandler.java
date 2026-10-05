@@ -33,14 +33,16 @@ public class KeyHandler implements KeyListener {
         //WASDEQ
         if (code == KeyEvent.VK_W) {keyboardPlayerOne.upPressed = true;}
         if (code == KeyEvent.VK_A) {keyboardPlayerOne.leftPressed = true;}
-        if (code == KeyEvent.VK_S) {keyboardPlayerOne.ultimatePressed = true;}
+        if (code == KeyEvent.VK_R) {keyboardPlayerOne.ultimatePressed = true;}
+        if (code == KeyEvent.VK_S) {keyboardPlayerOne.downPressed = true;}
         if (code == KeyEvent.VK_D) {keyboardPlayerOne.rightPressed = true;}
         if (code == KeyEvent.VK_E) {keyboardPlayerOne.basicPressed = true;}
         if (code == KeyEvent.VK_Q) {keyboardPlayerOne.attackPressed = true;}
          
         if (code == KeyEvent.VK_UP) {keyboardPlayerTwo.upPressed = true;}
         if (code == KeyEvent.VK_LEFT) {keyboardPlayerTwo.leftPressed = true;}
-        if (code == KeyEvent.VK_DOWN) {keyboardPlayerTwo.ultimatePressed = true;}
+        if (code == KeyEvent.VK_B) {keyboardPlayerTwo.ultimatePressed = true;}
+        if (code == KeyEvent.VK_DOWN) {keyboardPlayerTwo.downPressed = true;}
         if (code == KeyEvent.VK_RIGHT) {keyboardPlayerTwo.rightPressed = true;}
         if (code == KeyEvent.VK_N) {keyboardPlayerTwo.attackPressed = true;}
         if (code == KeyEvent.VK_M) {keyboardPlayerTwo.basicPressed = true;}
@@ -52,14 +54,16 @@ public class KeyHandler implements KeyListener {
         
         if (code == KeyEvent.VK_W) {keyboardPlayerOne.upPressed = false;}
         if (code == KeyEvent.VK_A) {keyboardPlayerOne.leftPressed = false;}
-        if (code == KeyEvent.VK_S) {keyboardPlayerOne.ultimatePressed = false;}
+        if (code == KeyEvent.VK_R) {keyboardPlayerOne.ultimatePressed = false;}
+        if (code == KeyEvent.VK_S) {keyboardPlayerOne.downPressed = true;}
         if (code == KeyEvent.VK_D) {keyboardPlayerOne.rightPressed = false;}
         if (code == KeyEvent.VK_Q) {keyboardPlayerOne.attackPressed = false;}
         if (code == KeyEvent.VK_E) {keyboardPlayerOne.basicPressed = false;}
         
         if (code == KeyEvent.VK_UP) {keyboardPlayerTwo.upPressed = false;}
         if (code == KeyEvent.VK_LEFT) {keyboardPlayerTwo.leftPressed = false;}
-        if (code == KeyEvent.VK_DOWN) {keyboardPlayerTwo.ultimatePressed = false;}
+        if (code == KeyEvent.VK_DOWN) {keyboardPlayerTwo.downPressed = true;}
+        if (code == KeyEvent.VK_B) {keyboardPlayerTwo.ultimatePressed = false;}
         if (code == KeyEvent.VK_RIGHT) {keyboardPlayerTwo.rightPressed = false;}
         if (code == KeyEvent.VK_N) {keyboardPlayerTwo.attackPressed = false;}
         if (code == KeyEvent.VK_M) {keyboardPlayerTwo.basicPressed = false;}
@@ -104,7 +108,7 @@ public class KeyHandler implements KeyListener {
         if(controls.attackPressed) {
             if(player.leftPressed || player.rightPressed) {player.attackTwoPressed = true;}
             else if (player.downPressed) {player.attackThreePressed = true;}
-            else {player.attackOnePressed = true;w}
+            else {player.attackOnePressed = true;}
         }
         player.basicPressed = controls.basicPressed;
         player.ultimatePressed = controls.ultimatePressed;
