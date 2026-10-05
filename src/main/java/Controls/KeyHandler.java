@@ -105,12 +105,12 @@ public class KeyHandler implements KeyListener {
         player.leftPressed = controls.leftPressed;
         player.rightPressed = controls.rightPressed;
         player.downPressed = controls.downPressed;
+        player.basicPressed = controls.basicPressed;
+        player.ultimatePressed = controls.ultimatePressed;
         if(controls.attackPressed) {
             if(player.leftPressed || player.rightPressed) {player.attackTwoPressed = true;}
             else if (player.downPressed) {player.attackThreePressed = true;}
             else {player.attackOnePressed = true;}
-        }
-        player.basicPressed = controls.basicPressed;
-        player.ultimatePressed = controls.ultimatePressed;
+        } else {player.attackOnePressed = false; player.attackTwoPressed = false; player.attackThreePressed = false;}
     }
 }

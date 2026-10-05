@@ -2,12 +2,10 @@ package Objects.Projectiles;
 
 import Constants.Damage;
 import Entities.Entity;
-import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 
 public class RiceBag extends Projectile{
     public static BufferedImage bag_1, bag_2, bag_3, bag_4, bag_5, bag_6, bag_7, bag_8;

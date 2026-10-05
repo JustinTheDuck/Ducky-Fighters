@@ -36,6 +36,7 @@ public class Guy extends Avatar {
         specialCOOLDOWN = CharacterAttributes.guySpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.guyUltimateDelay;
         AssetLoader.loadSpikeImages();
+        AssetLoader.loadMeatballImage();
     }
 
     @Override

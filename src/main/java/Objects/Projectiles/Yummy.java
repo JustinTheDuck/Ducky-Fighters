@@ -1,12 +1,10 @@
 package Objects.Projectiles;
 
 import Entities.Entity;
-import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 import java.util.Random;
 
 public class Yummy extends Projectile{

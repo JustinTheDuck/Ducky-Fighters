@@ -128,7 +128,7 @@ public class Player extends Entity {
             }
         }
         if(specialCOUNTER < specialCOOLDOWN) {specialCOUNTER++;}
-        else if(specialCOUNTER == specialCOOLDOWN) {alive = false;}
+        else {alive = false;}
 
         if(basicCOUNTER < basicCOOLDOWN) {basicCOUNTER++;}
 

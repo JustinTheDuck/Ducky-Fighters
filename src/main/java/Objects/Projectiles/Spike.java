@@ -2,11 +2,9 @@ package Objects.Projectiles;
 
 import Constants.Damage;
 import Entities.Entity;
-import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
-import java.util.ArrayList;
 
 public class Spike extends Projectile {
     public Spike(int x, int y, String direction, int playerNumber, GamePanel gp) {

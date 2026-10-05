@@ -2,12 +2,10 @@ package Objects.Projectiles;
 
 import Constants.Damage;
 import Entities.Entity;
-import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 
 public class Meatball extends Projectile {
     public static BufferedImage ball_1, ball_2, ball_3, ball_4;

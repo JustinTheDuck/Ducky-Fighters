@@ -2,12 +2,10 @@ package Objects.Projectiles;
 
 import Constants.Damage;
 import Entities.Entity;
-import Entities.EntityUtil;
 import Main.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 
 public class Slash extends Projectile{
     public static BufferedImage left_1, left_2, left_3, left_4, right_1, right_2, right_3, right_4;

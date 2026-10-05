@@ -32,6 +32,7 @@ public class Rice extends Avatar {
         specialCOOLDOWN = CharacterAttributes.riceSpecialCOOLDOWN;
         ultimateDELAY = CharacterAttributes.riceUltimateDelay;
         AssetLoader.loadRiceBagImages();
+        AssetLoader.loadSlashImages();
         getImages();
     }
 
