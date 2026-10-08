@@ -3,6 +3,7 @@ package Avatar.Characters;
 import Avatar.Avatar;
 import Constants.CharacterAttributes;
 import Entities.Entity;
+import Entities.EntityManager;
 import Entities.EntityUtil;
 import Entities.Player.Player;
 import Main.GamePanel;

@@ -74,4 +74,10 @@ public class AssetLoader {
         HongaTonga.volcano_2 = getImage("projectiles/honga_tonga/Volcano_2");
         HongaTonga.volcano_3 = getImage("projectiles/honga_tonga/Volcano_3");
     }
+    public static void loadWorldClockImages() {
+        BufferedImage fullImage = getImage("projectiles/world_clock/world_clock");
+        for(int i = 0; i < WorldClock.images.length; i++) {
+            WorldClock.images[i] = fullImage.getSubimage(64 * i, 0, 64, 64);
+        }
+    }
 }

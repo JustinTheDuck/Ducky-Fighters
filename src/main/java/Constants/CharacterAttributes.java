@@ -40,11 +40,11 @@ public final class CharacterAttributes {
 
     //Jaydown
     public final static int jaydownHeath = 1000;
-    public final static int jaydownSpeed = 5;
+    public final static int jaydownSpeed = 10;
     public final static int jaydownUltimateDelay = 5;
-    public final static int jaydownInertia = 10;
-    public final static int jaydownBasicCooldown = 60;
-    public final static int jaydownSpecialCooldown = 100;
+    public final static int jaydownInertia = 1;
+    public final static int jaydownBasicCooldown = 1;
+    public final static int jaydownSpecialCooldown = 1;
 
     //Math
     public final static int mathHealth = 1000;

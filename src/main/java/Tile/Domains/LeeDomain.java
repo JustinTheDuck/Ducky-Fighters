@@ -25,10 +25,12 @@ public class LeeDomain {
 
     public static void resetPhysics() {
         for(LastPlayerData playerData : lastPlayerData) {
-            playerData.entity.maxSpeed = playerData.entity.avatar.maxSpeed;
-            playerData.entity.baseAcceleration = CharacterAttributes.baseAcceleration;
-            playerData.entity.jumpSpeed = CharacterAttributes.jumpSpeed;
-            playerData.entity.gravity = CharacterAttributes.gravity;
+            if(playerData.entity.avatar != null) {
+                playerData.entity.maxSpeed = playerData.entity.avatar.maxSpeed;
+                playerData.entity.baseAcceleration = CharacterAttributes.baseAcceleration;
+                playerData.entity.jumpSpeed = CharacterAttributes.jumpSpeed;
+                playerData.entity.gravity = CharacterAttributes.gravity;
+            }
         }
     }
 }

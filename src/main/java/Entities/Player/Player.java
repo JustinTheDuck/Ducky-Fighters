@@ -85,6 +85,7 @@ public class Player extends Entity {
 
     @Override
     public void update(){
+        if(health > maxHealth) {health = maxHealth;}
         dashCounter++;
         if(dashPressed && dashCounter > dashCOOLDOWN) {
             maxSpeed = dashSpeed;

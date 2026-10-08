@@ -5,10 +5,9 @@ import Constants.CharacterAttributes;
 import Entities.Player.Player;
 import Main.GamePanel;
 import Objects.AssetLoader;
-import Objects.Projectiles.Fireball;
 import Objects.Projectiles.HongaTonga;
 import Objects.Projectiles.ProjectileManager;
-import Tile.Domains.CalculusDomain;
+import Objects.Projectiles.WorldClock;
 import Tile.Domains.DomainExpansion;
 import Tile.Domains.LeeDomain;
 
@@ -25,6 +24,7 @@ public class Lee extends Avatar {
 
     public Lee(GamePanel gp) {
         AssetLoader.loadHongaTongaImages();
+        AssetLoader.loadWorldClockImages();
         this.gp = gp;
         this.name = "Lee";
         this.specialCOOLDOWN = CharacterAttributes.leeSpecialCOOLDOWN;
@@ -40,10 +40,17 @@ public class Lee extends Avatar {
             player.specialCOUNTER = 0;
             player.alive = true;
         }
+        if(player.attackTwoPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
+            ProjectileManager.attacks.add(new WorldClock((int) player.x, (int) player.y, player.direction, player.playerNumber, gp));
+            player.specialCOUNTER = 0;
+            player.alive = true;
+        }
     }
 
     @Override
-    public void updateBasic(Player player) {}
+    public void updateBasic(Player player) {
+
+    }
 
     @Override
     public void updateUltimate(Player player) {
