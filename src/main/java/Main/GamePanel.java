@@ -14,6 +14,8 @@ import javax.swing.JPanel;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
+import static Avatar.CharacterManager.getPlayerImages;
+
 public class GamePanel extends JPanel implements Runnable {
     //Screen Settings
     final int originalTileSize = 24;
@@ -84,7 +86,7 @@ public class GamePanel extends JPanel implements Runnable {
         ui.widthFactor = (double) ScreenWidth2 /ScreenWidth;
         ui.heightFactor = (double) ScreenHeight2 /ScreenHeight;
 
-        //sound.playMusic();
+        sound.playMusic();
         //setFullScreen();
     }
 

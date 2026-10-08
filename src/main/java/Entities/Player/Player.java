@@ -44,6 +44,7 @@ public class Player extends Entity {
 
         ultimateProgress = 0;
 
+
         setDefaultValues();
         getPlayerImages();
     }
@@ -134,6 +135,7 @@ public class Player extends Entity {
 
         avatar.updateBasic(this);
         avatar.updateSpecial(this);
+        avatar.updateSpecialTwo(this);
         avatar.updateUltimate(this);
         keyH.updateKeys(this);
 

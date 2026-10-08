@@ -38,7 +38,7 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_D) {keyboardPlayerOne.rightPressed = true;}
         if (code == KeyEvent.VK_E) {keyboardPlayerOne.basicPressed = true;}
         if (code == KeyEvent.VK_Q) {keyboardPlayerOne.attackPressed = true;}
-         
+
         if (code == KeyEvent.VK_UP) {keyboardPlayerTwo.upPressed = true;}
         if (code == KeyEvent.VK_LEFT) {keyboardPlayerTwo.leftPressed = true;}
         if (code == KeyEvent.VK_B) {keyboardPlayerTwo.ultimatePressed = true;}

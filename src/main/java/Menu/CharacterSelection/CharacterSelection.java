@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 import static Avatar.CharacterManager.getImage;
+import static Avatar.CharacterManager.getPlayerImages;
 
 public class CharacterSelection {
     GamePanel gp;
