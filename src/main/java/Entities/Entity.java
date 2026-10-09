@@ -31,7 +31,7 @@ public class Entity {
     public int inertia;
     public String user;
     public boolean dashing;
-    protected BufferedImage[] characterImages = new BufferedImage[12];
+    public BufferedImage[] characterImages = new BufferedImage[12];
 
     //Ultimate data
     public int ultimateProgress;
@@ -70,6 +70,7 @@ public class Entity {
     public double xAccelerationDecay = -0.25;
     public double xAccelerationIncrease = 0.25;
     public double baseAcceleration = CharacterAttributes.baseAcceleration;
+    public double yAcceleration;
 
     public void update() {}
     public void draw(Graphics2D g2) {}

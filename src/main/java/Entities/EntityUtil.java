@@ -27,6 +27,8 @@ public class EntityUtil {
     }
 
     public void updatePhysics(Entity entity) {
+
+        tet.attract();
         if (!entity.touchingY && entity.fall <= 9) {
             entity.ySpeed -= entity.gravity;
             entity.y -= (int) Math.round(entity.ySpeed);
