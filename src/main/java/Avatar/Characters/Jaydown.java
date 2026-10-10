@@ -52,7 +52,7 @@ public class Jaydown extends Avatar {
         if (player.attackTwoPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
             //EntityManager.Entities.add(new Player(gp, gp.keyH, player.avatar, player.playerNumber, 100 + (int) player.x, 150));
             EntityManager.Entities.add(new Entities.NPC.Jaydown(player, this.gp));
-;=            /*
+            /*
             player.solidArea.width += 5;
             player.solidArea.height += 5;
             player.solidArea.y -= 5;
