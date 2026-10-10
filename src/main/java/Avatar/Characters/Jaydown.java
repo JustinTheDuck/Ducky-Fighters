@@ -6,16 +6,12 @@ import Entities.Entity;
 import Entities.EntityManager;
 import Entities.EntityUtil;
 import Entities.Player.Player;
-import Entities.tet;
 import Main.GamePanel;
 import Objects.AssetLoader;
 import Objects.Projectiles.ProjectileManager;
 import Objects.Projectiles.Yummy;
 
-import java.awt.*;
 import java.util.ArrayList;
-
-import static Avatar.CharacterManager.getPlayerImages;
 
 public class Jaydown extends Avatar {
     GamePanel gp;
@@ -56,7 +52,7 @@ public class Jaydown extends Avatar {
         if (player.attackTwoPressed && !player.alive && player.specialCOOLDOWN <= player.specialCOUNTER) {
             //EntityManager.Entities.add(new Player(gp, gp.keyH, player.avatar, player.playerNumber, 100 + (int) player.x, 150));
             EntityManager.Entities.add(new Entities.NPC.Jaydown(player, this.gp));
-;            /*
+;=            /*
             player.solidArea.width += 5;
             player.solidArea.height += 5;
             player.solidArea.y -= 5;

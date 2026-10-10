@@ -2,7 +2,7 @@ package Entities.NPC;
 
 import Avatar.CharacterManager;
 import Entities.Entity;
-import Entities.tet;
+import Entities.canAttract;
 import Main.GamePanel;
 import Objects.Projectiles.Fireball;
 import Objects.Projectiles.ProjectileManager;
@@ -42,7 +42,7 @@ public class Andy extends Entity {
         maxSpeed = 1;
         this.gp = gp;
 
-        tet.attractingEntities.add(this);
+        canAttract.attractingEntities.add(this);
 
         for(int i = 0; i < walking.length / 2; i++) {
             walking[i] = getImage("npc/Andy/Andy_Vo_LeftWalk" + (i + 1));

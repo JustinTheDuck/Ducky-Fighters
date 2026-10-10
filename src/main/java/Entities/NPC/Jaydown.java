@@ -12,6 +12,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class Jaydown extends Entity {
+    double x, y;
     //TODO Andy has skill issues
     Player leader;
     BufferedImage[] images = new BufferedImage[8];
@@ -25,7 +26,7 @@ public class Jaydown extends Entity {
         }
         this.leader = player;
         this.x = player.x;
-        this.y = player.y - 30;
+        this.y = player.y - 60;
         this.playerNumber = leader.playerNumber;
         this.direction = leader.direction;
         health = maxHealth;
@@ -54,9 +55,8 @@ public class Jaydown extends Entity {
         //Movement
         gp.cChecker.checkTile(this);
         entityUtil.updatePhysics(this);
-        if(leader.upPressed && ySpeed <= 0) {
+        if(leader.upPressed && this.ySpeed <= 0) {
             entityUtil.jump(this);
-
         }
         if(leader.leftPressed) {
             entityUtil.moveLeft(this);
@@ -69,6 +69,5 @@ public class Jaydown extends Entity {
 
     @Override
     public void draw(Graphics2D g2) {
-        g2.drawImage((Image) images[0], (int) this.x, (int) this.y, gp.TileSize, gp.TileSize, null);
-    }
+        g2.drawImage(image, (int) Math.round(x), (int) Math.round(y) + solidArea.y, solidArea.width + 2 * solidArea.x, solidArea.width + 2 * solidArea.x, null);    }
 }
