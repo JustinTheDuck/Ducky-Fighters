@@ -2,6 +2,7 @@ package Entities;
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class EntityUtil {
 
@@ -34,22 +35,29 @@ public class EntityUtil {
         entity.fall++;
         
         if(entity.fall <= 10) {entity.fall = 0;}
-        if (entity.touchingY) {
+        if (entity.touchingY && Objects.equals(entity.upDown, "null")) {
             entity.ySpeed = 0;
             entity.jump = 0;
             entity.y = Math.round((float) entity.y/entity.gp.TileSize) * entity.gp.TileSize;
         }
-
-        switch(entity.direction) {
-            case "right" -> {
-                if(entity.xAcceleration == entity.xAccelerationIncrease) {entity.xSpeed = Math.min(entity.xSpeed + entity.xAcceleration, entity.maxSpeed);}
-                else if(entity.xAcceleration == entity.xAccelerationDecay) {entity.xSpeed = Math.max(entity.xSpeed + entity.xAcceleration, 0);}
+        if(!entity.touchingX) {
+            switch (entity.direction) {
+                case "right" -> {
+                    if (entity.xAcceleration == entity.xAccelerationIncrease) {
+                        entity.xSpeed = Math.min(entity.xSpeed + entity.xAcceleration, entity.maxSpeed);
+                    } else if (entity.xAcceleration == entity.xAccelerationDecay) {
+                        entity.xSpeed = Math.max(entity.xSpeed + entity.xAcceleration, 0);
+                    }
+                }
+                case "left" -> {
+                    if (entity.xAcceleration == entity.xAccelerationIncrease) {
+                        entity.xSpeed = Math.max(entity.xSpeed - entity.xAcceleration, -entity.maxSpeed);
+                    } else if (entity.xAcceleration == entity.xAccelerationDecay) {
+                        entity.xSpeed = Math.min(entity.xSpeed - entity.xAcceleration, 0);
+                    }
+                }
             }
-            case "left" -> {
-                if(entity.xAcceleration == entity.xAccelerationIncrease) {entity.xSpeed = Math.max(entity.xSpeed - entity.xAcceleration, -entity.maxSpeed);}
-                else if(entity.xAcceleration == entity.xAccelerationDecay) {entity.xSpeed = Math.min(entity.xSpeed - entity.xAcceleration, 0);}
-            }
-        }
+        } else {entity.xSpeed = 0;}
 
         entity.x = entity.x + entity.xSpeed;
 

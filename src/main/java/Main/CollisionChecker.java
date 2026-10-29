@@ -23,24 +23,18 @@ public class CollisionChecker {
         if ((int) ((entityLeftX - 5) / gp.TileSize) >= 0 && (int) ((entityRightX + 5) / gp.TileSize) < gp.maxScreenCol && entityBottomRow < gp.maxScreenRow && entityTopRow > 0) {
             switch (entity.direction) {
                 case "left":
-                    entityLeftCol = (int) ((entityLeftX - entity.xSpeed) / gp.TileSize);
                     tileNum1 = gp.tileM.mapTileNum[entityLeftCol][entityTopRow];
                     tileNum2 = gp.tileM.mapTileNum[entityLeftCol][entityBottomRow];
                     entity.touchingX = gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision;
                     break;
                 case "right":
-                    entityRightCol = (int) ((entityRightX + entity.xSpeed) / gp.TileSize);
                     tileNum1 = 0;
                     tileNum2 = 0;
                     if(entityRightCol < gp.maxScreenCol) {
                         tileNum1 = gp.tileM.mapTileNum[entityRightCol][entityTopRow];
                         tileNum2 = gp.tileM.mapTileNum[entityRightCol][entityBottomRow];
                     }
-                    if (gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision) {
-                        entity.touchingX = true;
-                    } else {
-                        entity.touchingX = false;
-                    }
+                    entity.touchingX = gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision;
                     break;
             }
             switch (entity.upDown) {
