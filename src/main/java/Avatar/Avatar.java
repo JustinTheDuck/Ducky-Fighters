@@ -23,6 +23,7 @@ public class Avatar {
 
     public void updateBasic(Player player) {}
     public void updateSpecial(Player player) {}
+    public void updateSpecialTwo(Player player) {}
     public void updateUltimate(Player player) {}
     public void draw(Player player, Graphics2D g2) {}
 

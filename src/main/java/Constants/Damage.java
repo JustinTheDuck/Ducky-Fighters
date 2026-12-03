@@ -20,5 +20,5 @@ public final class Damage {
     public final static int meatballDamage = 50;
 
     //Math
-    public final static int beamDamage = 3;
+    public final static int beamDamage = 9;
 }
